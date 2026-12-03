@@ -41,7 +41,7 @@ Situação atual e próximos passos: [docs/situacao.md](docs/situacao.md). Decis
 
 - `src/pec_bpa_raas/`: `core/` (layout, validação, relatório, banco, SIGTAP, CNES, BDSIA, glosas), `raas/`, `bpa/`, `interface/` (tela), `ferramentas/`, `sql/` (uma consulta por arquivo), `layouts/` (YAML gerado). Detalhes: [docs/arquitetura.md](docs/arquitetura.md).
 - `config/` (unidades), `dados/` (SIGTAP e BDSIA versionados; `cnes/` e `complementos/` fora do Git), `saida/` e `referencia_real/` (fora do Git), `tests/`, `tools/`, `db_simulado/`, `docs/`.
-- `wiki/`: wiki do projeto (história, contexto do SUS, tutoriais, FAQ). Explica e resume; em divergência, vale `docs/`. Índice e ordem da navegação em `wiki/_Sidebar.md`.
+- `wiki/`: wiki do projeto (história, contexto do SUS, tutoriais, FAQ). Explica e resume; em divergência, vale `docs/`. A CI publica essa pasta na aba Wiki do GitHub (D73): não edite lá. Índice e ordem da navegação em `wiki/_Sidebar.md`.
 
 ## Ao fim de cada sessão
 

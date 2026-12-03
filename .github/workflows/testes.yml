@@ -91,3 +91,32 @@ jobs:
           python -m pip install --no-deps -e .
       - name: Testes (os de banco são pulados)
         run: python -m pytest
+
+  wiki:
+    name: Publica a wiki na aba Wiki
+    needs: [linux, windows]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write  # só este job grava, e só no repositório da wiki
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Converte wiki/ para o formato da aba Wiki
+        run: python3 tools/publica_wiki.py "$RUNNER_TEMP/gerada"
+      - name: Publica (substitui o conteúdo da aba Wiki)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" "$RUNNER_TEMP/wiki"
+          cd "$RUNNER_TEMP/wiki"
+          git rm -rq --ignore-unmatch .
+          cp -r "$RUNNER_TEMP/gerada/." .
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki já está em dia."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Publica a wiki a partir de ${GITHUB_SHA::7}"
+          git push -q

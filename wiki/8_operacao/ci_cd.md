@@ -2,13 +2,16 @@
 
 ## Integração contínua (CI)
 
-Arquivo: [`.github/workflows/testes.yml`](../../.github/workflows/testes.yml). Roda em **todo pull request**, em **todo envio à `main`** e quando disparado à mão (`workflow_dispatch`). Execuções do mesmo ramo se cancelam: só a mais nova continua. A permissão do workflow é só de leitura do conteúdo.
+Arquivo: [`.github/workflows/testes.yml`](../../.github/workflows/testes.yml). Roda em **todo pull request**, em **todo envio à `main`** e quando disparado à mão (`workflow_dispatch`). Execuções do mesmo ramo se cancelam: só a mais nova continua. A permissão do workflow é só de leitura do conteúdo, salvo no job que publica a wiki.
 
 ```mermaid
 flowchart TB
     EV["Pull request ou envio à main"] --> L311["Linux, Python 3.11<br>com banco simulado"]
     EV --> L312["Linux, Python 3.12<br>com banco simulado"]
     EV --> W["Windows, Python 3.12<br>sem banco"]
+    L311 --> P["Publica a wiki<br>(só na main)"]
+    L312 --> P
+    W --> P
 ```
 
 ### Job Linux (Python 3.11 e 3.12)
@@ -28,6 +31,10 @@ Limite de 15 minutos por job. Os dois Pythons rodam em paralelo, e a falha de um
 ### Job Windows (Python 3.12)
 
 Instala as dependências e roda `python -m pytest`; os testes de banco são pulados. Confere que o sistema funciona no sistema operacional da unidade.
+
+### Job de publicação da wiki
+
+Roda só na `main`, depois que os jobs Linux e Windows passam. Converte a pasta `wiki/` com `tools/publica_wiki.py` (nomes das páginas, links e imagens) e envia o resultado à aba Wiki do GitHub, substituindo o que estiver lá ([D73](../../docs/decisoes.md#d73-wiki-publicada-na-aba-wiki-do-github)). Nada é publicado a partir de pull request.
 
 ### Resultado da primeira execução (pull request #1, 01/12/2026)
 

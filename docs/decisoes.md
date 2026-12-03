@@ -17,7 +17,7 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 | [Preenchimento dos dados do paciente](#preenchimento-dos-dados-do-paciente) | D30 a D41 |
 | [Procedimentos e instrumentos](#procedimentos-e-instrumentos) | D50 a D54 |
 | [Glosas](#glosas) | D60 a D63 |
-| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 a D72 |
+| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 a D73 |
 | [Ideias não decididas](#ideias-não-decididas) | — |
 
 ## Arquitetura, segurança e processo
@@ -252,6 +252,12 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 ### D72. Dicionário de dados para a chefia
 - **Data:** até 27/11/2026. **Situação:** em vigor.
 - Documento no Claude Docs, "Dicionário de dados: BPA e RAAS a partir do PEC": https://claude.ai/artifact/KdJRBkFCVdA8yhL2TqqaUJ. Atualizar quando uma regra mudar.
+
+### D73. Wiki publicada na aba Wiki do GitHub
+- **Data:** 03/12/2026. **Situação:** em vigor.
+- O original continua na pasta `wiki/`, mudado por pull request, com o teste de links e a verificação de LGPD. A CI converte e publica na aba Wiki a cada mudança na `main`, depois dos testes (`tools/publica_wiki.py`).
+- Ninguém edita direto na aba Wiki: a publicação seguinte apaga a edição, e o que é escrito lá não passa pelas conferências.
+- **Onde:** `tools/publica_wiki.py`, `.github/workflows/testes.yml`.
 
 ## Ideias não decididas
 
