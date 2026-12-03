@@ -1,0 +1,85 @@
+# Regras de LGPD e segurança: ver SECURITY.md. O gancho .githooks/pre-commit confere de novo antes de cada commit.
+
+# ===== Segredos =====
+.env
+.env.*
+!.env.example
+
+# ===== Dados reais (LGPD): nunca versionar =====
+referencia_real/
+saida/
+entrada/
+dados/cnes/
+dados/complementos/
+
+# Saída da inspeção do banco (revela a estrutura interna da unidade)
+inspecao_banco*.txt
+
+# Arquivos de produção do BPA/RAAS (PAxxxxxx.mmm, AAxxxxxx.mmm e protocolos)
+*.JAN
+*.FEV
+*.MAR
+*.ABR
+*.MAI
+*.JUN
+*.JUL
+*.AGO
+*.SET
+*.OUT
+*.NOV
+*.DEZ
+*.jan
+*.fev
+*.mar
+*.abr
+*.mai
+*.jun
+*.jul
+*.ago
+*.set
+*.out
+*.nov
+*.dez
+
+# Relatórios impressos dos sistemas oficiais (podem conter dados pessoais)
+*.PRN
+*.prn
+*.xps
+*.XPS
+
+# Bancos locais do BPA-Mag e do RAAS3 (dados reais)
+*.FDB
+*.fdb
+*.GDB
+*.gdb
+*.GBK
+*.gbk
+*.FBK
+*.fbk
+
+# CSVs de dados: tabela auxiliar sem dado pessoal só entra com exceção explícita (!caminho/arquivo.csv)
+*.csv
+
+# ===== Repositório externo, com Git próprio =====
+esus-mapeamento-sql/
+
+# ===== Python e ferramentas =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ===== Editores e sistema =====
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
