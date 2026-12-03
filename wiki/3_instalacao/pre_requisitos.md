@@ -60,5 +60,5 @@ As versões fixas estão em `requirements.txt` (execução) e `requirements-dev.
 
 [← 3. Instalação e configuração](README.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Instalação local →](instalacao_local.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

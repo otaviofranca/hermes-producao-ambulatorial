@@ -1,1 +1,1 @@
-"""Sistema PEC → RAAS-PSI."""
+"""Geração da RAAS-PSI."""

@@ -23,7 +23,7 @@ Sem integração, o mesmo atendimento é registrado duas vezes: uma no PEC, para
 
 Gerar os arquivos a partir do PEC parece simples, mas o projeto encontrou obstáculos reais:
 
-- **O PEC não tem todos os campos que os layouts exigem.** Não há coluna para origem do paciente, destino, caráter do atendimento, número de autorização nem, de forma direta, uso de drogas. Cada um precisou de uma regra explícita, aprovada pelo responsável e levada à FMS ([Regras de negócio](../5_tecnico/regras_de_negocio.md)).
+- **O PEC não tem todos os campos que os layouts exigem.** Não há coluna para origem do paciente, destino, caráter do atendimento, número de autorização nem, de forma direta, uso de drogas. Cada um precisou de uma regra explícita, que aprovei e levei à FMS ([Regras de negócio](../5_tecnico/regras_de_negocio.md)).
 - **Os programas oficiais não gravam exatamente o que os PDFs descrevem.** O cabeçalho da RAAS tem 159 posições no PDF, mas o RAAS3 grava 146. Só os testes de importação revelaram isso ([História](historia.md)).
 - **Há regras sem norma publicada.** Por exemplo: como somar no campo de controle o paciente identificado por CPF, quando o PDF manda somar o CNS.
 - **O banco do PEC é um armazém de dados (DW)** com dimensões e fatos (`tb_dim_*`, `tb_fat_*`), carga noturna e armadilhas conhecidas, como pessoas repetidas e junções que duplicam linhas ([O PEC e-SUS APS](../2_contexto/pec_esus_aps.md)).
@@ -74,5 +74,5 @@ Um sistema que **lê o PEC e gera os arquivos prontos para importar**, conferido
 
 [← Visão geral](visao_geral.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [A visão do prontuário único →](prontuario_unico.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

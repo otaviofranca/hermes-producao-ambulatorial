@@ -6,7 +6,7 @@ Saídas **reais** dos comandos, capturadas em 01/12/2026 com o banco simulado e 
 
 ```text
 $ python -m pec_bpa_raas --help
-PEC → BPA e RAAS 0.4.0
+Hermes - Produção Ambulatorial 0.4.0
 
 Uso: python -m pec_bpa_raas <comando> [opções]
 
@@ -27,7 +27,7 @@ Ajuda de um comando: python -m pec_bpa_raas <comando> --help
 $ python -m pec_bpa_raas raas --unidade caps_teste --competencia 202610 --validar-apenas
 Folhas: 23 | Ações: 32 | SIGTAP: 202610
 Erros: 9 | Avisos: 2 | {'PROCEDIMENTO_NAO_SIGTAP': 1, 'PACIENTE_DUPLICADO': 4, 'CNS_INVALIDO': 1, 'CAMPO_OBRIGATORIO': 2, 'SEM_DOCUMENTO': 1, 'ETNIA_OBRIGATORIA': 1, 'CID_DO_HISTORICO': 1}
-Relatório: D:\SISTEMA_arquivo\saida\caps_teste\202610\relatorio_raas.txt
+Relatório: D:\hermes-producao-ambulatorial\saida\caps_teste\202610\relatorio_raas.txt
 ```
 
 - **Folhas** é o número de pacientes (linhas `15`), o mesmo valor que vai para o cabeçalho; **Ações** são as linhas `16`; **SIGTAP** é a competência da tabela usada.
@@ -66,7 +66,7 @@ Import-Csv saida\caps_teste\202610\relatorio_raas.txt -Delimiter ';' -Encoding U
 $ python -m pec_bpa_raas bpa --unidade caps_teste --competencia 202610 --validar-apenas
 BPA-C: 2 linhas (8 procedimentos) | BPA-I: 7 linhas | SIGTAP: 202610
 Erros: 7 | Avisos: 1 | {'PROCEDIMENTO_NAO_SIGTAP': 1, 'PACIENTE_DUPLICADO': 4, 'CNS_INVALIDO': 1, 'CAMPO_OBRIGATORIO': 1, 'SEM_DOCUMENTO': 1}
-Relatório: D:\SISTEMA_arquivo\saida\caps_teste\202610\relatorio_bpa.txt
+Relatório: D:\hermes-producao-ambulatorial\saida\caps_teste\202610\relatorio_bpa.txt
 ```
 
 No BPA-C, 2 linhas somam 8 procedimentos, porque cada linha tem uma quantidade. Os mesmos pacientes com problema aparecem nos dois relatórios: o cadastro é o mesmo.
@@ -144,5 +144,5 @@ As variáveis do terminal têm prioridade sobre o `.env` ([Variáveis de ambient
 
 [← Capturas de tela](capturas_de_tela.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Atalhos e comandos →](comandos_e_atalhos.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

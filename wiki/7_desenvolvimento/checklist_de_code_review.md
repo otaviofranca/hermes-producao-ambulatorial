@@ -51,7 +51,7 @@ O que conferir antes de aprovar uma mudança. Os itens das regras inegociáveis 
 ## Git
 
 - [ ] Ramo com nome `tipo/descricao`.
-- [ ] Mensagens de commit no formato `tipo: descrição`, sem coautoria de assistente de IA.
+- [ ] Mensagens de commit no formato `tipo: descrição`, sem linha de coautoria automática (`Co-Authored-By`).
 - [ ] CI verde no pull request.
 
 ## Antes de usar em produção
@@ -70,5 +70,5 @@ Mudanças que afetam o arquivo gerado (layout, regras, consultas) precisam, alé
 
 [← Fluxo de Git](fluxo_de_git.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Testes automatizados →](testes_automatizados.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

@@ -2,7 +2,7 @@
 
 > Fazer do PEC o prontuário único do cidadão: um só registro do cuidado, do qual saem todas as informações de produção que o SUS exige, da Atenção Primária à média e alta complexidade.
 
-Esta é a visão que move o projeto, nas palavras do responsável: o sistema existe para que o PEC seja **o prontuário único que o Ministério da Saúde busca há anos**. Esta página explica a ideia, o que já foi provado e o que ainda precisa ser respondido em cada passo.
+Esta é a visão que move o projeto. Para mim, o sistema existe para que o PEC seja **o prontuário único que o Ministério da Saúde busca há anos**. Esta página explica a ideia, o que já foi provado e o que ainda precisa ser respondido em cada passo.
 
 ## A ideia
 
@@ -68,5 +68,5 @@ O Ministério da Saúde trabalha há anos pela informatização e pela integraç
 
 [← Problema e solução](problema_e_solucao.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [História do projeto →](historia.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

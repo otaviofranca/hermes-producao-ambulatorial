@@ -1,4 +1,4 @@
-# PEC → BPA e RAAS
+# Hermes - Produção Ambulatorial
 
 [![Testes](https://github.com/otaviofranca/hermes-producao-ambulatorial/actions/workflows/testes.yml/badge.svg)](https://github.com/otaviofranca/hermes-producao-ambulatorial/actions/workflows/testes.yml)
 
@@ -13,7 +13,7 @@ Feito para o CAPS AD II Dr. Clidenor, de Teresina (PI). Outras unidades entram s
 
 ```mermaid
 flowchart LR
-    PEC[("Banco do PEC<br>somente leitura")] --> SIS["PEC → BPA e RAAS<br>confere com SIGTAP, CNES e BDSIA"]
+    PEC[("Banco do PEC<br>somente leitura")] --> SIS["Hermes<br>confere com SIGTAP, CNES e BDSIA"]
     SIS -->|sem erro bloqueante| ARQ["RAAS-PSI: AA… e protocolo<br>BPA: PA… e RELEXP.PRN"]
     SIS -->|sempre| REL["Relatório de erros e avisos<br>só com IDs técnicos"]
     ARQ --> OF["Importação no RAAS3<br>e no BPA-Mag"]
@@ -142,3 +142,15 @@ Como as partes se encaixam: [arquitetura.md](docs/arquitetura.md).
 ```
 
 Os testes de banco usam o [banco simulado](docs/operacao/banco_simulado.md) e são pulados sem ele. Em todo pull request e envio à `main`, a CI confere segurança, lint e testes no Linux (com banco simulado) e no Windows. As mudanças entram por ramo e pull request, como descrito em [CONTRIBUTING.md](CONTRIBUTING.md#fluxo-de-trabalho).
+
+## Licença
+
+Copyright (C) 2026 Otávio da Conceição França.
+
+O Hermes é software livre: você pode redistribuí-lo e modificá-lo sob os termos da [GNU General Public License](LICENSE), versão 3 ou, a seu critério, qualquer versão posterior, publicada pela Free Software Foundation. Ele é distribuído na esperança de ser útil, mas **sem nenhuma garantia**, nem mesmo a de comerciabilidade ou de adequação a um fim específico. O texto que vale é o do arquivo [LICENSE](LICENSE), em inglês.
+
+Não fazem parte da licença, porque pertencem a quem os publicou:
+
+- o logotipo da Fundação Municipal de Saúde (`src/pec_bpa_raas/interface/web/logo_fms.png`), marca da FMS de Teresina;
+- os documentos oficiais do DATASUS e do Ministério da Saúde em `docs/oficiais/`;
+- os dados públicos do DATASUS em `dados/` (SIGTAP e versões do BDSIA).

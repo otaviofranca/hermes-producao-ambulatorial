@@ -1,8 +1,8 @@
 # Código de conduta
 
-Este projeto lida com o cuidado de pessoas em sofrimento psíquico e com dados de saúde. A conduta esperada de quem participa, pessoas ou assistentes de IA, parte de dois compromissos: **respeito às pessoas** e **respeito aos dados**.
+Este projeto lida com o cuidado de pessoas em sofrimento psíquico e com dados de saúde. A conduta esperada de quem participa parte de dois compromissos: **respeito às pessoas** e **respeito aos dados**.
 
-> Texto proposto na criação desta wiki, em 01/12/2026, inspirado no espírito do Contributor Covenant e adaptado ao projeto. Vale enquanto o responsável pelo sistema não decidir outro.
+> Texto adotado na criação desta wiki, em 01/12/2026, inspirado no espírito do Contributor Covenant e adaptado ao projeto.
 
 ## Respeito às pessoas
 
@@ -26,17 +26,13 @@ Este projeto lida com o cuidado de pessoas em sofrimento psíquico e com dados d
 - Relatar resultados como são: teste que falhou, etapa que não foi feita, dúvida que continua aberta.
 - Dar crédito às fontes e respeitar as licenças de quem contribuiu de fora ([Licença e créditos](licenca_e_creditos.md)).
 
-## Assistentes de IA
-
-Assistentes de IA, como o Claude Code, seguem as regras de [CLAUDE.md](../../CLAUDE.md), além deste código: as seis regras inegociáveis, as decisões registradas, a confirmação do responsável antes de commit, envio ou qualquer ação irreversível, e nenhuma coautoria nos commits ([D06](../../docs/decisoes.md#d06-commit-e-push-só-quando-o-responsável-pedir)).
-
 ## Quando algo não vai bem
 
 1. Se possível, converse diretamente e com respeito com a pessoa envolvida.
-2. Se não resolver, ou se for grave, fale com o responsável pelo sistema.
+2. Se não resolver, ou se for grave, fale com o mantenedor.
 3. Exposição de dados é incidente de segurança: siga o [SECURITY.md](../../SECURITY.md) e avise a FMS quando for o caso (LGPD, art. 48).
 
-O responsável pelo sistema decide as medidas, que podem ir de uma conversa até a retirada do acesso ao repositório.
+O mantenedor decide as medidas, que podem ir de uma conversa até a retirada do acesso ao repositório.
 
 ## Leia também
 
@@ -50,5 +46,5 @@ O responsável pelo sistema decide as medidas, que podem ir de uma conversa até
 
 [← Canais de comunicação](canais_de_comunicacao.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Licença e créditos →](licenca_e_creditos.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

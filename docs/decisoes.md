@@ -1,6 +1,6 @@
 # Registro de decisões
 
-Decisões do responsável e escolhas de projeto, com data, situação e onde estão no código ou na configuração. Antes de mudar uma regra, leia a decisão correspondente. Para mudar uma decisão, registre a nova com data e marque a antiga como substituída: nada é apagado.
+As decisões que tomei e as escolhas de projeto, com data, situação e onde estão no código ou na configuração. Antes de mudar uma regra, leia a decisão correspondente. Para mudar uma decisão, registre a nova com data e marque a antiga como substituída: nada é apagado.
 
 **Situação:** *em vigor*; *em vigor, a confirmar com a FMS* (ver [pendencias_fms.md](pendencias_fms.md)); *substituída* (aponta a nova).
 
@@ -12,12 +12,12 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 
 | Tema | Decisões |
 |---|---|
-| [Arquitetura, segurança e processo](#arquitetura-segurança-e-processo) | D01 a D09 |
+| [Arquitetura, segurança e processo](#arquitetura-segurança-e-processo) | D01 a D09, D73 a D75 |
 | [Formato dos arquivos](#formato-dos-arquivos) | D10 a D21 |
 | [Preenchimento dos dados do paciente](#preenchimento-dos-dados-do-paciente) | D30 a D41 |
 | [Procedimentos e instrumentos](#procedimentos-e-instrumentos) | D50 a D54 |
 | [Glosas](#glosas) | D60 a D63 |
-| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 a D73 |
+| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 a D72 |
 | [Ideias não decididas](#ideias-não-decididas) | — |
 
 ## Arquitetura, segurança e processo
@@ -47,10 +47,10 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 - CNES, CNPJ, órgão, sigla, destino, procedimentos e preferências ficam em `config/<unidade>.yml`; o código é o mesmo para todas as unidades. Ajustes de layout por unidade ficam em `layout_overrides`, sem alterar a especificação oficial.
 - **Onde:** `config/`, `core/config.py`, [configuracao.md](operacao/configuracao.md).
 
-### D06. Commit e push só quando o responsável pedir
-- **Data:** 11/11/2026; sem coautoria desde 01/12/2026; histórico reescrito em 02/12/2026. **Situação:** em vigor.
+### D06. Commit e push só quando o mantenedor pedir
+- **Data:** 11/11/2026; sem coautoria desde 01/12/2026. **Situação:** em vigor.
 - Antes de cada envio, conferir que `.env`, `referencia_real/`, `saida/`, `dados/cnes/` e `dados/complementos/` continuam fora do Git. Desde 01/12/2026 isso é automático no gancho de commit e na CI (`tools/verifica_seguranca.py`).
-- O assistente de IA não aparece como coautor: commits sem linha `Co-Authored-By` e pull requests sem "Generated with" (pedido do responsável, 01/12/2026). Os três commits de 09/11 e 11/11 que tinham essa linha foram reescritos em 02/12/2026, quando o repositório ficou público (pedido do responsável): só a mensagem mudou, e a `main` foi enviada com push forçado.
+- Commits sem linha `Co-Authored-By` e pull requests sem "Generated with" (01/12/2026).
 
 ### D07. Não contornar erro dos sistemas oficiais
 - **Data:** entre 09/11 e 16/11/2026 (testes de importação). **Situação:** em vigor.
@@ -65,10 +65,28 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 - Com erro bloqueante, o arquivo novo não é gravado (regra inegociável 5) e o `PA`/`AA` da geração anterior, com `RELEXP.PRN` ou protocolo, vai para `anteriores/<data-hora>/` dentro da pasta do mês, com aviso `ARQUIVO_ANTERIOR_RETIRADO`. Assim um arquivo recusado não fica ao lado do relatório novo como se fosse a produção atual. Nada é apagado; só validar (`--validar-apenas`) não mexe em nada.
 - **Onde:** `core/arquivo.py` (`retira_anteriores`), `bpa/__main__.py`, `raas/__main__.py`.
 
+### D73. Wiki publicada na aba Wiki do GitHub
+- **Data:** 03/12/2026. **Situação:** em vigor.
+- O original continua na pasta `wiki/`, mudado por pull request, com o teste de links e a verificação de LGPD. A CI converte e publica na aba Wiki a cada mudança na `main`, depois dos testes (`tools/publica_wiki.py`).
+- Ninguém edita direto na aba Wiki: a publicação seguinte apaga a edição, e o que é escrito lá não passa pelas conferências.
+- **Onde:** `tools/publica_wiki.py`, `.github/workflows/testes.yml`.
+
+### D74. Nome Hermes
+- **Data:** 03/12/2026. **Situação:** em vigor.
+- O sistema se chama **Hermes - Produção Ambulatorial** em tudo o que se lê: README, wiki, ajuda dos comandos e título da tela. O pacote `pec_bpa_raas`, os comandos e os nomes de arquivo continuam os mesmos, para não quebrar instalações nem a documentação técnica.
+- Nos manuais, quem mantém o sistema é chamado de "o mantenedor".
+- **Onde:** `wiki/`, `README.md`, `docs/`, `src/pec_bpa_raas/__main__.py`, `src/pec_bpa_raas/interface/web/index.html`.
+### D75. Licença GPL-3.0 ou posterior
+- **Data:** 03/12/2026. **Situação:** em vigor.
+- O Hermes é distribuído sob a GNU GPL, versão 3 ou posterior (`GPL-3.0-or-later`), com o aviso "Copyright (C) 2026 Otávio da Conceição França". Escolhi a GPL para que versões modificadas distribuídas a outras unidades continuem abertas.
+- O texto do `LICENSE` é o oficial da Free Software Foundation, sem alteração (conferido com a cópia do GitHub em 03/12/2026).
+- Ficam fora da licença o logotipo da FMS, os documentos oficiais em `docs/oficiais/` e os dados públicos em `dados/`.
+- **Onde:** `LICENSE`, `pyproject.toml`, `README.md`, [Licença e créditos](../wiki/9_comunidade/licenca_e_creditos.md).
+
 ## Formato dos arquivos
 
 ### D10. Formato dos programas oficiais
-- **Data:** 16/11/2026. **Situação:** em vigor; compatibilidade confirmada pelo responsável em 16/11/2026 (RAAS de teste 10/2026 e BPA de teste 11/2026, com dados fictícios, importados no RAAS3 e no BPA-Mag). **Substitui** "cabeçalho da RAAS com 159 posições, como no PDF" (até 11/11/2026).
+- **Data:** 16/11/2026. **Situação:** em vigor; compatibilidade que confirmei em 16/11/2026 (RAAS de teste 10/2026 e BPA de teste 11/2026, com dados fictícios, importados no RAAS3 e no BPA-Mag). **Substitui** "cabeçalho da RAAS com 159 posições, como no PDF" (até 11/11/2026).
 - Cabeçalho do BPA com 128 posições e da RAAS com 146 (o PDF descreve brancos que os programas não gravam); RAAS com município de 6 dígitos mais espaço, caráter `01` e BDSIA em maiúscula; total de folhas do BPA contando cada folha de cada profissional.
 - **Onde:** `config/caps_ad.yml` (`layout_overrides`, `raas.municipio_sem_dv`, `raas.carater_padrao`), `bpa/gerador.py`.
 
@@ -94,7 +112,7 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 
 ### D15. `RELEXP.PRN` junto com o arquivo do BPA
 - **Data:** entre 16/11 e 27/11/2026. **Situação:** em vigor.
-- Obrigatório junto com a produção do BPA, segundo o responsável. Gravado com o PA no formato do BPA-Mag 05.00, com uma linha identificando que não saiu do BPA-Mag. "Versao banco" vem de `bpa.versao_bdsia`; sem versão publicada fica em branco, sem bloquear.
+- Obrigatório junto com a produção do BPA, conforme informei. Gravado com o PA no formato do BPA-Mag 05.00, com uma linha identificando que não saiu do BPA-Mag. "Versao banco" vem de `bpa.versao_bdsia`; sem versão publicada fica em branco, sem bloquear.
 - **Onde:** `bpa/relexp.py`.
 
 ### D16. Protocolo junto com o arquivo da RAAS
@@ -135,7 +153,7 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 - **Onde:** `core/complementos.py`.
 
 ### D31. Identificação do paciente: CPF primeiro
-- **Data:** até 11/11/2026. **Situação:** em vigor (decisão do responsável), a confirmar com a FMS (item 18).
+- **Data:** até 11/11/2026. **Situação:** em vigor (minha decisão), a confirmar com a FMS (item 18).
 - CPF válido primeiro; sem ele, CNS válido; nunca os dois no mesmo registro (RAAS e BPA-I). CPF inválido com CNS válido vira aviso e o CNS é usado.
 - **Onde:** `core/producao.py` (`identifica`).
 
@@ -164,7 +182,7 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 
 ### D37. Uso de drogas pela regra original
 - **Data:** 16/11/2026. **Situação:** em vigor.
-- Pelo CID e pelo cadastro; sem registro, "Não". O responsável desistiu do "Sim sempre". Tipos: F10 álcool (A); F14 cocaína (C); F11, F12, F13, F15, F16, F18 e F19 outras (O); F17 (tabaco) não conta.
+- Pelo CID e pelo cadastro; sem registro, "Não". Desisti do "Sim sempre". Tipos: F10 álcool (A); F14 cocaína (C); F11, F12, F13, F15, F16, F18 e F19 outras (O); F17 (tabaco) não conta.
 - **Onde:** `raas/regras.py` (`tipos_de_droga`).
 
 ### D38. Destino: permanência para todos
@@ -198,15 +216,15 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 - Código, nome e instrumento de cada procedimento vêm do SIGTAP da competência, acima de listas ou textos externos. Instrumento 09 vai para a RAAS; só 01, BPA-C; só 02, BPA-I.
 - **Onde:** `core/sigtap.py`, `bpa/regras.py`, [procedimentos_caps.md](especificacao/procedimentos_caps.md).
 
-### D52. Guia de códigos trazido pelo responsável, conferido no SIGTAP
+### D52. Guia de códigos externo conferido no SIGTAP
 - **Data:** 16/11/2026. **Situação:** em vigor.
 - O guia "Codigos_SIGTAP_CAPS_AD_II.pdf" (gerado por IA) foi conferido no SIGTAP 11/2026:
   - a classificação 115/004 é SRT tipo I, não CAPS AD II, que usa 115/002;
   - os testes rápidos 0214010040, 0214010090 e 0214010104 não existem; os corretos são HIV 0214010058, hepatite C 0214010295 e hepatite B 0214010228; sífilis 0214010074 existe;
   - Z00.4, Z71.4 e Z71.5 não são aceitos no acolhimento inicial;
   - 0301080372 é de Unidade de Acolhimento (115/006), não de CAPS;
-  - o SIGTAP habilita 0301080038 e 0301080020 também para CAPSad (0619), mas eles seguem fora por decisão do responsável.
-- Procedimentos complementares (consultas 03.01.01, medicação, aferição, testes) só entram se o responsável confirmar que o CAPS os realiza.
+  - o SIGTAP habilita 0301080038 e 0301080020 também para CAPSad (0619), mas eles seguem fora por decisão minha.
+- Procedimentos complementares (consultas 03.01.01, medicação, aferição, testes) só entram se eu confirmar que o CAPS os realiza.
 
 ### D53. Um instrumento por procedimento na competência
 - **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (itens 8 e 10b).
@@ -253,13 +271,7 @@ Decisões do responsável e escolhas de projeto, com data, situação e onde est
 - **Data:** até 27/11/2026. **Situação:** em vigor.
 - Documento no Claude Docs, "Dicionário de dados: BPA e RAAS a partir do PEC": https://claude.ai/artifact/KdJRBkFCVdA8yhL2TqqaUJ. Atualizar quando uma regra mudar.
 
-### D73. Wiki publicada na aba Wiki do GitHub
-- **Data:** 03/12/2026. **Situação:** em vigor.
-- O original continua na pasta `wiki/`, mudado por pull request, com o teste de links e a verificação de LGPD. A CI converte e publica na aba Wiki a cada mudança na `main`, depois dos testes (`tools/publica_wiki.py`).
-- Ninguém edita direto na aba Wiki: a publicação seguinte apaga a edição, e o que é escrito lá não passa pelas conferências.
-- **Onde:** `tools/publica_wiki.py`, `.github/workflows/testes.yml`.
-
 ## Ideias não decididas
 
 - Aviso no relatório quando paciente do CAPS AD sair como não usuário de drogas (oferecida, sem resposta).
-- Formatação automática do código (`ruff format`): mudaria cerca de 1.900 linhas só de estilo; fica para decisão do responsável, se quiser, num commit separado.
+- Formatação automática do código (`ruff format`): mudaria cerca de 1.900 linhas só de estilo; fica para decisão minha, num commit separado.

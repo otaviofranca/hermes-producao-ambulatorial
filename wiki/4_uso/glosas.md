@@ -87,5 +87,5 @@ Uma divergência está registrada: o formulário oficial da RAAS diz "Hospital G
 
 [← Relatório de validação](relatorio_de_validacao.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Perguntas frequentes →](faq.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

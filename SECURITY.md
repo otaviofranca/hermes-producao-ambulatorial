@@ -8,7 +8,7 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 2. **Dado pessoal só onde é indispensável:** nos arquivos de produção (`saida/`), nas correções de glosa (`dados/complementos/`), na base do CNES (`dados/cnes/`) e, na tela, em memória.
 3. **Nunca** em: Git, logs, mensagens de erro, relatórios do sistema, conversas com IA, e-mails de suporte.
 4. **Testes só com dados fictícios.** Os arquivos reais de `referencia_real/` são lidos só para conferir estrutura e contagens.
-5. **Sem contorno:** nenhuma proteção abaixo é desligada para "resolver rápido". Se uma atrapalhar, registre o problema e decida com o responsável.
+5. **Sem contorno:** nenhuma proteção abaixo é desligada para "resolver rápido". Se uma atrapalhar, registre o problema e decida com o mantenedor.
 
 ## Onde estão os dados
 
@@ -44,7 +44,7 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 - Sem log de pedidos e sem rastreamento de erro; pedidos maiores que 100 KB são recusados.
 - Unidade e competência são conferidas antes de virar caminho de pasta.
 - Fecha sozinha 3 minutos depois que a janela é fechada.
-- Nomes de pacientes aparecem só na tela, buscados no PEC na hora (exceção autorizada pelo responsável); CPF e CNS aparecem mascarados nas fichas.
+- Nomes de pacientes aparecem só na tela, buscados no PEC na hora (exceção autorizada, D02); CPF e CNS aparecem mascarados nas fichas.
 
 **Riscos aceitos:** a senha da tela aparece na linha de comando do navegador e pode ser vista por outros programas do mesmo usuário do Windows enquanto a janela está aberta. Quem tem esse acesso já tem acesso aos arquivos da unidade; por isso o risco foi aceito.
 
@@ -69,11 +69,11 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 - As ações da CI são fixadas pelo hash do commit, não por nome de versão.
 - O Dependabot avisa uma vez por mês quando há versão nova. Para receber na hora os alertas de vulnerabilidade, ative-os no GitHub, em Settings > Code security > Dependabot alerts.
 
-### Assistentes de IA (Claude)
+### Assistentes de IA
 
 - Não cole dados reais no chat; descreva a estrutura.
 - Ferramentas que leem arquivos reais (`tools/analisa_referencia.py`, `tests/test_referencia_real.py`) mostram só estrutura e contagens. Não rode os testes com `pytest -l`, que mostraria variáveis locais.
-- As regras para o Claude Code estão em [CLAUDE.md](CLAUDE.md).
+- As mesmas regras, para assistentes de programação, estão no [CLAUDE.md](CLAUDE.md).
 
 ## Antes de enviar ao GitHub
 
@@ -86,8 +86,8 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 1. **Não envie** (`git push`).
 2. Ainda não houve commit: `git restore --staged <arquivo>`.
 3. Houve commit, mas não envio: `git reset --soft HEAD~1` desfaz o commit e mantém os arquivos; tire o arquivo e faça o commit de novo.
-4. Já foi enviado: avise o responsável e a FMS, porque é incidente de segurança (LGPD, art. 48). Remova o arquivo de todo o histórico (`git filter-repo`), envie de novo com `--force`, peça ao suporte do GitHub a limpeza dos caches e troque qualquer senha exposta.
+4. Já foi enviado: avise o mantenedor e a FMS, porque é incidente de segurança (LGPD, art. 48). Remova o arquivo de todo o histórico (`git filter-repo`), envie de novo com `--force`, peça ao suporte do GitHub a limpeza dos caches e troque qualquer senha exposta.
 
 ## Como relatar um problema de segurança
 
-Fale direto com o responsável pelo sistema. **Não abra issue**: o repositório é público, e qualquer pessoa leria o relato. Não inclua dados de pacientes no relato: descreva o problema e onde ele acontece.
+Fale direto com o mantenedor ([otaviofranca](https://github.com/otaviofranca)). **Não abra issue**: o repositório é público, e qualquer pessoa leria o relato. Não inclua dados de pacientes no relato: descreva o problema e onde ele acontece.

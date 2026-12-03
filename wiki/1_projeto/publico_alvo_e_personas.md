@@ -80,11 +80,11 @@ Detalhes em [Configuração de banco de dados](../3_instalacao/banco_de_dados.md
 
 ## Quem mantém o código
 
-**Quem é:** o responsável pelo sistema, outros desenvolvedores e assistentes de IA, como o Claude Code, que seguem o [CLAUDE.md](../../CLAUDE.md).
+**Quem é:** eu, que mantenho o sistema, e quem mais quiser contribuir.
 
 **Objetivos:** mudar o sistema com segurança, sem quebrar regras nem expor dados.
 
-**O que o projeto oferece:** regras inegociáveis, decisões registradas, 380 testes, CI, verificação de LGPD no commit e esta wiki. Comece pelo [Guia de contribuição](../7_desenvolvimento/guia_de_contribuicao.md).
+**O que o projeto oferece:** regras inegociáveis, decisões registradas, 385 testes, CI, verificação de LGPD no commit e esta wiki. Comece pelo [Guia de contribuição](../7_desenvolvimento/guia_de_contribuicao.md).
 
 ## Outra unidade interessada
 
@@ -112,5 +112,5 @@ Detalhes em [Configuração de banco de dados](../3_instalacao/banco_de_dados.md
 
 [← História do projeto](historia.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Status do projeto →](status.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

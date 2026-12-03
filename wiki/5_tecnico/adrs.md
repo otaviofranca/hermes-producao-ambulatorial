@@ -149,5 +149,5 @@ As escolhas estruturais do sistema, no formato de registro de decisão de arquit
 
 [← Stack tecnológica](stack_tecnologica.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Regras de negócio →](regras_de_negocio.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

@@ -1,4 +1,4 @@
-"""PEC → BPA e RAAS: gera os arquivos de produção do DATASUS a partir do PEC e-SUS APS.
+"""Hermes - Produção Ambulatorial: gera os arquivos de produção do DATASUS a partir do PEC e-SUS APS.
 
 Subpacotes:
 - core: layout de largura fixa, validadores, relatório, banco, SIGTAP, CNES, BDSIA e glosas;

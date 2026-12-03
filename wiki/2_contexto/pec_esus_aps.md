@@ -86,5 +86,5 @@ O roteiro completo, com o que fazer em cada resultado, está em [verificar_banco
 
 [← Instrumentos de registro da produção](instrumentos_de_registro.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Do atendimento ao faturamento →](do_atendimento_ao_faturamento.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

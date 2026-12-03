@@ -1,1 +1,1 @@
-"""Núcleo comum dos sistemas PEC → BPA e PEC → RAAS."""
+"""Núcleo comum do Hermes: o que o BPA e a RAAS compartilham."""

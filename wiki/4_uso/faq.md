@@ -47,13 +47,13 @@ Uma geração foi bloqueada, e o arquivo da geração anterior foi movido para `
 Clique em **Corrigir** no erro `SEM_DOCUMENTO` e digite um dos dois na ficha. O número vale para todos os meses, até o PEC ser preenchido ([D30](../../docs/decisoes.md#d30-a-unidade-não-digita-dados-por-paciente)).
 
 **Por que o CPF tem prioridade sobre o cartão SUS?**
-É decisão do responsável, a confirmar com a FMS: CPF válido primeiro; sem ele, o CNS; nunca os dois no mesmo registro ([D31](../../docs/decisoes.md#d31-identificação-do-paciente-cpf-primeiro)). O teste de importação de 16/11/2026 aceitou pacientes identificados por CPF.
+É uma decisão de projeto, a confirmar com a FMS: CPF válido primeiro; sem ele, o CNS; nunca os dois no mesmo registro ([D31](../../docs/decisoes.md#d31-identificação-do-paciente-cpf-primeiro)). O teste de importação de 16/11/2026 aceitou pacientes identificados por CPF.
 
 **Uma atividade em grupo não entrou no BPA-I. Por quê?**
 Porque não tinha participantes identificados. Registre os participantes no PEC (aviso `ATIVIDADE_SEM_PARTICIPANTE`).
 
 **Por que todos os pacientes saem como "permanência", mesmo com alta?**
-Por decisão do responsável, a confirmar com a FMS: as condutas do PEC não são lidas para o destino; só o óbito do cadastro o muda. A ficha de glosa permite mudar o destino de um paciente ([D38](../../docs/decisoes.md#d38-destino-permanência-para-todos)).
+Por decisão de projeto, a confirmar com a FMS: as condutas do PEC não são lidas para o destino; só o óbito do cadastro o muda. A ficha de glosa permite mudar o destino de um paciente ([D38](../../docs/decisoes.md#d38-destino-permanência-para-todos)).
 
 **Por que a origem é sempre "demanda espontânea"?**
 Porque o PEC não permite informar as outras origens ([D34](../../docs/decisoes.md#d34-origem-do-paciente-demanda-espontânea)).
@@ -110,5 +110,5 @@ Num ramo, com teste, documentação e pull request ([Guia de contribuição](../
 
 [← Glosas](glosas.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [5. Técnico →](../5_tecnico/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

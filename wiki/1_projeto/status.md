@@ -12,7 +12,7 @@ Fotografia de **01/12/2026**, versão 0.4.0. A situação viva, atualizada a cad
 
 | Frente | Situação | Próximo passo |
 |---|---|---|
-| Código | Pacote organizado, 380 testes passando (inclusive os 32 de banco, no banco simulado), cobertura de 85%, CI verde | Mudanças novas por ramo e pull request |
+| Código | Pacote organizado, 385 testes passando (inclusive os 32 de banco, no banco simulado), cobertura de 85%, CI verde | Mudanças novas por ramo e pull request |
 | PEC real | **Sem acesso**: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir a verificação; o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a, rodar a consistência e trazer o relatório |
 | RAAS3 | Formato aceito em 16/11; o arquivo atual, com as admissões corrigidas em 27/11, ainda não foi importado | Importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os 7 pacientes fictícios** |
@@ -40,7 +40,7 @@ Fotografia de **01/12/2026**, versão 0.4.0. A situação viva, atualizada a cad
 |---|---|---|
 | CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito com dados fictícios; falta o teste com o PEC real |
 | CA02 | Campo de controle recalculado igual ao dos arquivos reais de referência | Confere em todos, exceto os 2 de janeiro/2021 (D21) |
-| CA03 | Todos os testes passando na CI | 380 testes, inclusive os de banco no banco simulado |
+| CA03 | Todos os testes passando na CI | 385 testes, inclusive os de banco no banco simulado |
 | CA04 | Consultas confirmadas no banco real do CAPS | Pendente: sem acesso ao PEC real |
 
 ## Riscos conhecidos
@@ -78,5 +78,5 @@ Lista completa em [docs/pendencias_fms.md](../../docs/pendencias_fms.md).
 
 [← Público-alvo e personas](publico_alvo_e_personas.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Roadmap →](roadmap.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

@@ -142,5 +142,5 @@ Tudo o que é da unidade num arquivo YAML conferido ao carregar, inclusive os aj
 
 [← Tutoriais passo a passo](tutoriais.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Capturas de tela →](capturas_de_tela.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

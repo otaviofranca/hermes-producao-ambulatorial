@@ -6,7 +6,7 @@
 
 Uma das duas formas:
 
-- **Com Git:** `git clone` do repositório, numa pasta de nome curto, como `D:\SISTEMA_arquivo`.
+- **Com Git:** `git clone` do repositório, numa pasta direto no disco, como `D:\hermes-producao-ambulatorial`.
 - **Sem Git:** no GitHub, **Code > Download ZIP**, e extrair. O instalador funciona sem Git; só o gancho de commit, que é de desenvolvimento, fica de fora.
 
 ### 2. Rodar o instalador
@@ -108,5 +108,5 @@ Conferência do ambiente de desenvolvimento:
 
 [← Pré-requisitos do sistema](pre_requisitos.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Configuração via Docker →](docker.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

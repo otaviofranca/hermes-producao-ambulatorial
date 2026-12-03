@@ -90,7 +90,7 @@ Com erro bloqueante, nada é gravado, e o arquivo de uma geração anterior sai 
 
 - Nada de dado real no chat: descreva a estrutura.
 - Ferramentas que leem arquivos reais mostram só estrutura e contagens. Não rode `pytest -l`.
-- Regras para o Claude Code em [CLAUDE.md](../../CLAUDE.md).
+- As mesmas regras, para assistentes de programação, estão no [CLAUDE.md](../../CLAUDE.md).
 
 ## Antes de enviar ao GitHub
 
@@ -100,7 +100,7 @@ Com erro bloqueante, nada é gravado, e o arquivo de uma geração anterior sai 
 
 ## Incidente
 
-Se um dado pessoal for parar no Git: não envie; tire do commit; se já foi enviado, avise o responsável e a FMS, porque é incidente de segurança (LGPD, art. 48), e siga o roteiro de limpeza de [SECURITY.md](../../SECURITY.md#se-um-dado-pessoal-for-parar-no-git).
+Se um dado pessoal for parar no Git: não envie; tire do commit; se já foi enviado, avise o mantenedor e a FMS, porque é incidente de segurança (LGPD, art. 48), e siga o roteiro de limpeza de [SECURITY.md](../../SECURITY.md#se-um-dado-pessoal-for-parar-no-git).
 
 ## Leia também
 
@@ -114,5 +114,5 @@ Se um dado pessoal for parar no Git: não envie; tire do commit; se já foi envi
 
 [← Mapeamento do PEC](mapeamento_pec.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Como estender o sistema →](como_estender.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

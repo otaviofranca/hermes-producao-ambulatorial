@@ -67,7 +67,7 @@ Recrie pela receita de [banco_simulado.md](../../docs/operacao/banco_simulado.md
 - Guarde em local protegido, com acesso só de quem precisa, seguindo a orientação da FMS.
 - Não guarde em pen drive solto, nuvem pessoal ou e-mail.
 - Apague cópias antigas que não são mais necessárias.
-- Perda ou vazamento de cópia é incidente de segurança: avise o responsável e a FMS ([SECURITY.md](../../SECURITY.md)).
+- Perda ou vazamento de cópia é incidente de segurança: avise o mantenedor e a FMS ([SECURITY.md](../../SECURITY.md)).
 
 ## Leia também
 
@@ -81,5 +81,5 @@ Recrie pela receita de [banco_simulado.md](../../docs/operacao/banco_simulado.md
 
 [← Monitoramento e logs](monitoramento_e_logs.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [9. Comunidade →](../9_comunidade/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

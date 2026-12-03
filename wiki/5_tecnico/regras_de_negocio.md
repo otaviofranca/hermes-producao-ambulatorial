@@ -46,7 +46,7 @@ As regras que o sistema aplica, em linguagem direta. Cada uma vem de uma decisã
 |---|---|---|
 | [D50](../../docs/decisoes.md#d50-foco-inicial-no-caps-ad-ii) | Foco inicial no CAPS AD II, com 18 procedimentos permitidos; fora da lista, aviso e fora do arquivo. Terceiro turno e acolhimento noturno ficam de fora (CAPS III) | A confirmar com a FMS |
 | [D51](../../docs/decisoes.md#d51-o-sigtap-é-a-referência) | O SIGTAP da competência é a referência de código, nome e instrumento: 09 RAAS; só 01 BPA-C; só 02 BPA-I | Em vigor |
-| [D52](../../docs/decisoes.md#d52-guia-de-códigos-trazido-pelo-responsável-conferido-no-sigtap) | Guia de códigos externo conferido no SIGTAP; erros corrigidos (classificação 115/002 para CAPS AD II; códigos de teste rápido corretos; CIDs não aceitos). Procedimentos complementares só com confirmação do responsável | Em vigor |
+| [D52](../../docs/decisoes.md#d52-guia-de-códigos-externo-conferido-no-sigtap) | Guia de códigos externo conferido no SIGTAP; erros corrigidos (classificação 115/002 para CAPS AD II; códigos de teste rápido corretos; CIDs não aceitos). Procedimentos complementares só com confirmação do mantenedor | Em vigor |
 | [D53](../../docs/decisoes.md#d53-um-instrumento-por-procedimento-na-competência) | Quando o SIGTAP aceita BPA-C e BPA-I, um só por procedimento na competência: padrão BPA-I, com exceções por código; os dois no mesmo arquivo PA; atividade sem participantes não entra no BPA-I | A confirmar com a FMS |
 | [D54](../../docs/decisoes.md#d54-contagem-no-bpa-c) | BPA-C: ação institucional conta 1 por atividade; matriciamento, 1 por usuário (guia de saúde mental da SMS de Porto Alegre, 2024) | A confirmar com a FMS |
 
@@ -86,5 +86,5 @@ Estão em [docs/decisoes.md](../../docs/decisoes.md#ideias-não-decididas) e no 
 
 [← Decisões de arquitetura (ADRs)](adrs.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Layouts dos arquivos →](layouts.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

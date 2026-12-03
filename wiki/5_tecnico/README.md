@@ -21,5 +21,5 @@ Como o sistema é construído: arquitetura, decisões, regras, formatos e segura
 
 [← Perguntas frequentes](../4_uso/faq.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Arquitetura do sistema →](arquitetura.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

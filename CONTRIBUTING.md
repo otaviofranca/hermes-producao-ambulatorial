@@ -6,7 +6,7 @@ Guia para quem desenvolve o sistema, inclusive com o Claude Code (que também se
 
 - As **regras inegociáveis** ([requisitos](docs/requisitos.md#requisitos-não-funcionais), RNF01 a RNF06) valem acima de qualquer conveniência.
 - Mudanças pequenas, cada uma com teste, verificadas antes da próxima.
-- Decisão de negócio é do responsável pelo sistema: pergunte e registre a resposta em `docs/decisoes.md`.
+- Decisão de negócio é do mantenedor: pergunte e registre a resposta em `docs/decisoes.md`.
 
 ## Ambiente
 
@@ -49,14 +49,14 @@ Use o Python do `.venv` (ou ative o ambiente). Nunca rode `pytest -l` com `refer
    - [docs/situacao.md](docs/situacao.md), com uma entrada no diário;
    - o documento de operação ou de especificação afetado;
    - a página da [wiki](wiki/README.md) afetada; se a lista ou os títulos das páginas mudaram, rode `python tools/gera_navegacao_wiki.py`. A aba Wiki do GitHub é publicada pela CI; não edite lá ([D73](docs/decisoes.md#d73-wiki-publicada-na-aba-wiki-do-github)).
-5. Faça o commit com mensagem curta em português, no imperativo, com o tipo na frente: `correcao: conta folhas por profissional no BPA-I`. Tipos: `funcionalidade`, `correcao`, `docs`, `testes`, `refatoracao`, `seguranca`, `manutencao`. Sem linha de coautoria de assistente de IA (`Co-Authored-By`), conforme a D06 de [decisoes.md](docs/decisoes.md).
-6. Envio (`git push`) e pull request só quando o responsável pedir. A CI precisa passar.
+5. Faça o commit com mensagem curta em português, no imperativo, com o tipo na frente: `correcao: conta folhas por profissional no BPA-I`. Tipos: `funcionalidade`, `correcao`, `docs`, `testes`, `refatoracao`, `seguranca`, `manutencao`. Sem linha de coautoria automática (`Co-Authored-By`), conforme a D06 de [decisoes.md](docs/decisoes.md).
+6. Envio (`git push`) e pull request só quando o mantenedor pedir. A CI precisa passar.
 
 ## Estilo de código
 
 - Python 3.11+. Nomes, mensagens, comentários e documentação em português.
 - Funções pequenas e diretas. Sem frameworks; dependência nova só com motivo registrado no CHANGELOG.
-- Linhas de até 160 caracteres e `ruff check` limpo. A formatação automática (`ruff format`) não é usada: mudaria quase 1.900 linhas só de estilo e fica para decisão do responsável.
+- Linhas de até 160 caracteres e `ruff check` limpo. A formatação automática (`ruff format`) não é usada: mudaria quase 1.900 linhas só de estilo e fica para decisão do mantenedor.
 - Todo módulo começa com docstring dizendo o que faz e, quando tocar em dados, a garantia de LGPD.
 - Nada de dado pessoal em exceção, `print` ou log: use IDs técnicos. `except Exception` só com `# noqa: BLE001` e o motivo.
 - Caminhos sempre por `pec_bpa_raas.caminhos`, nunca calculados a partir de `__file__`.

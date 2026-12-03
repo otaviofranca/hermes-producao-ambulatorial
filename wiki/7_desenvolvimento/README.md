@@ -1,6 +1,6 @@
 # 7. Desenvolvimento
 
-Para quem muda o código, os testes ou a documentação, pessoas ou assistentes de IA. A referência curta é o [CONTRIBUTING.md](../../CONTRIBUTING.md); as regras para o Claude Code estão no [CLAUDE.md](../../CLAUDE.md).
+Para quem muda o código, os testes ou a documentação. A referência curta é o [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 | Página | Conteúdo |
 |---|---|
@@ -16,5 +16,5 @@ Para quem muda o código, os testes ou a documentação, pessoas ou assistentes 
 
 [← Integrações de terceiros](../6_api/integracoes.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Guia de contribuição →](guia_de_contribuicao.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

@@ -34,7 +34,7 @@ O que três semanas de testes de importação, decisões e incidentes ensinaram.
 
 **O que aconteceu:** um guia de códigos gerado por IA trazia classificação de serviço trocada, códigos de teste rápido que não existem e CIDs não aceitos.
 
-**Hoje:** o SIGTAP da competência é a referência para código, nome e instrumento de cada procedimento ([D51](../../docs/decisoes.md#d51-o-sigtap-é-a-referência), [D52](../../docs/decisoes.md#d52-guia-de-códigos-trazido-pelo-responsável-conferido-no-sigtap)).
+**Hoje:** o SIGTAP da competência é a referência para código, nome e instrumento de cada procedimento ([D51](../../docs/decisoes.md#d51-o-sigtap-é-a-referência), [D52](../../docs/decisoes.md#d52-guia-de-códigos-externo-conferido-no-sigtap)).
 
 ### 6. Banco simulado prova a consulta, não o PEC
 
@@ -112,5 +112,5 @@ O que três semanas de testes de importação, decisões e incidentes ensinaram.
 
 [← Glossário](glossario.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [2. Contexto do SUS →](../2_contexto/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

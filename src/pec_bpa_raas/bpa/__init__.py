@@ -1,1 +1,1 @@
-"""Sistema PEC → BPA (consolidado e individualizado)."""
+"""Geração do BPA (consolidado e individualizado)."""

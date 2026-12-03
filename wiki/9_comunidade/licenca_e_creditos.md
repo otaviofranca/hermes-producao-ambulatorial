@@ -2,18 +2,25 @@
 
 ## Licença
 
-**O projeto ainda não tem licença definida.** O repositório é público desde 02/12/2026, mas não traz arquivo de licença. Estar público permite ler o código; sem licença, valem as regras gerais de direito autoral: usar, copiar, modificar ou distribuir o código depende de autorização de quem detém os direitos.
+O Hermes é software livre, sob a **GNU General Public License, versão 3 ou posterior** (GPL-3.0-or-later). Copyright (C) 2026 Otávio da Conceição França. O texto que vale é o do arquivo [LICENSE](../../LICENSE), em inglês ([D75](../../docs/decisoes.md#d75-licença-gpl-30-ou-posterior)).
 
-A escolha da licença é uma **decisão pendente do responsável pelo sistema**, que ficou mais urgente com o repositório público. Alguns caminhos comuns:
+Escolhi a GPL para que o sistema continue aberto para o SUS:
 
-| Tipo de licença | Exemplos | Efeito principal |
-|---|---|---|
-| Permissiva | MIT, Apache 2.0 | Qualquer um pode usar e adaptar, inclusive em sistemas fechados, mantendo o aviso de autoria |
-| Copyleft | GPL 3.0 | Quem distribuir versão modificada precisa distribuir também o código, sob a mesma licença |
-| Copyleft de rede | AGPL 3.0 | Como a GPL, estendida a quem oferece o sistema como serviço |
-| Uso restrito | Sem licença aberta | O uso fica limitado ao que o responsável autorizar |
+| Pode | Precisa |
+|---|---|
+| Usar o Hermes em qualquer unidade, prefeitura ou órgão, sem pagar | Manter o aviso de direitos autorais e a licença |
+| Estudar o código e adaptá-lo à sua realidade | Ao distribuir uma versão modificada, entregar também o código-fonte, sob a mesma licença |
+| Redistribuir, inclusive cobrando por serviço de instalação ou suporte | Indicar o que foi mudado |
 
-Quando a decisão for tomada, registre em [docs/decisoes.md](../../docs/decisoes.md), acrescente o arquivo `LICENSE` na raiz e atualize esta página.
+Usar uma versão modificada só internamente, sem distribuí-la, não obriga a publicar nada. O sistema vem **sem garantia**: quem o usa confere a produção antes de enviar, como manda o processo ([Guia do usuário](../4_uso/guia_do_usuario.md)).
+
+### O que não está na licença
+
+A GPL vale para o que eu escrevi: código, configuração, testes e documentação. Não cobre o que pertence a outros:
+
+- o logotipo da Fundação Municipal de Saúde (`src/pec_bpa_raas/interface/web/logo_fms.png`), marca da FMS de Teresina;
+- os documentos oficiais do DATASUS e do Ministério da Saúde em `docs/oficiais/`;
+- os dados públicos do DATASUS em `dados/` (SIGTAP e versões do BDSIA).
 
 ## Dados e documentos de terceiros
 
@@ -51,7 +58,7 @@ Cada um tem a sua própria licença, que deve ser respeitada.
 
 ### Autoria
 
-O sistema foi criado e é mantido pelo responsável pelo sistema no CAPS AD II ([Equipe e mantenedores](equipe.md)). Assistentes de IA ajudaram a escrever código e documentação sob a direção e a aprovação do responsável, e não figuram como coautores ([D06](../../docs/decisoes.md#d06-commit-e-push-só-quando-o-responsável-pedir)).
+Criei e mantenho o Hermes ([Equipe e mantenedores](equipe.md)). Usei assistentes de IA como ferramenta para escrever código e documentação, com revisão e aprovação minhas.
 
 ## Leia também
 
@@ -65,5 +72,5 @@ O sistema foi criado e é mantido pelo responsável pelo sistema no CAPS AD II (
 
 [← Código de conduta](codigo_de_conduta.md) · [Início](../README.md) · [Índice](../_Sidebar.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

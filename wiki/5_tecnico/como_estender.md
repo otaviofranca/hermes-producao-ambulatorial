@@ -41,7 +41,7 @@ flowchart TD
     B --> C["3. Especificação gerada<br>layouts/x.yml"]
     C --> D["4. Mapeamento campo a campo<br>docs/especificacao/mapeamento_x.md"]
     D --> E{"Todo campo tem<br>fonte?"}
-    E -- não --> F["Decisão do responsável<br>e pergunta à FMS"]
+    E -- não --> F["Decisão do mantenedor<br>e pergunta à FMS"]
     F --> D
     E -- sim --> G["5. Consultas<br>sql/"]
     G --> H["6. Regras e gerador<br>x/regras.py, x/gerador.py"]
@@ -65,7 +65,7 @@ Estenda `tools/gera_specs.py` para gerar `src/pec_bpa_raas/layouts/<x>.yml` da t
 
 ### 4. Mapeamento campo a campo
 
-Para cada campo, a coluna do PEC ou a solução (configuração, regra explícita ou "não existe no PEC"), com o status (`LAYOUT`, `MAPA`, `CALC`, `CONFIG`, `SIGTAP`, `REGRA`, `VAZIO`, `PENDENTE`). **Pare e confirme com o responsável** antes de escrever código. Para APAC e AIH, as perguntas críticas já são conhecidas:
+Para cada campo, a coluna do PEC ou a solução (configuração, regra explícita ou "não existe no PEC"), com o status (`LAYOUT`, `MAPA`, `CALC`, `CONFIG`, `SIGTAP`, `REGRA`, `VAZIO`, `PENDENTE`). **Pare e confirme com o mantenedor** antes de escrever código. Para APAC e AIH, as perguntas críticas já são conhecidas:
 
 - **Número de autorização:** APAC e AIH dependem de número emitido pelo gestor. Até onde o projeto verificou, o PEC não guarda número de autorização ([D13](../../docs/decisoes.md#d13-autorização-da-raas-em-branco-no-caps)). De onde ele viria: digitado na tela, como o documento de [D30](../../docs/decisoes.md#d30-a-unidade-não-digita-dados-por-paciente), ou de outra fonte?
 - **Dados clínicos:** o PEC instalado registra o que o instrumento exige (laudos, dados da internação, procedimentos especiais, órteses, próteses e materiais)? Verifique no banco real, com `tools/inspeciona_banco.py`, antes de presumir.
@@ -120,5 +120,5 @@ Decisões em [docs/decisoes.md](../../docs/decisoes.md), mapeamento em `docs/esp
 
 [← Segurança e autenticação](seguranca.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [6. API local →](../6_api/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

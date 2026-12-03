@@ -17,5 +17,5 @@ Como o sistema vive fora do código: onde roda, como chega à unidade, como volt
 
 [← Testes automatizados](../7_desenvolvimento/testes_automatizados.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Ambientes →](ambientes.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

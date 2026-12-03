@@ -5,8 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pec-bpa-raas"
 dynamic = ["version"]
-description = "Gera os arquivos BPA e RAAS-PSI do DATASUS a partir da produção registrada no PEC e-SUS APS."
+description = "Hermes - Produção Ambulatorial: gera os arquivos BPA e RAAS-PSI do DATASUS a partir da produção registrada no PEC e-SUS APS."
 readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "psycopg[binary]>=3.2,<4",

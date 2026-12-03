@@ -10,7 +10,7 @@ Código simples, legível e seguro para dados de saúde. O lint (`ruff check`) c
 - **Linhas de até 160 caracteres.**
 - **Todo módulo começa com docstring** dizendo o que faz e, quando toca em dados, qual é a garantia de LGPD.
 - **Sem anotações de tipo obrigatórias**: o código atual não usa checagem estática.
-- **Formatação automática (`ruff format`) não é usada**: mudaria cerca de 1.900 linhas só de estilo, e a decisão é do responsável.
+- **Formatação automática (`ruff format`) não é usada**: mudaria cerca de 1.900 linhas só de estilo, e a decisão é do mantenedor.
 
 ## Lint
 
@@ -96,5 +96,5 @@ sigtap = caminhos.PASTA_SIGTAP
 
 [← Guia de contribuição](guia_de_contribuicao.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Fluxo de Git →](fluxo_de_git.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

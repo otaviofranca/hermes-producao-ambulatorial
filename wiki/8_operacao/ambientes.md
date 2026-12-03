@@ -21,7 +21,7 @@ flowchart LR
 - Python 3.11 ou superior, Git e o ambiente de desenvolvimento (`requirements-dev.txt`).
 - Banco simulado na porta 55432, com papéis `simulado` (dono) e `pec_leitura` (leitura) ([Configuração via Docker](../3_instalacao/docker.md)).
 - Unidade fictícia `caps_teste`, com erros de propósito, e o cenário de importação no CNES real com pessoas inventadas.
-- `referencia_real/`, se existir, só no computador do responsável: os testes que a leem mostram só contagens.
+- `referencia_real/`, se existir, só no computador do mantenedor: os testes que a leem mostram só contagens.
 
 ## Integração (CI)
 
@@ -60,5 +60,5 @@ O mesmo sistema serve aos dois bancos. Para trocar, mude só as variáveis `PG*`
 
 [← 8. Operação](README.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Pipeline de CI/CD →](ci_cd.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

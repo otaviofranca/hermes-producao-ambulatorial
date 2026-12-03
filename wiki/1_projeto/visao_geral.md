@@ -1,6 +1,6 @@
 # Visão geral
 
-O **PEC → BPA e RAAS** lê a produção registrada no banco de dados do **PEC e-SUS APS** e gera os arquivos que os programas oficiais do DATASUS importam: a **RAAS-PSI**, no RAAS3, e o **BPA**, no BPA-Mag. Antes de gravar qualquer arquivo, confere cada registro com as tabelas oficiais (SIGTAP, CNES e BDSIA) e com o layout publicado. Se algo impede o envio, nada é gravado, e um relatório aponta o problema sem expor dados de pacientes.
+O **Hermes - Produção Ambulatorial** lê a produção registrada no banco de dados do **PEC e-SUS APS** e gera os arquivos que os programas oficiais do DATASUS importam: a **RAAS-PSI**, no RAAS3, e o **BPA**, no BPA-Mag. Antes de gravar qualquer arquivo, confere cada registro com as tabelas oficiais (SIGTAP, CNES e BDSIA) e com o layout publicado. Se algo impede o envio, nada é gravado, e um relatório aponta o problema sem expor dados de pacientes.
 
 ## Em uma frase
 
@@ -65,7 +65,7 @@ São as seis **regras inegociáveis** do projeto, presentes desde o primeiro dia
 
 ## Onde está hoje
 
-Em 01/12/2026, na versão 0.4.0: o formato foi aceito pelo RAAS3 e pelo BPA-Mag em testes com dados fictícios (16/11/2026), e os 380 testes automatizados passam. **O sistema ainda não rodou no banco real do PEC**: as consultas foram escritas a partir do mapa do PEC (`esus-mapeamento-sql`) e testadas num banco simulado. O passo seguinte é a verificação no banco real. Situação completa em [Status do projeto](status.md).
+Em 01/12/2026, na versão 0.4.0: o formato foi aceito pelo RAAS3 e pelo BPA-Mag em testes com dados fictícios (16/11/2026), e os 385 testes automatizados passam. **O sistema ainda não rodou no banco real do PEC**: as consultas foram escritas a partir do mapa do PEC (`esus-mapeamento-sql`) e testadas num banco simulado. O passo seguinte é a verificação no banco real. Situação completa em [Status do projeto](status.md).
 
 ## Leia também
 
@@ -80,5 +80,5 @@ Em 01/12/2026, na versão 0.4.0: o formato foi aceito pelo RAAS3 e pelo BPA-Mag 
 
 [← 1. O projeto](README.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Problema e solução →](problema_e_solucao.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->
