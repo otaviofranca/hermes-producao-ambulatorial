@@ -33,6 +33,7 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - Documentação revista: nos manuais, quem mantém o sistema passa a ser "o mantenedor" (D74), e a wiki passou a dizer quem sou: estudante de Ciência da Computação, que desenvolveu o sistema para a coordenação do CAPS AD II como projeto pessoal, além do projeto de extensão.
 - Licença: escolhi a GPL-3.0 ou posterior, com o meu nome no aviso de direitos autorais (D75). `LICENSE` com o texto oficial, `pyproject.toml`, README e wiki atualizados; logotipo da FMS, documentos oficiais e dados públicos ficam fora da licença.
 - Títulos das decisões D06 e D52 ajustados, com os links atualizados. Contagens de testes (385), tabelas de arquivos e exemplos de caminho revistos.
+- README: o aviso de situação passou a mostrar o que falta no BPA-Mag e no RAAS3, o link da wiki aponta para a aba Wiki publicada, uma captura da tela (banco simulado) entrou em "Pela tela" e uma frase explica por que os comandos usam `pec_bpa_raas`.
 
 ### 03/12/2026: repositório novo, Hermes - Produção Ambulatorial
 

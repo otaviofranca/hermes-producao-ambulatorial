@@ -7,7 +7,12 @@ Gera, direto do banco do **PEC e-SUS APS**, os arquivos de produção que a unid
 Feito para o CAPS AD II Dr. Clidenor, de Teresina (PI). Outras unidades entram só por configuração.
 
 > [!IMPORTANT]
-> **Situação em 01/12/2026:** testado com um banco simulado e dados fictícios; o RAAS3 e o BPA-Mag aceitaram a importação dos arquivos de teste (16/11/2026). **Ainda não rodou no PEC real.** Antes da primeira produção real, siga [verificar_banco_real.md](docs/operacao/verificar_banco_real.md) e [teste_importacao.md](docs/operacao/teste_importacao.md). Situação atualizada em [docs/situacao.md](docs/situacao.md).
+> **Situação em 03/12/2026:** testado só com um banco simulado e dados fictícios. **Ainda não rodou no PEC real.** O RAAS3 e o BPA-Mag aceitaram o formato dos arquivos de teste (16/11/2026), mas a importação ainda não foi validada de ponta a ponta:
+>
+> - **BPA-Mag:** o arquivo de teste entra na base, mas a exportação sai só com o cabeçalho. Falta importar o kit do SIA da competência e rodar a consistência.
+> - **RAAS3:** o arquivo com as admissões corrigidas em 27/11/2026 ainda não foi importado.
+>
+> Antes da primeira produção real, siga [verificar_banco_real.md](docs/operacao/verificar_banco_real.md) e [teste_importacao.md](docs/operacao/teste_importacao.md). Situação atualizada em [docs/situacao.md](docs/situacao.md).
 
 ## Como funciona
 
@@ -70,12 +75,14 @@ A unidade já vem configurada em `config/caps_ad.yml`; para outra, veja [configu
 
 Dois cliques em **`Abrir sistema.bat`**. A tela abre numa janela própria e funciona só neste computador.
 
+![Tela de Produção depois de buscar os dados do PEC: contagens da RAAS, do BPA-I e do BPA-C e a lista do que impede gerar. Captura feita com o banco simulado, só com dados fictícios.](wiki/imagens/tela_producao_conferida.png)
+
 - **Produção:** escolha o mês, use **Atualizar base do CNES** (uma vez por mês), clique em **Buscar dados do PEC** e confira o que impede gerar. Depois, **Gerar arquivos** e **Abrir pasta**.
 - **Glosas:** quando o faturamento apontar um erro, procure o registro, corrija o campo e salve. Com todas corrigidas, gere de novo a produção completa do mês e reenvie os arquivos. A correção fica só neste computador e não muda o PEC: corrija lá também.
 
 ### Pelo terminal
 
-Na pasta do projeto, `.venv\Scripts\python -m pec_bpa_raas <comando>`:
+Na pasta do projeto, `.venv\Scripts\python -m pec_bpa_raas <comando>`. O pacote manteve o nome técnico `pec_bpa_raas`, anterior ao nome Hermes; por isso os comandos usam esse nome.
 
 | Comando | Para quê |
 |---|---|
@@ -115,7 +122,7 @@ Rotina mensal passo a passo e o que fazer com cada código do relatório: [manua
 
 Todos os documentos: [docs/README.md](docs/README.md).
 
-**[Wiki do projeto](wiki/README.md):** a história completa, o contexto do SUS, tutoriais passo a passo, capturas de tela, FAQ, glossário, a API local, a operação e o roadmap até o prontuário único.
+**[Wiki do projeto](https://github.com/otaviofranca/hermes-producao-ambulatorial/wiki):** a história completa, o contexto do SUS, tutoriais passo a passo, capturas de tela, FAQ, glossário, a API local, a operação e o roadmap até o prontuário único. É publicada automaticamente a partir da pasta [wiki/](wiki/README.md), onde também pode ser lida.
 
 ## Organização do repositório
 
