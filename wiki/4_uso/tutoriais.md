@@ -8,15 +8,15 @@ Sete roteiros completos, do primeiro dia à manutenção. Cada um diz para quem 
 | [2. Produção do mês](#tutorial-2-produção-do-mês) | Responsável pela produção |
 | [3. Corrigir uma glosa](#tutorial-3-corrigir-uma-glosa) | Responsável pela produção |
 | [4. Configurar uma unidade nova](#tutorial-4-configurar-uma-unidade-nova) | Quem implanta o sistema numa unidade |
-| [5. Testar a importação no BPA-Mag e no RAAS3](#tutorial-5-testar-a-importação-no-bpa-mag-e-no-raas3) | Responsável, com a TI da FMS |
-| [6. Passar do banco simulado para o PEC real](#tutorial-6-passar-do-banco-simulado-para-o-pec-real) | Responsável e TI |
+| [5. Testar a importação no BPA-Mag e no RAAS3](#tutorial-5-testar-a-importação-no-bpa-mag-e-no-raas3) | Mantenedor, com a TI da FMS |
+| [6. Passar do banco simulado para o PEC real](#tutorial-6-passar-do-banco-simulado-para-o-pec-real) | Mantenedor e TI |
 | [7. Preparar o ambiente de desenvolvimento](#tutorial-7-preparar-o-ambiente-de-desenvolvimento) | Quem mantém o código |
 
 ## Tutorial 1: primeira instalação na unidade
 
 **Precisa de:** Windows, internet, Python 3.11 ou superior e o acesso somente leitura ao PEC ([Pré-requisitos](../3_instalacao/pre_requisitos.md)).
 
-1. Baixe o projeto (`git clone` ou **Code > Download ZIP** no GitHub) para uma pasta de nome curto, como `D:\SISTEMA_arquivo`.
+1. Baixe o projeto (`git clone` ou **Code > Download ZIP** no GitHub) para uma pasta direto no disco, como `D:\hermes-producao-ambulatorial`.
 2. Dê dois cliques em `Instalar sistema.bat` e espere "Sistema instalado".
 3. Copie `.env.example` para `.env` e preencha `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` e `PGPASSWORD`.
 4. Abra um terminal na pasta e confira:
@@ -174,5 +174,5 @@ rem corrija no PEC o que o relatório apontar e repita; depois, sem --validar-ap
 
 [← Guia do usuário](guia_do_usuario.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Funcionalidades detalhadas →](funcionalidades.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

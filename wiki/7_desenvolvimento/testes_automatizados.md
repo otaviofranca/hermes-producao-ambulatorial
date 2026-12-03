@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Testes | 380, em 22 arquivos |
+| Testes | 385, em 23 arquivos |
 | Cobertura | 85%, contando ramos |
 | Com o banco simulado | Todos passam, nenhum pulado (com `referencia_real/` presente) |
 | Na CI do pull request #1, Linux (Python 3.11 e 3.12) | 358 aprovados; 17 pulados, os que precisam dos arquivos reais, que nunca vão ao GitHub |
@@ -32,7 +32,7 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | Ponta a ponta no banco simulado | `test_*_simulado.py`, `test_cenario_importacao.py` e parte de `test_painel.py` | Banco simulado (marca `banco`) |
 | Ida e volta com arquivos reais | `test_referencia_real.py` | `referencia_real/` (só contagens; pulado sem a pasta) |
 | Segurança do repositório | `test_verifica_seguranca.py` | Git |
-| Documentação | `test_documentacao.py` | Nada |
+| Documentação e wiki | `test_documentacao.py`, `test_publica_wiki.py` | Nada |
 
 ## Os arquivos
 
@@ -54,9 +54,10 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | `test_cenario_importacao.py`, `test_formato_oficial.py`, `test_raas_simulado.py`, `test_relexp.py` | 5 cada | Cenário de importação; formato dos programas oficiais; RAAS de ponta a ponta; `RELEXP.PRN` |
 | `test_complementos.py` | 4 | Documento digitado |
 | `test_documentacao.py` | 5 | Links e âncoras da documentação e da wiki, índice da wiki, navegação e o gerador da navegação |
+| `test_publica_wiki.py` | 5 | Conversão da wiki para a aba Wiki do GitHub: nomes, links, imagens e erros |
 | `test_protocolo_raas.py` | 3 | Protocolo da RAAS |
 
-Os números contam funções de teste; com os casos parametrizados, o total coletado é 380.
+Os números contam funções de teste; com os casos parametrizados, o total coletado é 385.
 
 ## Dados de teste
 
@@ -94,5 +95,5 @@ A CI roda os testes em todo pull request e em todo envio à `main`: no Linux, co
 
 [← Checklist de revisão de código](checklist_de_code_review.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [8. Operação →](../8_operacao/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

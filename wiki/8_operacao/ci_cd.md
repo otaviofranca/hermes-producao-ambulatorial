@@ -62,13 +62,13 @@ O sistema **não tem implantação automática**, de propósito:
 
 - ele roda no computador da unidade, ligado ao banco do PEC, e não num servidor;
 - uma versão nova pode mudar o arquivo de produção, e por isso precisa de teste de importação antes de valer;
-- quem decide quando atualizar a unidade é o responsável.
+- quem decide quando atualizar a unidade é o mantenedor.
 
 A "entrega" é a `main` com a CI verde. A implantação na unidade é manual e está em [Processo de implantação](deploy.md).
 
 ## Proteção da `main`
 
-Hoje, a regra é de processo: mudança só entra por pull request, com a CI verde, e o merge é do responsável ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)). Se o plano do GitHub permitir, uma regra de proteção da `main` exigindo a CI verde transformaria o processo em bloqueio automático.
+Hoje, a regra é de processo: mudança só entra por pull request, com a CI verde, e o merge é do mantenedor ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)). Como o repositório é público, o GitHub permite uma regra de proteção da `main` exigindo a CI verde, que transformaria o processo em bloqueio automático; ela ainda não foi ligada.
 
 ## Leia também
 
@@ -82,5 +82,5 @@ Hoje, a regra é de processo: mudança só entra por pull request, com a CI verd
 
 [← Ambientes](ambientes.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Processo de implantação →](deploy.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

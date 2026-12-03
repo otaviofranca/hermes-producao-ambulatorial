@@ -88,5 +88,5 @@ As 26 tabelas usadas estão em [O PEC e-SUS APS](../2_contexto/pec_esus_aps.md#a
 
 [← Layouts dos arquivos](layouts.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Segurança e autenticação →](seguranca.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

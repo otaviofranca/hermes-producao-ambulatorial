@@ -91,5 +91,5 @@ Veja [Processo de implantação](../8_operacao/deploy.md#lançar-uma-versão).
 
 [← 9. Comunidade](README.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Equipe e mantenedores →](equipe.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

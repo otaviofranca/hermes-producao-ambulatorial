@@ -10,7 +10,7 @@ sequenceDiagram
     participant P as Profissional
     participant PEC as PEC e-SUS APS
     participant R as Responsável pela produção
-    participant S as PEC → BPA e RAAS
+    participant S as Hermes
     participant O as RAAS3 e BPA-Mag
     participant F as FMS (faturamento)
     P->>PEC: Registra o atendimento (ficha, procedimento, CID)
@@ -31,7 +31,7 @@ sequenceDiagram
 
 1. **Registro.** O profissional registra o atendimento no PEC: a ficha (atendimento individual, procedimentos ou atividade coletiva), o procedimento SIGTAP, o CID e, nas atividades em grupo, os participantes.
 2. **Carga noturna.** O PEC atualiza o armazém de dados à noite. O fechamento do mês deve esperar a carga do último dia.
-3. **Bases do mês.** O responsável atualiza a base do CNES uma vez por mês, o que leva de 13 a 22 minutos quando há base nova. O SIGTAP e o BDSIA se atualizam sozinhos a cada execução.
+3. **Bases do mês.** Quem gera a produção atualiza a base do CNES uma vez por mês, o que leva de 13 a 22 minutos quando há base nova. O SIGTAP e o BDSIA se atualizam sozinhos a cada execução.
 4. **Conferência.** "Buscar dados do PEC" (ou `--validar-apenas`) lê a competência, aplica as regras e as conferências e mostra o que impede gerar, sem gravar arquivo.
 5. **Correção na origem.** O que é erro de registro se corrige **no PEC**: cadastro do cidadão, CID, CBO, participantes. Depois, busca-se de novo.
 6. **Geração.** Sem erro bloqueante, o sistema grava os arquivos na pasta do mês.
@@ -84,5 +84,5 @@ A correção feita na tela vale para o arquivo, fica guardada fora do Git e é a
 
 [← O PEC e-SUS APS](pec_esus_aps.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [3. Instalação e configuração →](../3_instalacao/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

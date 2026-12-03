@@ -20,7 +20,7 @@ COMANDOS = {
 
 def ajuda():
     largura = max(map(len, COMANDOS))
-    linhas = [f"PEC → BPA e RAAS {__version__}", "", "Uso: python -m pec_bpa_raas <comando> [opções]", "", "Comandos:"]
+    linhas = [f"Hermes - Produção Ambulatorial {__version__}", "", "Uso: python -m pec_bpa_raas <comando> [opções]", "", "Comandos:"]
     linhas += [f"  {nome:<{largura}}  {descricao}" for nome, (_, descricao) in COMANDOS.items()]
     linhas += ["", "Ajuda de um comando: python -m pec_bpa_raas <comando> --help"]
     return "\n".join(linhas)

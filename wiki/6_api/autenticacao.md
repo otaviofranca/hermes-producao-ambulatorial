@@ -64,5 +64,5 @@ Use sempre o banco simulado em testes da tela ([Exemplos de requisição e respo
 
 [← Documentação da API](documentacao_da_api.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Endpoints →](endpoints.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

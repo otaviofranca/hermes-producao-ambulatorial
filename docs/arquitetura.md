@@ -149,7 +149,7 @@ As tabelas posição a posição de [especificacao/layout_bpa.md](especificacao/
 | Ponta a ponta no banco simulado | `test_*_simulado.py`, parte de `test_painel.py` | Banco simulado (marca `banco`; pulados sem ele) |
 | Ida e volta com arquivos reais | `test_referencia_real.py` | `referencia_real/` (pulados sem ela; só contagens) |
 | Segurança do repositório | `test_verifica_seguranca.py` | Git |
-| Documentação e wiki | `test_documentacao.py` (links, âncoras, índice e navegação da wiki) | Nada |
+| Documentação e wiki | `test_documentacao.py` (links, âncoras, índice e navegação da wiki) e `test_publica_wiki.py` (conversão para a aba Wiki) | Nada |
 
 ## Limitações conhecidas
 

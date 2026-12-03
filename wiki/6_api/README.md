@@ -18,5 +18,5 @@ A tela do sistema conversa com um pequeno servidor HTTP que roda **só no própr
 
 [← Como estender o sistema](../5_tecnico/como_estender.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Documentação da API →](documentacao_da_api.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

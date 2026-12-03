@@ -1,8 +1,8 @@
-# Wiki do PEC → BPA e RAAS
+# Wiki do Hermes
 
-Bem-vindo à wiki do **PEC → BPA e RAAS**, o sistema que gera, direto do Prontuário Eletrônico do Cidadão (**PEC e-SUS APS**), os arquivos de produção que o SUS exige das unidades de saúde. Hoje ele gera a **RAAS-PSI** e o **BPA** de um Centro de Atenção Psicossocial (CAPS) de Teresina (PI). A ambição é maior: fazer do PEC o **prontuário único** do cidadão, em que o que é registrado no atendimento basta para informar e financiar a produção, sem digitar tudo de novo em outro sistema.
+Bem-vindo à wiki do **Hermes - Produção Ambulatorial**, o sistema que gera, direto do Prontuário Eletrônico do Cidadão (**PEC e-SUS APS**), os arquivos de produção que o SUS exige das unidades de saúde. Hoje ele gera a **RAAS-PSI** e o **BPA** de um Centro de Atenção Psicossocial (CAPS) de Teresina (PI). A ambição é maior: fazer do PEC o **prontuário único** do cidadão, em que o que é registrado no atendimento basta para informar e financiar a produção, sem digitar tudo de novo em outro sistema.
 
-Esta wiki conta a história do projeto, explica o contexto do SUS, ensina a instalar, usar, manter e estender o sistema e registra o que vem pela frente.
+Sou estudante de Ciência da Computação e criei o Hermes para o CAPS AD II Dr. Clidenor, em Teresina, como projeto pessoal ([quem sou](9_comunidade/equipe.md)). Nesta wiki conto a história do projeto, explico o contexto do SUS, ensino a instalar, usar, manter e estender o sistema e registro o que vem pela frente.
 
 > **Fonte da verdade.** As regras que o sistema segue (layouts oficiais, decisões, mapeamentos) estão nos documentos de [`docs/`](../docs/README.md). A wiki resume e explica; se as duas divergirem, valem os documentos de `docs/`, e a wiki deve ser corrigida.
 >
@@ -50,7 +50,7 @@ Esta wiki conta a história do projeto, explica o contexto do SUS, ensina a inst
 | Procedimentos da unidade | 18 (10 da RAAS, 7 do BPA-C e 1 do BPA-I) |
 | Consultas ao PEC | 15 arquivos SQL, 26 tabelas, somente leitura |
 | Conferências antes de gerar | 53 códigos de erro e aviso no relatório |
-| Testes automatizados | 380, com cobertura de 85% |
+| Testes automatizados | 385, com cobertura de 85% |
 | Situação | Formato aceito pelo RAAS3 e pelo BPA-Mag com dados fictícios; **ainda sem rodar no PEC real** ([status](1_projeto/status.md)) |
 
 ## Como esta wiki é mantida
@@ -66,5 +66,5 @@ Esta wiki conta a história do projeto, explica o contexto do SUS, ensina a inst
 
 [Início](README.md) · [Índice](_Sidebar.md) · [1. O projeto →](1_projeto/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

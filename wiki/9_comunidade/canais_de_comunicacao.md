@@ -6,13 +6,13 @@ Onde levar cada assunto. Em todos os canais vale a mesma regra: **nenhum dado de
 
 | Assunto | Canal |
 |---|---|
-| Dúvida de uso, erro na tela, mensagem estranha | Primeiro, [Solução de problemas](../3_instalacao/solucao_de_problemas.md) e [Perguntas frequentes](../4_uso/faq.md); depois, o responsável pelo sistema |
+| Dúvida de uso, erro na tela, mensagem estranha | Primeiro, [Solução de problemas](../3_instalacao/solucao_de_problemas.md) e [Perguntas frequentes](../4_uso/faq.md); depois, o mantenedor |
 | Defeito no sistema ou sugestão de melhoria | Issue no repositório do GitHub, que é público: nunca com dado de paciente, print de tela real ou trecho de arquivo de produção |
 | Mudança no código ou na documentação | Ramo e pull request ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)) |
-| Problema de segurança ou suspeita de dado pessoal exposto | Só direto com o responsável, nunca em issue ([SECURITY.md](../../SECURITY.md#como-relatar-um-problema-de-segurança)) |
+| Problema de segurança ou suspeita de dado pessoal exposto | Só direto com o mantenedor, nunca em issue ([SECURITY.md](../../SECURITY.md#como-relatar-um-problema-de-segurança)) |
 | Regra de preenchimento, glosa, aceitação de um campo pela FMS | Faturamento da FMS, com a lista de [pendências](../../docs/pendencias_fms.md) |
 | Acesso ao banco do PEC, versão do PEC, carga noturna | TI da FMS ([Configuração de banco de dados](../3_instalacao/banco_de_dados.md)) |
-| Decisão nova ou mudança de regra | Responsável pelo sistema, com registro em [docs/decisoes.md](../../docs/decisoes.md) |
+| Decisão nova ou mudança de regra | Mantenedor, com registro em [docs/decisoes.md](../../docs/decisoes.md) |
 
 ## Como escrever uma issue
 
@@ -47,5 +47,5 @@ As conversas viram documentos, para que nada dependa da memória de ninguém:
 
 [← Equipe e mantenedores](equipe.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Código de conduta →](codigo_de_conduta.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

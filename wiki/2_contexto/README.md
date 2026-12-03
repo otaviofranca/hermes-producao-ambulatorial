@@ -15,5 +15,5 @@ O sistema vive entre dois mundos: o prontuário (PEC e-SUS APS) e os sistemas de
 
 [← Lições aprendidas](../1_projeto/licoes_aprendidas.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Sistemas de informação do SUS →](sistemas_de_informacao.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

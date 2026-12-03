@@ -1,17 +1,17 @@
 # Processo de implantação
 
-Como o sistema chega a uma unidade e como é atualizado. Não há servidor nem implantação automática: o sistema roda no computador da unidade, e cada atualização é decidida pelo responsável ([Pipeline de CI/CD](ci_cd.md#entrega-contínua-cd-por-que-não-há)).
+Como o sistema chega a uma unidade e como é atualizado. Não há servidor nem implantação automática: o sistema roda no computador da unidade, e cada atualização é decidida pelo mantenedor ([Pipeline de CI/CD](ci_cd.md#entrega-contínua-cd-por-que-não-há)).
 
 ## Primeira implantação numa unidade
 
 | Passo | Quem | Como |
 |---|---|---|
 | 1. Autorização e acesso ao banco | TI da FMS | Usuário somente leitura, de preferência numa cópia ou réplica ([Configuração de banco de dados](../3_instalacao/banco_de_dados.md)) |
-| 2. Instalação | Responsável | Baixar o projeto e rodar `Instalar sistema.bat` ([Instalação local](../3_instalacao/instalacao_local.md)) |
-| 3. Configuração | Responsável | `.env` com o acesso e `config/<unidade>.yml` ([Configuração da unidade](../3_instalacao/configuracao_da_unidade.md)) |
-| 4. Verificação do banco real | Responsável e TI | `tools/inspeciona_banco.py`, `diagnostico` e a lista de [verificar_banco_real.md](../../docs/operacao/verificar_banco_real.md) |
-| 5. Teste de importação | Responsável e TI | Com backup, nos dois programas oficiais ([tutorial 5](../4_uso/tutoriais.md#tutorial-5-testar-a-importação-no-bpa-mag-e-no-raas3)) |
-| 6. Primeira competência real | Responsável | Validar, corrigir no PEC, gerar, importar e entregar |
+| 2. Instalação | Mantenedor | Baixar o projeto e rodar `Instalar sistema.bat` ([Instalação local](../3_instalacao/instalacao_local.md)) |
+| 3. Configuração | Mantenedor | `.env` com o acesso e `config/<unidade>.yml` ([Configuração da unidade](../3_instalacao/configuracao_da_unidade.md)) |
+| 4. Verificação do banco real | Mantenedor e TI | `tools/inspeciona_banco.py`, `diagnostico` e a lista de [verificar_banco_real.md](../../docs/operacao/verificar_banco_real.md) |
+| 5. Teste de importação | Mantenedor e TI | Com backup, nos dois programas oficiais ([tutorial 5](../4_uso/tutoriais.md#tutorial-5-testar-a-importação-no-bpa-mag-e-no-raas3)) |
+| 6. Primeira competência real | Responsável pela produção | Validar, corrigir no PEC, gerar, importar e entregar |
 
 ## Atualizar a versão numa unidade
 
@@ -40,7 +40,7 @@ Como o sistema chega a uma unidade e como é atualizado. Não há servidor nem i
 
 ## Lançar uma versão
 
-Quem mantém o código, quando o responsável decidir:
+Quem mantém o código, quando o mantenedor decidir:
 
 1. No [CHANGELOG](../../CHANGELOG.md), mova o conteúdo de "Não lançado" para a nova versão, com a data.
 2. Atualize `__version__` em `src/pec_bpa_raas/__init__.py`. O `pyproject.toml` lê de lá.
@@ -63,5 +63,5 @@ Versionamento semântico: a versão fica em `0.x` enquanto o sistema não estive
 
 [← Pipeline de CI/CD](ci_cd.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Reversão (rollback) →](rollback.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

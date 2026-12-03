@@ -19,7 +19,7 @@ Um CAPS de Teresina (PI) registra a produção no PEC e-SUS APS. A Fundação Mu
 
 | Quem | Interesse |
 |---|---|
-| Responsável pelo sistema no CAPS | Gerar a produção do mês e corrigir glosas com pouco esforço |
+| Responsável pela produção no CAPS | Gerar a produção do mês e corrigir glosas com pouco esforço |
 | Faturamento da FMS | Receber arquivos aceitos pelos sistemas oficiais; informar glosas |
 | TI da FMS | Autorizar e fornecer acesso somente leitura ao PEC |
 | Pacientes (titulares dos dados) | Proteção dos dados pessoais (LGPD) |
@@ -72,7 +72,7 @@ Os seis primeiros são as **regras inegociáveis** do projeto.
 |---|---|---|
 | CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito em 16/11/2026 com dados fictícios; falta o teste com o PEC real ([teste_importacao.md](operacao/teste_importacao.md)) |
 | CA02 | Campo de controle recalculado igual ao dos arquivos reais de referência | Confere em todos, exceto os 2 de janeiro/2021 (D21) |
-| CA03 | Todos os testes passando na CI | 380 testes, inclusive os de banco no banco simulado |
+| CA03 | Todos os testes passando na CI | 385 testes, inclusive os de banco no banco simulado |
 | CA04 | Consultas confirmadas no banco real do CAPS | Pendente: sem acesso ao PEC real ([verificar_banco_real.md](operacao/verificar_banco_real.md)) |
 
 ## Entradas

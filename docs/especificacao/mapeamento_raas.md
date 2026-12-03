@@ -13,11 +13,11 @@ Layout: [layout_raas.md](layout_raas.md). Consultas em `sql/`. Pendências: [pen
 | CALC | Calculado pelo sistema |
 | CONFIG | `config/<unidade>.yml` |
 | SIGTAP | Tabela oficial do DATASUS, em `dados/sigtap/AAAAMM.json` (automático, ou `python -m pec_bpa_raas sigtap`) |
-| REGRA | **Sem coluna direta no PEC.** Deduzido de outros dados do PEC por regra explícita. Não há digitação por paciente (decisão do responsável). A regra precisa de aprovação da FMS |
+| REGRA | **Sem coluna direta no PEC.** Deduzido de outros dados do PEC por regra explícita. Não há digitação por paciente (decisão de projeto). A regra precisa de aprovação da FMS |
 | VAZIO | Em branco: o layout permite e não há fonte |
 | PENDENTE | Depende de resposta da FMS |
 
-Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante); CPF válido tem prioridade e zera o CNS (decisão do responsável); sem CPF válido, grava o CNS e zera o CPF. Sem os dois no PEC, vale o número digitado na ficha da aba Glosas (`dados/complementos/`), em todos os meses até o PEC ser preenchido; sem isso, erro bloqueante.
+Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante); CPF válido tem prioridade e zera o CNS (decisão de projeto); sem CPF válido, grava o CNS e zera o CPF. Sem os dois no PEC, vale o número digitado na ficha da aba Glosas (`dados/complementos/`), em todos os meses até o PEC ser preenchido; sem isso, erro bloqueante.
 
 ## Linha 01: cabeçalho
 
@@ -48,7 +48,7 @@ Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` di
 | 3 | ras_cmp | S | Parâmetro | AAAAMM | CALC |
 | 4 | ras_codcnes | S | `cnes` | | CONFIG |
 | 5 | ras_cnspct | N | `tb_cidadao.nu_cns` | Valida DV; zeros se o CPF foi usado | MAPA |
-| 6 | ras_dtiinval | S | Sem coluna direta; `sql/primeira_acao_unidade.sql` | Data da primeira consulta (atendimento individual) do paciente no CAPS, nunca posterior ao primeiro atendimento (decisão do responsável, 27/11/2026). Como a consulta também é atendimento, vale a data mais antiga de qualquer ficha em todo o histórico; aviso quando não é de uma consulta | REGRA |
+| 6 | ras_dtiinval | S | Sem coluna direta; `sql/primeira_acao_unidade.sql` | Data da primeira consulta (atendimento individual) do paciente no CAPS, nunca posterior ao primeiro atendimento (decisão de projeto, 27/11/2026). Como a consulta também é atendimento, vale a data mais antiga de qualquer ficha em todo o histórico; aviso quando não é de uma consulta | REGRA |
 | 7 | ras_dtfimval | N | Não existe no PEC | | VAZIO |
 | 8 | ras_nomepcnte | S | `tb_cidadao.no_cidadao` | Normaliza e corta em 30 com aviso | MAPA |
 | 9 | ras_npront | N | `nu_prontuario` é texto; layout é numérico | Em branco, como nos reais | VAZIO |
@@ -62,7 +62,7 @@ Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` di
 | 17 | ras_sexopcnte | S | `tb_cidadao.no_sexo` | Primeira letra | MAPA, incerto |
 | 18 | ras_raca | S | `tb_raca_cor.nu_ms` | 01 a 05; "sem informação" é erro | MAPA, incerto |
 | 19 | ras_nomeresp | S | `tb_cidadao.no_responsavel` | Maior de idade: próprio nome. Menor: responsável ou mãe (regra do PDF) | MAPA + CALC |
-| 20 | ras_nascpcnte | S | `raas.nacionalidade_padrao` = 010 (brasileira), decisão do responsável | Igual para todos; não lê o PEC | CONFIG |
+| 20 | ras_nascpcnte | S | `raas.nacionalidade_padrao` = 010 (brasileira), decisão de projeto | Igual para todos; não lê o PEC | CONFIG |
 | 21 | ras_etnia | N | `tb_etnia.co_etnia_cadsus` | Só com raça 05; indígena sem etnia é erro | MAPA, incerto |
 | 22 | ras_telefone | S | `tb_cidadao.nu_telefone_contato`, depois `_residencial`, depois `_celular` | Dígitos, até 11 | MAPA |
 | 23 | ras_celular | N | `tb_cidadao.nu_telefone_celular` | Dígitos, até 11 | MAPA |
@@ -72,11 +72,11 @@ Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` di
 | 27–29 | pap_cids1 a 3 | N | `sql/cids_competencia.sql` | Demais CIDs distintos | MAPA, incerto |
 | 30 | ras_cidca | N | Não existe no PEC | | VAZIO |
 | 31 | ras_carate | N | Não existe no PEC; `raas.carater_padrao` = 01 | Eletivo, como gravam os programas oficiais | CONFIG |
-| 32 | ras_origempcn | S | `raas.origem_padrao` = 01 (decisão do responsável) | Demanda espontânea para todos. **O PEC não tem fonte para 02 a 06** | CONFIG, PENDENTE |
+| 32 | ras_origempcn | S | `raas.origem_padrao` = 01 (decisão de projeto) | Demanda espontânea para todos. **O PEC não tem fonte para 02 a 06** | CONFIG, PENDENTE |
 | 33 | ras_cobertura_esf | S | `tb_cidadao_vinculacao_equipe.nu_ine` → `tb_equipe.tp_equipe` → `tb_tipo_equipe.sg_tipo_equipe` | S se a equipe vinculada for ESF; senão N | REGRA, incerto |
 | 34 | ras_cnes_esd | N | `tb_cidadao_vinculacao_equipe.nu_cnes` | Só se cobertura = S | MAPA, incerto |
 | 35 | ras_total_acoes | S | Linhas 16 da folha | | CALC |
-| 36 | ras_dest_paciente | S | `tb_cidadao.st_faleceu`, `dt_obito`; `tb_fat_atendimento_individual.st_conduta_alta_episodio`, `st_encaminhamento_caps` | No CAPS AD (`raas.destino_pelas_condutas: false`, decisão do responsável): óbito na competência 04; demais 00 (permanência); alta e encaminhamento também saem como permanência (decisão do responsável, 27/11/2026). Com `true`: óbito 04; alta 03; encaminhado a CAPS 01; demais 00. Para 02 não há fonte | REGRA |
+| 36 | ras_dest_paciente | S | `tb_cidadao.st_faleceu`, `dt_obito`; `tb_fat_atendimento_individual.st_conduta_alta_episodio`, `st_encaminhamento_caps` | No CAPS AD (`raas.destino_pelas_condutas: false`, decisão de projeto): óbito na competência 04; demais 00 (permanência); alta e encaminhamento também saem como permanência (decisão de projeto, 27/11/2026). Com `true`: óbito 04; alta 03; encaminhado a CAPS 01; demais 00. Para 02 não há fonte | REGRA |
 | 37 | ras_org | S | `raas.org_linha_15` = EXT | | CONFIG, PENDENTE |
 | 38 | ras_situacao_rua | S | `tb_situacao_rua.st_em_situacao_rua`, `tb_fat_cad_individual.st_morador_rua` | S se algum indicar; sem registro, N | MAPA + REGRA |
 | 39 | ras_usu_droga | S | `tb_fat_cad_individual.st_alcool`, `st_outra_droga`, `tb_condicoes_saude_auto`, CIDs F10–F16 e F18–F19 | S se algum indicar; sem registro, N | MAPA + REGRA |

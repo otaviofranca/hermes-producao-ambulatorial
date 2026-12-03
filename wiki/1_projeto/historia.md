@@ -1,6 +1,6 @@
 # História do projeto
 
-Do primeiro texto, em 09/11/2026, à reorganização e a esta wiki, em 01/12/2026. As fontes são o diário de [docs/situacao.md](../../docs/situacao.md), o registro de [decisões](../../docs/decisoes.md), o [CHANGELOG](../../CHANGELOG.md) e o histórico do Git. Nenhum dado de paciente aparece aqui: os arquivos reais citados foram analisados só na estrutura.
+Conto aqui como o Hermes nasceu e cresceu, do primeiro texto, em 09/11/2026, ao repositório novo, em 03/12/2026. Minhas fontes são o diário de [docs/situacao.md](../../docs/situacao.md), o registro de [decisões](../../docs/decisoes.md), o [CHANGELOG](../../CHANGELOG.md) e o histórico do Git. Nenhum dado de paciente aparece aqui: os arquivos reais citados foram analisados só na estrutura.
 
 ## Linha do tempo
 
@@ -26,9 +26,9 @@ flowchart LR
 
 ## Antes do projeto
 
-Um CAPS de Teresina (PI) estava migrando o registro dos atendimentos para o **PEC e-SUS APS**. A produção, porém, precisava continuar chegando à Fundação Municipal de Saúde (FMS) nos formatos do DATASUS, o **BPA** e a **RAAS-PSI**, que são capturados por programas próprios, o BPA-Mag e o RAAS3. Ficava a pergunta: dá para tirar esses arquivos direto do PEC?
+Sou estudante de Ciência da Computação e já atuava num projeto de extensão no CAPS AD II Dr. Clidenor, em Teresina (PI). A unidade estava migrando o registro dos atendimentos para o **PEC e-SUS APS**. A produção, porém, precisava continuar chegando à Fundação Municipal de Saúde (FMS) nos formatos do DATASUS, o **BPA** e a **RAAS-PSI**, que são capturados por programas próprios, o BPA-Mag e o RAAS3. Ficava a pergunta: dá para tirar esses arquivos direto do PEC? Resolvi responder com um sistema, feito para a coordenação da unidade. É um projeto pessoal, que vai além do que a extensão previa e aproveita a estrutura que a FMS já tem.
 
-O responsável pelo sistema reuniu o material de partida:
+Reuni o material de partida:
 
 - os **PDFs oficiais** dos layouts de exportação do BPA e da RAAS (agosto/2026) e as notas do RAAS3 (versões 03.00, de 05/11/2026, e 03.01, de 06/11/2026);
 - **arquivos de produção reais de 2020/2021**, no formato antigo, para conferir estrutura e campo de controle. Eles ficaram só na máquina, fora do Git, analisados apenas na estrutura;
@@ -37,7 +37,7 @@ O responsável pelo sistema reuniu o material de partida:
 
 ## 09/11/2026: o início
 
-O projeto começou com um texto de instruções, guardado em [prompt_original.md](../../docs/historico/prompt_original.md). Ele já trazia as **seis regras inegociáveis** que valem até hoje: layouts oficiais como fonte da verdade; nunca inventar tabelas ou colunas do PEC; banco somente leitura; LGPD; não gerar arquivo com erro bloqueante; e trabalhar em etapas pequenas, com testes. O trabalho foi dividido em etapas, de 0 a 6:
+Comecei por um texto com as regras e as etapas do projeto, guardado em [prompt_original.md](../../docs/historico/prompt_original.md). Ele já trazia as **seis regras inegociáveis** que valem até hoje: layouts oficiais como fonte da verdade; nunca inventar tabelas ou colunas do PEC; banco somente leitura; LGPD; não gerar arquivo com erro bloqueante; e trabalhar em etapas pequenas, com testes. Dividi o trabalho em etapas, de 0 a 6:
 
 | Etapa | O que foi feito |
 |---|---|
@@ -76,7 +76,7 @@ A teoria encontrou os programas oficiais:
 
 ## 16/11/2026: o formato aceito
 
-O dia da virada. O responsável trouxe arquivos exportados pelos próprios programas oficiais (RAAS 02.35, RAAS3 03.00 e BPA-Mag 05.00), analisados só na estrutura. A comparação revelou que **os programas não gravam exatamente o que os PDFs descrevem**:
+O dia da virada. Trouxe arquivos exportados pelos próprios programas oficiais (RAAS 02.35, RAAS3 03.00 e BPA-Mag 05.00), analisados só na estrutura. A comparação revelou que **os programas não gravam exatamente o que os PDFs descrevem**:
 
 | Ponto | Como os programas oficiais gravam |
 |---|---|
@@ -86,7 +86,7 @@ O dia da virada. O responsável trouxe arquivos exportados pelos próprios progr
 | Caráter do atendimento | `01` |
 | Versão do BDSIA | Em maiúscula (`202610A`) |
 | Folhas do BPA-I | Contadas por profissional |
-| Posições reservadas | Um código interno dos programas, que o projeto decidiu **não reproduzir**: arquivo de sistema externo deixa em branco, como manda o layout ([D12](../../docs/decisoes.md#d12-origem-ext-e-versão-própria-no-cabeçalho)) |
+| Posições reservadas | Um código interno dos programas, que decidi **não reproduzir**: arquivo de sistema externo deixa em branco, como manda o layout ([D12](../../docs/decisoes.md#d12-origem-ext-e-versão-própria-no-cabeçalho)) |
 
 O sistema passou a gravar como os programas, por ajustes de configuração (`layout_overrides`), sem alterar a especificação oficial ([D10](../../docs/decisoes.md#d10-formato-dos-programas-oficiais)). Destino e órgão foram copiados das remessas reais: FUNDACAO MUNICIPAL DE SAUDE, indicador `M` ([D11](../../docs/decisoes.md#d11-destino-e-órgão-como-nas-remessas-reais)).
 
@@ -95,7 +95,7 @@ O sistema passou a gravar como os programas, por ajustes de configuração (`lay
 No mesmo dia:
 
 - os dados fictícios ganharam nomes completos ("TESTE MARIA SILVA") e cadastros preenchidos;
-- um guia de códigos trazido pelo responsável, gerado por IA, foi conferido no SIGTAP e tinha erros: classificação de serviço trocada, códigos de teste rápido inexistentes, CIDs não aceitos ([D52](../../docs/decisoes.md#d52-guia-de-códigos-trazido-pelo-responsável-conferido-no-sigtap)). A lição: **o SIGTAP é a referência**, acima de qualquer lista externa;
+- conferi no SIGTAP um guia de códigos que eu tinha trazido, gerado por IA, e ele tinha erros: classificação de serviço trocada, códigos de teste rápido inexistentes, CIDs não aceitos ([D52](../../docs/decisoes.md#d52-guia-de-códigos-externo-conferido-no-sigtap)). A lição: **o SIGTAP é a referência**, acima de qualquer lista externa;
 - regras de preenchimento foram revistas: CID principal, prontuário em branco, uso de drogas pela regra original e destino ([D33](../../docs/decisoes.md#d33-cid-principal-da-raas), [D36](../../docs/decisoes.md#d36-prontuário-em-branco), [D37](../../docs/decisoes.md#d37-uso-de-drogas-pela-regra-original), [D38](../../docs/decisoes.md#d38-destino-permanência-para-todos)).
 
 ## 25/11/2026: o banco simulado refeito
@@ -106,7 +106,7 @@ Uma limpeza da pasta temporária do Windows apagou o ambiente do PostgreSQL de t
 
 - **BPA-Mag:** o BPA fictício de 11/2026 foi importado, mas a exportação saiu só com o cabeçalho. O manual mostrou o caminho: importar o kit do SIA da competência e rodar a consistência, que é obrigatória antes de exportar. O `RELEXP.PRN` passou a ser gerado junto com o arquivo ([D15](../../docs/decisoes.md#d15-relexpprn-junto-com-o-arquivo-do-bpa)).
 - **RAAS3:** a análise estrutural de uma exportação mostrou 7 pacientes fictícios de testes antigos misturados a 181 pacientes que não são de teste, na base do programa. Alerta registrado: **tirar os fictícios antes de exportar qualquer produção real**. A admissão de dois pacientes voltou errada, porque havia ação anterior à data de admissão; a regra foi corrigida no mesmo dia ([D35](../../docs/decisoes.md#d35-data-de-admissão)).
-- **Tela nova, aprovada pelo responsável:** a janela tkinter deu lugar a uma tela no navegador, servida só no próprio computador, com duas áreas, **Produção** e **Glosas** ([D04](../../docs/decisoes.md#d04-tela-no-navegador-servida-só-neste-computador)).
+- **Tela nova, que aprovei:** a janela tkinter deu lugar a uma tela no navegador, servida só no próprio computador, com duas áreas, **Produção** e **Glosas** ([D04](../../docs/decisoes.md#d04-tela-no-navegador-servida-só-neste-computador)).
 - **Glosas:** a correção feita na tela é guardada e reaplicada em toda geração do mês, e bloqueia se o PEC mudar depois ([D60](../../docs/decisoes.md#d60-como-a-glosa-funciona) a [D63](../../docs/decisoes.md#d63-ainda-sem-preencher-na-ficha)).
 - **Decisões revistas:** documento digitado vale em todos os meses (D30), origem confirmada como demanda espontânea (D34), admissão pela ficha mais antiga (D35) e destino permanência para todos, salvo óbito (D38).
 - O mapa do PEC foi atualizado para a **versão 5.6.1**; as colunas usadas pelo sistema são iguais nas duas versões.
@@ -114,7 +114,7 @@ Uma limpeza da pasta temporária do Windows apagou o ambiente do PostgreSQL de t
 
 ## 01/12/2026: reorganização e wiki (0.4.0)
 
-O responsável pediu que o projeto ficasse "o mais organizado possível", com métodos de engenharia de software, segurança mínima e documentação completa.
+Quis que o projeto ficasse "o mais organizado possível", com métodos de engenharia de software, segurança mínima e documentação completa.
 
 - **Estrutura:** código como pacote Python em `src/pec_bpa_raas/`, com um ponto de entrada único (`python -m pec_bpa_raas <comando>`), `pyproject.toml`, dependências com versões fixas e `Instalar sistema.bat` ([D08](../../docs/decisoes.md#d08-organização-do-projeto)).
 - **Qualidade:** lint (ruff), 375 testes com cobertura de 85% e CI no GitHub (Linux com banco simulado e Windows), mais Dependabot.
@@ -122,12 +122,11 @@ O responsável pediu que o projeto ficasse "o mais organizado possível", com m�
 - **Correção:** geração bloqueada passou a tirar da pasta do mês o arquivo da geração anterior, para não ser enviado por engano ([D09](../../docs/decisoes.md#d09-geração-bloqueada-tira-da-pasta-o-arquivo-da-geração-anterior)).
 - **Documentação:** `docs/` reorganizada (requisitos, arquitetura, decisões, situação, operação, especificação, oficiais e histórico), `SECURITY.md`, `CONTRIBUTING.md` e `CHANGELOG.md`.
 - **Git:** o trabalho de 11/11 a 27/11, que ainda não tinha commit, foi registrado num commit próprio, copiado da cópia de segurança (`1662c51`), e a reorganização em outro (`9c32847`). Os dois entraram na `main` pelo pull request #1, com a CI verde.
-- **Coautoria:** a pedido do responsável, commits e pull requests não levam o assistente de IA como coautor ([D06](../../docs/decisoes.md#d06-commit-e-push-só-quando-o-responsável-pedir)). Em 02/12/2026, quando o repositório ficou público, o histórico foi reescrito para tirar a coautoria dos três primeiros commits.
 - **README** reescrito (pull request #2) e **esta wiki** criada, contando a história e ampliando a documentação.
 
 ## 03/12/2026: repositório novo
 
-O projeto passou para o repositório público [hermes-producao-ambulatorial](https://github.com/otaviofranca/hermes-producao-ambulatorial), num commit só. Os commits e pull requests citados nesta história são do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas).
+Dei ao sistema o nome **Hermes - Produção Ambulatorial** e passei o projeto para o repositório público [hermes-producao-ambulatorial](https://github.com/otaviofranca/hermes-producao-ambulatorial), num commit só. A wiki passou a ser publicada também na aba Wiki do GitHub, a partir da pasta `wiki/`. Os commits e pull requests citados nesta história são do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas).
 
 ## O que esta história ensina
 
@@ -145,5 +144,5 @@ Os aprendizados estão reunidos em [Lições aprendidas](licoes_aprendidas.md). 
 
 [← A visão do prontuário único](prontuario_unico.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Público-alvo e personas →](publico_alvo_e_personas.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

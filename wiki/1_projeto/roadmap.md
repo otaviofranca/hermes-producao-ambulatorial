@@ -1,6 +1,6 @@
 # Roadmap
 
-O caminho do sistema, da produção real no CAPS AD II até a visão do [prontuário único](prontuario_unico.md). As fases são um **plano**, não decisões tomadas: cada passo concreto é decidido pelo responsável e registrado em [docs/decisoes.md](../../docs/decisoes.md). A situação do momento fica em [docs/situacao.md](../../docs/situacao.md).
+O caminho do sistema, da produção real no CAPS AD II até a visão do [prontuário único](prontuario_unico.md). As fases são um **plano**, não decisões tomadas: cada passo concreto é uma decisão minha, registrada em [docs/decisoes.md](../../docs/decisoes.md). A situação do momento fica em [docs/situacao.md](../../docs/situacao.md).
 
 ```mermaid
 flowchart TB
@@ -31,7 +31,7 @@ flowchart TB
 
 **Objetivo:** estabilizar o sistema em uso real. Pelas regras de versão do projeto, a versão fica em `0.x` enquanto o sistema não está em uso real; a primeira competência aceita abre caminho para a **1.0.0**.
 
-Candidatos, todos dependentes de decisão do responsável:
+Candidatos, todos dependentes de uma decisão minha:
 
 - **Ficha de glosa mais completa:** nome do profissional e descrição do CID, hoje não preenchidos ([D63](../../docs/decisoes.md#d63-ainda-sem-preencher-na-ficha)).
 - **Aviso** quando um paciente do CAPS AD sair como não usuário de drogas (ideia oferecida, sem resposta).
@@ -91,5 +91,5 @@ Perguntas que precisam de resposta antes de começar:
 
 [← Status do projeto](status.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Glossário →](glossario.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

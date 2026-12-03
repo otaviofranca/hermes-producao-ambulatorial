@@ -83,7 +83,7 @@ saida/<unidade>/<competência>/
 
 ## `tests/`
 
-22 arquivos, 380 testes. Os principais:
+23 arquivos de teste, 385 testes. Os principais:
 
 | Arquivo | O que testa |
 |---|---|
@@ -99,6 +99,7 @@ saida/<unidade>/<competência>/
 | `test_cnes.py` | Conferência com o CNES |
 | `test_verifica_seguranca.py` | Verificador de LGPD e `.gitignore` |
 | `test_documentacao.py` | Links da documentação e da wiki, índice e navegação |
+| `test_publica_wiki.py` | Conversão da wiki para a aba Wiki do GitHub |
 
 Detalhes em [Testes automatizados](../7_desenvolvimento/testes_automatizados.md).
 
@@ -114,6 +115,7 @@ Detalhes em [Testes automatizados](../7_desenvolvimento/testes_automatizados.md)
 | `gera_schema_simulado.py` | Esquema do banco simulado a partir do mapa |
 | `gera_doc_procedimentos.py` | Lista de procedimentos a partir do SIGTAP |
 | `gera_navegacao_wiki.py` | Rodapé de navegação da wiki |
+| `publica_wiki.py` | Converte `wiki/` para a aba Wiki do GitHub (quem envia é a CI) |
 
 ## `docs/`
 
@@ -141,5 +143,5 @@ Uma pasta por seção (`1_projeto` a `9_comunidade`), cada uma com um `README.md
 
 [← Diagramas e fluxogramas](diagramas.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Stack tecnológica →](stack_tecnologica.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

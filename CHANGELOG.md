@@ -6,6 +6,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 
 ### Adicionado
 
+- Licença GPL-3.0 ou posterior (`LICENSE`), declarada também no `pyproject.toml` e no README.
 - Publicação automática da wiki na aba Wiki do GitHub, pela CI, a partir da pasta `wiki/` (`tools/publica_wiki.py`).
 - Wiki do projeto em `wiki/`: 72 páginas em 9 seções (projeto, contexto do SUS, instalação, uso, técnico, API local, desenvolvimento, operação e comunidade), com a história completa, capturas de tela feitas com o banco simulado e exemplos reais de comandos e da API.
 - `tools/gera_navegacao_wiki.py`: rodapé de navegação das páginas da wiki, gerado do índice `wiki/_Sidebar.md`.
@@ -14,7 +15,9 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 ### Mudou
 
 - README reescrito: o que o sistema confere antes de gerar, diagrama do fluxo, comandos do terminal numa tabela e documentação organizada por público.
-- Repositório público: problema de segurança passa a ser relatado só direto ao responsável, nunca em issue (`SECURITY.md`); a wiki deixa de dizer que o repositório é privado.
+- Repositório público: problema de segurança passa a ser relatado só direto ao mantenedor, nunca em issue (`SECURITY.md`); a wiki deixa de dizer que o repositório é privado.
+- O sistema passa a se chamar **Hermes - Produção Ambulatorial** no README, na wiki, na ajuda dos comandos (`--help`) e no título da aba da tela; o pacote e os comandos não mudam.
+- A wiki apresenta quem criou o sistema.
 
 ## [0.4.0] - 2026-12-01
 

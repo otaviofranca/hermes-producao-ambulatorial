@@ -18,5 +18,5 @@ Tudo o que é preciso para pôr o sistema para funcionar numa unidade ou num com
 
 [← Do atendimento ao faturamento](../2_contexto/do_atendimento_ao_faturamento.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Pré-requisitos do sistema →](pre_requisitos.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

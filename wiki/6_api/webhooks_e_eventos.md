@@ -8,7 +8,7 @@ O sistema **não envia nem recebe webhooks**, e isso é intencional:
 - **A tela é local.** O servidor da tela não aceita conexões de outras máquinas, então não pode receber chamadas de fora.
 - **O fluxo é manual por desenho.** A importação nos programas oficiais e a entrega à FMS continuam manuais.
 
-Se um dia houver integração com outro sistema, ela deve passar pelas mesmas regras de LGPD, ser decidida pelo responsável e registrada em [docs/decisoes.md](../../docs/decisoes.md).
+Se um dia houver integração com outro sistema, ela deve passar pelas mesmas regras de LGPD, ser decidida pelo mantenedor e registrada em [docs/decisoes.md](../../docs/decisoes.md).
 
 ## Os "eventos" do sistema
 
@@ -49,5 +49,5 @@ if errorlevel 1 (
 
 [← Códigos de erro](codigos_de_erro.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Integrações de terceiros →](integracoes.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

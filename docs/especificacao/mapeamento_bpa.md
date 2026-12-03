@@ -6,7 +6,7 @@ Caminhos de código (`core/`, `sql/`) são relativos a `src/pec_bpa_raas/`.
 
 Layout: [layout_bpa.md](layout_bpa.md). Consultas em `sql/`. Status explicados em [mapeamento_raas.md](mapeamento_raas.md). Pendências: [pendencias_fms.md](../pendencias_fms.md).
 
-Regra de paciente: **CPF ou CNS, nunca os dois.** CPF válido tem prioridade (decisão do responsável). Mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante. No BPA-I, paciente sem os dois também é erro bloqueante, mesmo sem exigência do SIGTAP; o número pode ser digitado na ficha da aba Glosas (`dados/complementos/`) e vale em todos os meses até o PEC ser preenchido.
+Regra de paciente: **CPF ou CNS, nunca os dois.** CPF válido tem prioridade (decisão de projeto). Mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante. No BPA-I, paciente sem os dois também é erro bloqueante, mesmo sem exigência do SIGTAP; o número pode ser digitado na ficha da aba Glosas (`dados/complementos/`) e vale em todos os meses até o PEC ser preenchido.
 
 ## Linha 01: cabeçalho
 
@@ -72,7 +72,7 @@ Uma linha por ação de `sql/acoes_*.sql`.
 | 20 | prd-dtnasc | | `tb_cidadao.dt_nascimento` | AAAAMMDD | MAPA |
 | 21 | prd-raca | X | `tb_raca_cor.nu_ms` | 01 a 05 e 99 | MAPA, incerto |
 | 22 | prd-etnia | | `tb_etnia.co_etnia_cadsus` | Só com raça 05 | MAPA, incerto |
-| 23 | prd-nac | | `bpa.nacionalidade_padrao` = 010 (brasileira), decisão do responsável | Igual para todos; não lê o PEC | CONFIG |
+| 23 | prd-nac | | `bpa.nacionalidade_padrao` = 010 (brasileira), decisão de projeto | Igual para todos; não lê o PEC | CONFIG |
 | 24 | prd_srv | | SIGTAP, `dados/sigtap/AAAAMM.json` | Por procedimento | SIGTAP |
 | 25 | prd_clf | | SIGTAP, `dados/sigtap/AAAAMM.json` | Por procedimento | SIGTAP |
 | 26 | prd_equipe_seq | | Não existe no PEC | | VAZIO |

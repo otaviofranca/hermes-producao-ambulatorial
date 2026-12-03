@@ -1,13 +1,13 @@
 # Guia de contribuição
 
-Como mudar o sistema sem quebrar suas garantias. Vale para pessoas e para assistentes de IA. A versão curta está no [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Como mudar o sistema sem quebrar suas garantias. A versão curta está no [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Antes de começar
 
 1. Leia as **seis regras inegociáveis** ([Visão geral](../1_projeto/visao_geral.md#o-que-o-sistema-garante)). Elas valem acima de qualquer conveniência.
 2. Antes de mudar uma regra, leia a decisão dela em [docs/decisoes.md](../../docs/decisoes.md).
 3. Antes de lidar com dados, leia o [SECURITY.md](../../SECURITY.md).
-4. **Decisão de negócio é do responsável pelo sistema.** Qual procedimento vai em BPA-C ou BPA-I, que valor usar para campo que o PEC não tem: pergunte, e registre a resposta em `docs/decisoes.md`.
+4. **Decisão de negócio é do mantenedor.** Qual procedimento vai em BPA-C ou BPA-I, que valor usar para campo que o PEC não tem: pergunte, e registre a resposta em `docs/decisoes.md`.
 
 ## Ambiente
 
@@ -34,8 +34,8 @@ Para os testes de banco, suba o banco simulado ([Configuração via Docker](../3
    ```
 
 5. **Atualize a documentação** (lista abaixo).
-6. **Faça o commit** com mensagem curta em português, com o tipo na frente: `correcao: conta folhas por profissional no BPA-I`. Sem linha de coautoria de assistente de IA ([D06](../../docs/decisoes.md#d06-commit-e-push-só-quando-o-responsável-pedir)).
-7. **Envio e pull request só quando o responsável pedir.** A CI precisa passar.
+6. **Faça o commit** com mensagem curta em português, com o tipo na frente: `correcao: conta folhas por profissional no BPA-I`. Sem linha de coautoria automática ([D06](../../docs/decisoes.md#d06-commit-e-push-só-quando-o-mantenedor-pedir)).
+7. **Envio e pull request só quando o mantenedor pedir.** A CI precisa passar.
 8. **Diga o que mudou e o que falta.**
 
 ## O que atualizar a cada mudança
@@ -83,7 +83,7 @@ Regras da wiki:
 ## Princípios de quem contribui
 
 - Mudanças pequenas, cada uma com teste, verificadas antes da próxima.
-- Nada de contorno: se uma proteção atrapalha, registre o problema e decida com o responsável.
+- Nada de contorno: se uma proteção atrapalha, registre o problema e decida com o mantenedor.
 - Dúvida sobre layout ou sobre o PEC: pare e pergunte. Nunca chute.
 - Respeito às pessoas e aos dados ([Código de conduta](../9_comunidade/codigo_de_conduta.md)).
 
@@ -99,5 +99,5 @@ Regras da wiki:
 
 [← 7. Desenvolvimento](README.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [Padrões de código →](padroes_de_codigo.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->

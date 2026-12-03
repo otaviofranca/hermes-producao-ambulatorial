@@ -96,5 +96,5 @@ Mensagens e situações reais, com a causa e o que fazer. Os erros e avisos do r
 
 [← Configuração da unidade](configuracao_da_unidade.md) · [Início](../README.md) · [Índice](../_Sidebar.md) · [4. Uso →](../4_uso/README.md)
 
-<sub>Wiki do PEC → BPA e RAAS · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
+<sub>Wiki do Hermes · sem dados de pacientes (LGPD) · em caso de divergência, valem os documentos de docs/</sub>
 <!-- fim da navegação -->
