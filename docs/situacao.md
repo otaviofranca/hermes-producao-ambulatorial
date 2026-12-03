@@ -26,6 +26,8 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 ### 03/12/2026: repositório novo, Hermes - Produção Ambulatorial
 
+- A pasta local passou a apontar para o Hermes (`origin`). O repositório anterior ficou como o remoto `anterior`, com o envio desativado, e o histórico antigo no ramo local `anterior-main`.
+- Wiki: a CI passa a publicar a pasta `wiki/` na aba Wiki do GitHub (D73), com `tools/publica_wiki.py`. O responsável criou a primeira página na aba, que será substituída na primeira publicação.
 - A pedido do responsável, o projeto foi publicado em https://github.com/otaviofranca/hermes-producao-ambulatorial (público), num commit só, sem coautoria do assistente (D06), com o estado do repositório anterior mais a documentação de 02/12.
 - O histórico anterior (commits, pull requests #1 a #4 e a marca `v0.4.0`) fica no repositório de origem, https://github.com/otaviofranca/pec-bpa-raas. Códigos de commit e números de pull request citados abaixo e na wiki são de lá.
 
