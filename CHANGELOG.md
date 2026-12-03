@@ -18,6 +18,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 - Repositório público: problema de segurança passa a ser relatado só direto ao mantenedor, nunca em issue (`SECURITY.md`); a wiki deixa de dizer que o repositório é privado.
 - O sistema passa a se chamar **Hermes - Produção Ambulatorial** no README, na wiki, na ajuda dos comandos (`--help`) e no título da aba da tela; o pacote e os comandos não mudam.
 - A wiki apresenta quem criou o sistema.
+- README: aviso de situação com o que ainda falta testar no BPA-Mag e no RAAS3, link para a aba Wiki publicada, captura da tela de Produção e explicação do nome dos comandos (`pec_bpa_raas`).
 
 ## [0.4.0] - 2026-12-01
 
