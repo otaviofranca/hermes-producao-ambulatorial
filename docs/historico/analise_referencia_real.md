@@ -49,11 +49,11 @@ A validação da RAAS é fraca: no arquivo de fevereiro cada `15` tem exatamente
 
 ## Divergências e decisões pendentes
 
-| # | Tema | PDF ou prompt | Observado | Efeito |
+| # | Tema | PDF ou especificação inicial | Observado | Efeito |
 |---|---|---|---|---|
 | D1 | Fim do cabeçalho RAAS | PDF: `cbc-fim` 145–159, 15 posições | Real termina em 144 + CR+LF. Protótipo preenche brancos até 157 + CR+LF | **Decidir no teste de importação RAAS3** |
-| D2 | Tabela do prompt | Lista BPA 02 como mudança | Layout igual, ver tabela acima | Nenhum |
-| D3 | Vigência BPA | Prompt: rua e sem CPF a partir de 07/2026 | PDF: rua a partir de **12/2024**; sem CPF, 07/2026 | Regra por competência |
+| D2 | Tabela da especificação inicial | Lista BPA 02 como mudança | Layout igual, ver tabela acima | Nenhum |
+| D3 | Vigência BPA | Especificação inicial: rua e sem CPF a partir de 07/2026 | PDF: rua a partir de **12/2024**; sem CPF, 07/2026 | Regra por competência |
 | D4 | `ras_dtobitoalta` | Descrito como "AAMMDD" | Campo tem 8 posições; todas em branco nos reais | Assumir AAAAMMDD, confirmar no RAAS3 |
 | D5 | `cbc-lin` BPA | "Número de linhas gravadas" | Inclui o cabeçalho | Seguir o real, confirmar no BPA-Mag |
 | D6 | Folha BPA-I | Só domínio de número | Folha por profissional | Regra na Etapa 4 |
@@ -66,6 +66,6 @@ A validação da RAAS é fraca: no arquivo de fevereiro cada `15` tem exatamente
 | D13 | CNS ou CPF ausente | RAAS: zeros. BPA: default brancos | Reais sempre com CNS | Regras separadas |
 | D14 | IBGE | RAAS 7 posições, BPA 6 | Real RAAS: 6 dígitos + branco, aceito pelo PDF | Truncar ou completar conforme o layout |
 | D15 | Protótipo | Rejeita quantidade 0 | Reais têm 18 | Manter erro bloqueante, salvo decisão sua |
-| D16 | Nomes dos PDFs | Prompt: `docs/layout_bpa.pdf` etc. | `Layout_Exportacao_BPA.pdf`, `Layout_Exportacao_RAAS.pdf`, `Raas_leia-me.pdf` | Usados os nomes reais |
+| D16 | Nomes dos PDFs | Especificação inicial: `docs/layout_bpa.pdf` etc. | `Layout_Exportacao_BPA.pdf`, `Layout_Exportacao_RAAS.pdf`, `Raas_leia-me.pdf` | Usados os nomes reais |
 
 As posições do `gerar_raas.py` conferem com o PDF nas linhas 01, 15 e 16.

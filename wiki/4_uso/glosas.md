@@ -37,6 +37,7 @@ A correção guarda também o valor que o PEC tinha quando ela foi feita. A cada
 | O PEC passou a ter o **mesmo** valor da correção | Não bloqueia: o PEC foi corrigido na origem |
 | O PEC passou a ter **outro** valor | Erro `CORRECAO_DESATUALIZADA`: abrir a glosa, conferir e salvar de novo ou remover |
 | O registro não está mais na produção | Erro `CORRECAO_NAO_APLICADA`: remover ou refazer |
+| Atendimentos BPA-I do mesmo paciente com documentos corrigidos diferentes | Erro `CORRECAO_DIVERGENTE`: deixar o mesmo documento |
 
 Assim, uma correção antiga nunca sobrescreve em silêncio um dado que mudou no prontuário.
 
@@ -61,7 +62,7 @@ No BPA consolidado, a correção é feita na linha (procedimento, CBO, idade). S
 - vale para **todos os meses**, até o PEC ser preenchido;
 - perde a vez para o PEC assim que o PEC tiver um documento ([D30](../../docs/decisoes.md#d30-a-unidade-não-digita-dados-por-paciente)).
 
-Já a correção de um documento que **existe** no PEC é uma correção comum, válida só para o mês da glosa.
+Já a correção de um documento que **existe** no PEC é uma correção comum, válida só para o mês da glosa. No BPA-I, ela vale para todos os atendimentos do paciente no mês, mesmo tendo sido feita na ficha de um só ([D64](../../docs/decisoes.md#d64-documento-corrigido-no-bpa-i-vale-para-todos-os-atendimentos-do-paciente)).
 
 ## Proteção dos dados
 

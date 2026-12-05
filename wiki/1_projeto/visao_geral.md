@@ -65,7 +65,7 @@ São as seis **regras inegociáveis** do projeto, presentes desde o primeiro dia
 
 ## Onde está hoje
 
-Em 01/12/2026, na versão 0.4.0: o formato foi aceito pelo RAAS3 e pelo BPA-Mag em testes com dados fictícios (16/11/2026), e os 385 testes automatizados passam. **O sistema ainda não rodou no banco real do PEC**: as consultas foram escritas a partir do mapa do PEC (`esus-mapeamento-sql`) e testadas num banco simulado. O passo seguinte é a verificação no banco real. Situação completa em [Status do projeto](status.md).
+Em 01/12/2026, na versão 0.4.0: o formato foi aceito pelo RAAS3 e pelo BPA-Mag em testes com dados fictícios (16/11/2026), e os testes automatizados passam (393 em 04/12/2026). **O sistema ainda não rodou no banco real do PEC**: as consultas foram escritas a partir do mapa do PEC (`esus-mapeamento-sql`) e testadas num banco simulado. O passo seguinte é a verificação no banco real. Situação completa em [Status do projeto](status.md).
 
 ## Leia também
 

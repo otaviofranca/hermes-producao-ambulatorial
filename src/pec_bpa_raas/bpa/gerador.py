@@ -17,7 +17,7 @@ from pec_bpa_raas.core.producao import (
     identifica,
     reg_acao,
 )
-from pec_bpa_raas.core.texto import so_digitos
+from pec_bpa_raas.core.texto import e_numero, so_digitos
 from pec_bpa_raas.core.validadores import cbo_valido, cid_valido, cns_valido, normaliza_cid, sigtap_valido
 
 
@@ -129,7 +129,7 @@ def _consolidado_corrigido(consolidado, cfg, competencia, sigtap, rel, correcoes
         v = correcoes.aplica(f"bpac:{cbo}:{codigo}:{idade}", valores, f"bpa_c:{folha:03d}:{seq:02d}", rel, sigtap, tipo="BPA-C")
         quantidade = str(v["prd_qt"])
         resto = (v["prd_cbo"], v["prd_pa"], str(v["prd_idade"]).zfill(3), v["prd_org"], v["prd_cnes"], v["prd_cmp"])
-        juntas[resto] += int(quantidade) if quantidade.isdigit() else 0
+        juntas[resto] += int(quantidade) if e_numero(quantidade) else 0
     return juntas
 
 
@@ -246,6 +246,7 @@ def linhas_individual(acoes, dados, sigtap, cfg, competencia, layout, rel, corre
     por_id = {}
     for co_cidadao, grupo in grupos.items():
         confere_quantidade(grupo["acoes"], sigtap, f"paciente:{co_cidadao}", "prd_pa", rel)
+        correcoes.estende_documento([f"bpai:{reg_acao(a)}" for a in grupo["acoes"]], f"paciente:{co_cidadao}", rel)
         for acao in grupo["acoes"]:
             por_id[reg_acao(acao)] = (acao, co_cidadao, grupo)
     por_profissional = collections.defaultdict(list)
@@ -266,7 +267,7 @@ def linhas_individual(acoes, dados, sigtap, cfg, competencia, layout, rel, corre
             linhas.append(monta_linha(layout["03"], valores, reg_acao(acao), rel))
             folhas.add((chave, folha))
             quantidade = str(valores["prd_qt"])
-            somas.append((valores["prd_pa"], int(quantidade) if quantidade.isdigit() else 0))
+            somas.append((valores["prd_pa"], int(quantidade) if e_numero(quantidade) else 0))
     return linhas, folhas, somas
 
 

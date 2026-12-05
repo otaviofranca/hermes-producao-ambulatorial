@@ -37,7 +37,7 @@ Reuni o material de partida:
 
 ## 09/11/2026: o início
 
-Comecei por um texto com as regras e as etapas do projeto, guardado em [prompt_original.md](../../docs/historico/prompt_original.md). Ele já trazia as **seis regras inegociáveis** que valem até hoje: layouts oficiais como fonte da verdade; nunca inventar tabelas ou colunas do PEC; banco somente leitura; LGPD; não gerar arquivo com erro bloqueante; e trabalhar em etapas pequenas, com testes. Dividi o trabalho em etapas, de 0 a 6:
+Comecei definindo as regras e as etapas do projeto. Já estavam ali as **seis regras inegociáveis** que valem até hoje: layouts oficiais como fonte da verdade; nunca inventar tabelas ou colunas do PEC; banco somente leitura; LGPD; não gerar arquivo com erro bloqueante; e trabalhar em etapas pequenas, com testes. Dividi o trabalho em etapas, de 0 a 6:
 
 | Etapa | O que foi feito |
 |---|---|

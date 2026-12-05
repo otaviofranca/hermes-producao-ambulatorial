@@ -126,6 +126,7 @@ O relatório recusa qualquer identificador com 11 dígitos ou mais, que poderia 
 | `CORRECAO_APLICADA` | Aviso | Correção de glosa aplicada neste registro | Nada; confirma a correção |
 | `CORRECAO_DESATUALIZADA` | Erro | O PEC mudou depois da correção: abra a glosa, confira e salve de novo ou remova | Abrir a glosa na aba Glosas ([D61](../../docs/decisoes.md#d61-correção-desatualizada-bloqueia)) |
 | `CORRECAO_NAO_APLICADA` | Erro | Há correção de glosa para um registro que não está na produção: abra a glosa e remova ou refaça | Abrir a glosa e remover ou refazer |
+| `CORRECAO_DIVERGENTE` | Erro | Correções de glosa com documentos diferentes para o mesmo paciente: deixe o mesmo CPF ou cartão SUS em todos os atendimentos | Abrir as glosas dos atendimentos do paciente e deixar o mesmo documento ([D64](../../docs/decisoes.md#d64-documento-corrigido-no-bpa-i-vale-para-todos-os-atendimentos-do-paciente)) |
 | `ARQUIVO_ANTERIOR_RETIRADO` | Aviso | Geração bloqueada: o arquivo da geração anterior foi movido para a pasta anteriores, para não ser enviado por engano | Corrigir os erros e gerar de novo ([D09](../../docs/decisoes.md#d09-geração-bloqueada-tira-da-pasta-o-arquivo-da-geração-anterior)) |
 
 ## Leia também

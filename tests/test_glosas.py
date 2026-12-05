@@ -111,6 +111,32 @@ def test_quantidade_corrigida_nao_apaga_producao_nova():
     assert "CORRECAO_DESATUALIZADA" in codigos(rel)
 
 
+def _bpa_i_dois_atendimentos(linhas):
+    """Paciente sem cartão SUS, com CPF de dígito errado, e dois atendimentos BPA-I no mês."""
+    bom = cpf_ficticio(1)
+    ruim = bom[:-1] + str((int(bom[-1]) + 1) % 10)
+    paciente = bpa_base.paciente_base(cns=None, cpf=ruim)
+    acoes = [bpa_base.acao_base(1, data_aaaammdd=20261010), bpa_base.acao_base(2, data_aaaammdd=20261020)]
+    dados = bpa_base.dados_base(acoes=acoes, pacientes={11: paciente})
+    rel, layout = Relatorio(), carrega_layout("bpa")
+    saida, _ = bpa_gerador.monta_remessa(dados, bpa_base.CFG, "202610", bpa_base.SIGTAP, layout, rel,
+                                         glosas.Correcoes(linhas(ruim, bom)))
+    return [interpreta_linha(layout["03"], linha)["prd_cpf_pcnte"] for linha in saida[1:]], rel, bom
+
+
+@pytest.mark.parametrize("corrigido", [1, 2])
+def test_documento_corrigido_em_um_atendimento_vale_em_todos_do_paciente(corrigido):
+    cpfs, rel, bom = _bpa_i_dois_atendimentos(lambda ruim, bom: {f"bpai:acao:FAI:{corrigido}": {"prd_cpf_pcnte": troca(ruim, bom)}})
+    assert cpfs == [bom, bom] and not rel.tem_erros, rel.resumo()
+
+
+def test_documentos_corrigidos_diferentes_no_mesmo_paciente_bloqueiam():
+    cpfs, rel, _ = _bpa_i_dois_atendimentos(lambda ruim, bom: {
+        "bpai:acao:FAI:1": {"prd_cpf_pcnte": troca(ruim, bom)},
+        "bpai:acao:FAI:2": {"prd_cpf_pcnte": troca(ruim, cpf_ficticio(2))}})
+    assert "CORRECAO_DIVERGENTE" in codigos(rel)
+
+
 @pytest.mark.parametrize("campo,valor,tela", [
     ("ras_datanascim", "19800101", "01/01/1980"), ("ras_dtexec", "20261005", "05/10"), ("ras_cmp", "202610", "10/2026"),
     ("ras_qtd", "000001", "1"), ("ras_cpfpct", "12345678909", "••••••78909"), ("ras_cpfpct", "00000000000", ""),  # lgpd: ficticio
@@ -127,6 +153,12 @@ def test_o_que_foi_digitado_volta_ao_formato_do_arquivo():
     assert ficha.para_arquivo("ras_cpfpct", "••••••78909", "12345678909") == "12345678909"  # sem mudança; lgpd: ficticio
     with pytest.raises(ficha.ValorInvalido):
         ficha.para_arquivo("ras_cpfpct", "••••••11111", "12345678909")  # lgpd: ficticio
+
+
+@pytest.mark.parametrize("campo,digitado", [("ras_qtd", "²"), ("prd_qt", "２"), ("ras_cpfpct", "１" * 11)])
+def test_ficha_recusa_digito_que_nao_e_ascii(campo, digitado):
+    with pytest.raises(ficha.ValorInvalido):
+        ficha.para_arquivo(campo, digitado, "1")
 
 
 @pytest.fixture

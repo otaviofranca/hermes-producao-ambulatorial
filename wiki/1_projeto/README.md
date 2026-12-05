@@ -7,7 +7,7 @@ O que é o sistema, por que ele existe, de onde veio e para onde vai.
 | [Visão geral](visao_geral.md) | O sistema em poucos minutos: o que gera, para quem, como funciona e o que garante |
 | [Problema e solução](problema_e_solucao.md) | A dupla digitação da produção e como o sistema a elimina |
 | [A visão do prontuário único](prontuario_unico.md) | O PEC como registro único do cidadão, da Atenção Primária à média e alta complexidade |
-| [História do projeto](historia.md) | Do prompt inicial de 09/11/2026 à reorganização de 01/12/2026, dia a dia |
+| [História do projeto](historia.md) | Do início, em 09/11/2026, à reorganização de 01/12/2026, dia a dia |
 | [Público-alvo e personas](publico_alvo_e_personas.md) | Quem usa, quem decide, quem é afetado e o que cada um precisa |
 | [Status do projeto](status.md) | O que já funciona, o que foi testado e o que falta, frente a frente |
 | [Roadmap](roadmap.md) | As próximas fases: produção real, novas unidades, APAC, RAAS-AD e AIH |

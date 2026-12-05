@@ -23,13 +23,13 @@ def valida_config(cfg):
         return problemas
     if not cnes_valido(str(cfg["cnes"])):
         problemas.append("cnes deve ter 7 dígitos, entre aspas")
-    if not re.fullmatch(r"\d{2}", str(cfg["uf_ibge"])):
+    if not re.fullmatch(r"[0-9]{2}", str(cfg["uf_ibge"])):
         problemas.append("uf_ibge deve ter 2 dígitos, entre aspas")
-    if not re.fullmatch(r"\d{14}", str(cfg["cnpj"])):
+    if not re.fullmatch(r"[0-9]{14}", str(cfg["cnpj"])):
         problemas.append("cnpj deve ter 14 dígitos, entre aspas")
     if cfg["destino_indicador"] not in ("M", "E"):
         problemas.append("destino_indicador deve ser M ou E")
-    if cfg.get("conferir_cnes") and not re.fullmatch(r"\d{6}", str(cfg.get("municipio_ibge"))):
+    if cfg.get("conferir_cnes") and not re.fullmatch(r"[0-9]{6}", str(cfg.get("municipio_ibge"))):
         problemas.append("municipio_ibge deve ter 6 dígitos, entre aspas, para conferir o CNES")
     for campo, limite in LIMITES.items():
         if len(str(cfg[campo])) > limite:

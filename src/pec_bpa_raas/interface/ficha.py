@@ -2,7 +2,7 @@
 import re
 
 from pec_bpa_raas.core.glosas import CNS_PACIENTE, CNS_PROFISSIONAL, CPF, DATAS, preenchido, texto
-from pec_bpa_raas.core.texto import so_digitos
+from pec_bpa_raas.core.texto import e_numero, so_digitos
 
 CNS = CNS_PACIENTE | CNS_PROFISSIONAL
 COMPETENCIAS = {"ras_cmp", "prd_cmp"}
@@ -28,20 +28,20 @@ def para_tela(campo, valor):
         return f"{v[6:]}/{v[4:6]}" if campo in DIA_E_MES else f"{v[6:]}/{v[4:6]}/{v[:4]}"
     if campo in COMPETENCIAS and len(v) == 6:
         return f"{v[4:]}/{v[:4]}"
-    if campo in NUMEROS and v.isdigit():
+    if campo in NUMEROS and e_numero(v):
         return str(int(v))
-    if campo in COM_ZEROS and v.isdigit():
+    if campo in COM_ZEROS and e_numero(v):
         return v.zfill(COM_ZEROS[campo])
     return v
 
 
 def _data(campo, digitado, original):
     if campo in DIA_E_MES:
-        partes = re.fullmatch(r"(\d{2})/(\d{2})", digitado)
+        partes = re.fullmatch(r"([0-9]{2})/([0-9]{2})", digitado)
         if partes and len(original) == 8:
             return original[:4] + partes[2] + partes[1]
         raise ValorInvalido("Use a data no formato DD/MM")
-    partes = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", digitado)
+    partes = re.fullmatch(r"([0-9]{2})/([0-9]{2})/([0-9]{4})", digitado)
     if not partes:
         raise ValorInvalido("Use a data no formato DD/MM/AAAA")
     return partes[3] + partes[2] + partes[1]
@@ -57,13 +57,13 @@ def para_arquivo(campo, digitado, original):
     if campo in CPF or campo in CNS:
         if MASCARA in digitado:
             raise ValorInvalido("Digite o número completo do documento")
-        if not re.fullmatch(r"[\d .\-]+", digitado):
+        if not re.fullmatch(r"[0-9 .\-]+", digitado):
             raise ValorInvalido("Documento aceita só números")
         return so_digitos(digitado)
     if campo in DATAS:
         return _data(campo, digitado, original)
     if campo in NUMEROS:
-        if not digitado.isdigit():
+        if not e_numero(digitado):
             raise ValorInvalido("Use só números")
         return str(int(digitado))
     return digitado

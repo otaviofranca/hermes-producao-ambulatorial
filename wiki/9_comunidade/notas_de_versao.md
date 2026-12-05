@@ -41,7 +41,7 @@ Para saber a versão instalada: `.venv\Scripts\python -m pec_bpa_raas --version`
 
 **Removido**
 
-- Sobras da janela tkinter, o arquivo `pendencias_documento_*.txt`, que nada lia, o protótipo inicial `gerar_raas.py`, a cópia do prompt (guardada em `docs/historico/`) e os protótipos de tela (que ficam no histórico do Git).
+- Sobras da janela tkinter, o arquivo `pendencias_documento_*.txt`, que nada lia, o protótipo inicial `gerar_raas.py` e os protótipos de tela (que ficam no histórico do Git).
 
 ## 0.3.0 (27/11/2026)
 

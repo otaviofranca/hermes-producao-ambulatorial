@@ -83,7 +83,7 @@ saida/<unidade>/<competência>/
 
 ## `tests/`
 
-23 arquivos de teste, 385 testes. Os principais:
+23 arquivos de teste, 393 testes. Os principais:
 
 | Arquivo | O que testa |
 |---|---|
@@ -125,7 +125,7 @@ Detalhes em [Testes automatizados](../7_desenvolvimento/testes_automatizados.md)
 | `operacao/` | `uso.md`, `configuracao.md`, `verificar_banco_real.md`, `teste_importacao.md`, `banco_simulado.md` |
 | `especificacao/` | `layout_bpa.md`, `layout_raas.md`, `mapeamento_bpa.md`, `mapeamento_raas.md`, `procedimentos_caps.md` |
 | `oficiais/` | PDFs oficiais do DATASUS e o texto extraído deles |
-| `historico/` | `prompt_original.md`, `analise_referencia_real.md`, `inventario_esus_mapeamento.md` |
+| `historico/` | `analise_referencia_real.md`, `inventario_esus_mapeamento.md` |
 
 ## `wiki/`
 

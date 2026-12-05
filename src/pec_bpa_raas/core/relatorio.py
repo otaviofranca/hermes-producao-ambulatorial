@@ -58,6 +58,8 @@ MENSAGENS = {
     "CORRECAO_APLICADA": "Correção de glosa aplicada neste registro",
     "CORRECAO_DESATUALIZADA": "O PEC mudou depois da correção: abra a glosa, confira e salve de novo ou remova",
     "CORRECAO_NAO_APLICADA": "Há correção de glosa para um registro que não está na produção: abra a glosa e remova ou refaça",
+    "CORRECAO_DIVERGENTE": "Correções de glosa com documentos diferentes para o mesmo paciente: deixe o mesmo CPF ou cartão SUS "
+                           "em todos os atendimentos",
     "DOIS_DOCUMENTOS": "Preencha CPF ou cartão SUS, nunca os dois",
     "DROGA_INCOERENTE": "Usuário de drogas Sim exige ao menos um tipo; Não exige nenhum",
     "ARQUIVO_ANTERIOR_RETIRADO": "Geração bloqueada: o arquivo da geração anterior foi movido para a pasta anteriores, "

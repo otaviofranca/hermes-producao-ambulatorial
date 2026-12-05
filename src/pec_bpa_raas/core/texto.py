@@ -4,7 +4,13 @@ import unicodedata
 
 
 def so_digitos(valor):
-    return re.sub(r"\D", "", str(valor if valor is not None else ""))
+    """Só os dígitos de 0 a 9. Dígitos de outros alfabetos (como os de largura dupla) não passam: o arquivo é ASCII."""
+    return re.sub(r"[^0-9]", "", str(valor if valor is not None else ""))
+
+
+def e_numero(valor):
+    """Verdadeiro só para texto feito de 0 a 9. str.isdigit() aceita "²", que int() recusa."""
+    return bool(re.fullmatch(r"[0-9]+", str(valor if valor is not None else "")))
 
 
 def sem_acento(valor):

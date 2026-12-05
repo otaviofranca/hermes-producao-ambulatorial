@@ -2,7 +2,9 @@
 import pytest
 
 from pec_bpa_raas.core import validadores as v
-from pec_bpa_raas.core.texto import normaliza_texto, so_digitos
+from pec_bpa_raas.core.layout import Campo, formata_campo
+from pec_bpa_raas.core.relatorio import Relatorio
+from pec_bpa_raas.core.texto import e_numero, normaliza_texto, so_digitos
 from popula_banco_ficticio import cns_ficticio, cpf_ficticio, invalida_cns
 
 
@@ -71,3 +73,18 @@ def test_texto():
     assert normaliza_texto("  João  d'Ávila\tÇ ") == "JOAO D'AVILA C"
     assert normaliza_texto("Ana@Exemplo.com", maiusculas=False) == "Ana@Exemplo.com"
     assert so_digitos("064.000-00") == "06400000"
+
+
+LARGOS = "１２３"  # "123" com dígitos de largura dupla, que não são ASCII
+
+
+def test_so_digitos_de_0_a_9():
+    assert so_digitos(LARGOS) == ""
+    assert e_numero("0042") and not e_numero("²") and not e_numero(LARGOS) and not e_numero("") and not e_numero(None)
+    assert not v.cnes_valido("９" * 7) and not v.competencia_valida("２" * 6) and not v.sigtap_valido("０" * 10)
+
+
+def test_campo_numerico_recusa_digito_que_nao_e_ascii():
+    campo, rel = Campo("x", 1, 4, "NUM", preenche="zeros_esquerda"), Relatorio()
+    assert formata_campo(campo, LARGOS, "reg:1", rel).isascii()
+    assert "FORMATO_INVALIDO" in {o[3] for o in rel.erros}
