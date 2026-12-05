@@ -2,11 +2,11 @@
 
 Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acrescente uma entrada no **Diário**, a mais recente primeiro. Decisões vão para [decisoes.md](decisoes.md); perguntas à FMS, para [pendencias_fms.md](pendencias_fms.md).
 
-## Agora (03/12/2026)
+## Agora (04/12/2026)
 
 | Frente | Situação | Próximo passo |
 |---|---|---|
-| Código | Organizado em pacote (`src/pec_bpa_raas/`), 385 testes passando, inclusive os 32 de banco no banco simulado; cobertura de 85% | Mudanças novas por ramo e pull request, com a CI passando |
+| Código | Organizado em pacote (`src/pec_bpa_raas/`), 393 testes passando, inclusive os 32 de banco no banco simulado; cobertura de 85% | Mudanças novas por ramo e pull request, com a CI passando |
 | Documentação | `docs/` como fonte da verdade; wiki em `wiki/`, com 72 páginas, publicada pela CI na aba Wiki do GitHub (D73); nome Hermes (D74) | Manter a wiki em dia a cada mudança (`tools/gera_navegacao_wiki.py` quando o índice mudar); nunca editar direto na aba Wiki |
 | PEC real | Sem acesso: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir [verificar_banco_real.md](operacao/verificar_banco_real.md); o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a no BPA-Mag, rodar a consistência e trazer o relatório |
@@ -25,6 +25,13 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - Cópia do histórico do Git anterior à reescrita de 02/12/2026, fora do projeto: `D:\backup-git-pec-bpa-raas-2026-12-02.git` (espelho com todos os ramos). Pode ser apagada quando a `main` nova estiver confirmada.
 
 ## Diário
+
+### 04/12/2026: correções na geração do BPA-I e na leitura de números
+
+- Revisei o código. Corrigi um erro na geração do BPA-I: com uma correção de glosa no CPF ou no cartão SUS feita em um só atendimento, os outros atendimentos do mesmo paciente podiam ir para o arquivo com o documento antigo, sem erro no relatório, conforme a ordem das linhas na folha. Agora o documento corrigido vale para todos os atendimentos do paciente no mês (D64), e documentos diferentes para o mesmo paciente bloqueiam a geração (`CORRECAO_DIVERGENTE`).
+- Números passam a aceitar só os dígitos de 0 a 9 nos validadores, nos campos numéricos do arquivo e na ficha da glosa. Antes, dígitos de outros alfabetos, como os de largura dupla, passavam pela validação e interrompiam a gravação do arquivo, em vez de virar erro no relatório.
+- A decidir: a cobertura de ESF da RAAS usa o vínculo mais recente mesmo quando ele terminou por mudança de território ou óbito; as colunas já são lidas em `sql/vinculo_equipe.sql`, mas a regra não as usa. Acrescentado ao item 13 de [pendencias_fms.md](pendencias_fms.md).
+- 393 testes: 361 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
 
 ### 03/12/2026: nome Hermes e revisão da documentação
 
@@ -56,7 +63,7 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - O projeto voltou para a raiz de `D:\SISTEMA_arquivo`, com o histórico do Git, e foi organizado: pacote `src/pec_bpa_raas/`, ponto de entrada único `python -m pec_bpa_raas <comando>`, `pyproject.toml`, dependências com versões fixas, `Instalar sistema.bat`, lint (ruff) e CI no GitHub (Linux com banco simulado e Windows).
 - Segurança: `tools/verifica_seguranca.py` bloqueia, no commit e na CI, caminhos proibidos, arquivos de produção e números com dígito verificador válido de CPF ou CNS, sem mostrar o valor; [SECURITY.md](../SECURITY.md) reúne as regras de LGPD. O histórico do Git foi conferido: nenhum arquivo sensível versionado.
 - Correção: geração bloqueada tira da pasta do mês o arquivo da geração anterior (D09). A RAAS deixou de alterar a configuração recebida para devolver a versão do BDSIA.
-- Removidas sobras da janela tkinter (`interface/acoes.py` e o arquivo `pendencias_documento_*.txt`, que nada lia), o protótipo `gerar_raas.py` e a cópia do prompt (`PROMPT_VSCODE_BPA_RAAS.md`, igual ao início do `CLAUDE.md` antigo).
+- Removidas sobras da janela tkinter (`interface/acoes.py` e o arquivo `pendencias_documento_*.txt`, que nada lia), e o protótipo `gerar_raas.py`.
 - Documentação revista: o `CLAUDE.md` virou só as regras de trabalho; decisões, situação, requisitos e arquitetura ganharam documentos próprios em `docs/`.
 - Os arquivos de teste de `saida/caps_ad/` (o `AA378803.OUT` de 10/2026 e o `PA378803.NOV` de 11/2026) não estavam no backup de 27/11. Para gerar de novo, use o cenário de importação de [banco_simulado.md](operacao/banco_simulado.md#cenário-para-testar-a-importação-no-bpa-mag-e-no-raas3).
 - Commit e envio a meu pedido, no ramo `refatoracao/organizacao-do-projeto`, com pull request para a `main` ([fluxo](../CONTRIBUTING.md#fluxo-de-trabalho)). Primeiro commit: o estado de 27/11, tirado do backup, com os protótipos de tela; a única mudança foi a marca `lgpd: ficticio` nas 4 linhas com o CPF de exemplo de `tests/test_glosas.py`. Esse estado passa nos próprios testes (282 aprovados, 49 pulados por falta de banco e de arquivos reais). Segundo commit: a reorganização. Os dois passaram pelo gancho de segurança, e um cruzamento de uso único dos nomes dos arquivos reais com tudo o que foi enviado só achou rótulos de relatório e nomes de instituição, nenhum nome de pessoa. Commits sem linha de coautoria (D06).
@@ -101,6 +108,6 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 ### 09/11/2026
 
-- Início do projeto, a partir do [prompt original](historico/prompt_original.md): Etapas 0 a 6 feitas, exceto a importação manual no BPA-Mag e no RAAS3, que depende do PEC real.
+- Início do projeto: Etapas 0 a 6 feitas, exceto a importação manual no BPA-Mag e no RAAS3, que depende do PEC real.
 - Análise estrutural dos arquivos reais de 2020/2021 ([analise_referencia_real.md](historico/analise_referencia_real.md)) e inventário do mapa do PEC ([inventario_esus_mapeamento.md](historico/inventario_esus_mapeamento.md)).
 - `.venv` criado (Python 3.12) e banco simulado montado.

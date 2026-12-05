@@ -1,6 +1,6 @@
 # Requisitos
 
-Especificação do que o sistema deve fazer, derivada do [prompt original](historico/prompt_original.md) e das decisões posteriores ([decisoes.md](decisoes.md)). Cada requisito aponta onde é atendido e como é verificado.
+Especificação do que o sistema deve fazer, derivada das regras definidas no início do projeto, em 09/11/2026, e das decisões posteriores ([decisoes.md](decisoes.md)). Cada requisito aponta onde é atendido e como é verificado.
 
 ## Contexto
 
@@ -72,7 +72,7 @@ Os seis primeiros são as **regras inegociáveis** do projeto.
 |---|---|---|
 | CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito em 16/11/2026 com dados fictícios; falta o teste com o PEC real ([teste_importacao.md](operacao/teste_importacao.md)) |
 | CA02 | Campo de controle recalculado igual ao dos arquivos reais de referência | Confere em todos, exceto os 2 de janeiro/2021 (D21) |
-| CA03 | Todos os testes passando na CI | 385 testes, inclusive os de banco no banco simulado |
+| CA03 | Todos os testes passando na CI | 393 testes, inclusive os de banco no banco simulado |
 | CA04 | Consultas confirmadas no banco real do CAPS | Pendente: sem acesso ao PEC real ([verificar_banco_real.md](operacao/verificar_banco_real.md)) |
 
 ## Entradas

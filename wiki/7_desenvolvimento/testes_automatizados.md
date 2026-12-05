@@ -1,10 +1,10 @@
 # Testes automatizados
 
-## Em números (01/12/2026)
+## Em números (04/12/2026)
 
 | | |
 |---|---|
-| Testes | 385, em 23 arquivos |
+| Testes | 393, em 23 arquivos |
 | Cobertura | 85%, contando ramos |
 | Com o banco simulado | Todos passam, nenhum pulado (com `referencia_real/` presente) |
 | Na CI do pull request #1, Linux (Python 3.11 e 3.12) | 358 aprovados; 17 pulados, os que precisam dos arquivos reais, que nunca vão ao GitHub |
@@ -42,10 +42,10 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | `test_bpa_regras.py` | 32 | Regras do BPA: instrumento, contagem, folhas, BPA-C e BPA-I |
 | `test_nucleo.py` | 32 | Relatório, configuração, arquivo, controle, bloqueio |
 | `test_layout.py` | 23 | Montagem e leitura de linhas, especificações em dia, ajustes por unidade |
-| `test_glosas.py` | 19 | Correções de glosa, fichas e área Glosas |
+| `test_glosas.py` | 22 | Correções de glosa (inclusive o documento corrigido em todos os atendimentos BPA-I do paciente), fichas e área Glosas |
 | `test_extracao_simulado.py` | 18 | Consultas no banco simulado |
 | `test_cnes.py` | 14 | Conferência com a base do CNES |
-| `test_validadores.py` | 12 | CNS, CPF, CNES, CBO, IBGE, CID, datas |
+| `test_validadores.py` | 14 | CNS, CPF, CNES, CBO, IBGE, CID, datas e dígitos só de 0 a 9 |
 | `test_referencia_real.py` | 10 | Estrutura e campo de controle dos arquivos reais (só contagens) |
 | `test_verifica_seguranca.py` | 10 | Verificador de LGPD e `.gitignore` |
 | `test_bpa_simulado.py`, `test_painel.py` | 8 cada | BPA de ponta a ponta; tela e serviço com banco |
@@ -57,7 +57,7 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | `test_publica_wiki.py` | 5 | Conversão da wiki para a aba Wiki do GitHub: nomes, links, imagens e erros |
 | `test_protocolo_raas.py` | 3 | Protocolo da RAAS |
 
-Os números contam funções de teste; com os casos parametrizados, o total coletado é 385.
+Os números contam funções de teste; com os casos parametrizados, o total coletado é 393.
 
 ## Dados de teste
 

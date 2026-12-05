@@ -19,7 +19,7 @@ from pec_bpa_raas.core.producao import (
 )
 from pec_bpa_raas.core.producao import reg_acao as _reg_acao
 from pec_bpa_raas.core.sigtap import RAAS_PSICOSSOCIAL
-from pec_bpa_raas.core.texto import so_digitos
+from pec_bpa_raas.core.texto import e_numero, so_digitos
 from pec_bpa_raas.core.validadores import cbo_valido, cid_valido, cns_valido, normaliza_cid, sigtap_valido
 from pec_bpa_raas.raas import regras
 
@@ -230,7 +230,7 @@ def monta_remessa(dados, cfg, competencia, sigtap, layout, rel, data_geracao, co
             valores = correcoes.aplica(f"{chave}:{reg}", valores, reg, rel, sigtap, tipo="RAAS-ACAO", paciente=chave)
             corpo.append(monta_linha(layout["16"], valores, reg, rel))
             quantidade = str(valores["ras_qtd"])  # correção inválida já virou erro na montagem da linha
-            somas_acoes.append((valores["ras_acao"], quantidade if quantidade.isdigit() else "0"))
+            somas_acoes.append((valores["ras_acao"], quantidade if e_numero(quantidade) else "0"))
     correcoes.confere_todas(rel, "raas:")
     controle = controle_raas(somas_acoes, somas_pacientes)
     valores_cab = _cabecalho(len(grupos), controle, cfg, competencia, data_geracao)

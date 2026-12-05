@@ -120,6 +120,7 @@ nivel;registro;campo;codigo;mensagem
 | `LOCAL_SEM_REGRA` | Erro | Definir `local_padrao` ou incluir o local em `local_por_descricao` |
 | `BDSIA_INDISPONIVEL` | Erro | O DATASUS ainda não publicou o BDSIA da competência: aguardar |
 | `CORRECAO_DESATUALIZADA`, `CORRECAO_NAO_APLICADA` | Erro | Abrir a glosa na aba Glosas, conferir e salvar de novo ou remover |
+| `CORRECAO_DIVERGENTE` | Erro | Atendimentos do mesmo paciente com CPF ou cartão SUS corrigidos de forma diferente: deixar o mesmo documento nas glosas |
 | `ARQUIVO_ANTERIOR_RETIRADO` | Aviso | A geração foi bloqueada e o arquivo anterior foi para `anteriores/`: corrigir os erros e gerar de novo |
 | `PROCEDIMENTO_FORA_DA_LISTA` | Aviso | Conferir se o lançamento está certo ou se o procedimento deve entrar na lista |
 | `PROCEDIMENTO_NAO_SIGTAP`, `PROCEDIMENTO_FORA_DA_TABELA` | Aviso | A ação ficou de fora: conferir o código lançado |

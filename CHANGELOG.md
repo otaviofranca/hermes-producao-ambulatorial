@@ -20,6 +20,11 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 - A wiki apresenta quem criou o sistema.
 - README: aviso de situação com o que ainda falta testar no BPA-Mag e no RAAS3, link para a aba Wiki publicada, captura da tela de Produção e explicação do nome dos comandos (`pec_bpa_raas`).
 
+### Corrigido
+
+- BPA-I: a correção de glosa do CPF ou do cartão SUS feita em um atendimento passa a valer em todos os atendimentos do paciente no mês (D64). Antes, conforme a ordem na folha, os outros atendimentos podiam sair com o documento antigo sem erro no relatório. Documentos diferentes para o mesmo paciente bloqueiam a geração (`CORRECAO_DIVERGENTE`).
+- Números aceitam só os dígitos de 0 a 9: dígitos de outros alfabetos, como os de largura dupla, viram erro no relatório ou na ficha, em vez de interromper a gravação do arquivo.
+
 ## [0.4.0] - 2026-12-01
 
 ### Mudou
@@ -47,7 +52,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 ### Removido
 
 - `interface/acoes.py`, sobra da janela tkinter, e o arquivo `pendencias_documento_*.txt`, que nada lia.
-- `gerar_raas.py` (protótipo inicial), `PROMPT_VSCODE_BPA_RAAS.md` (cópia do início do `CLAUDE.md` antigo, guardado em `docs/historico/prompt_original.md`) e `prototipo/` (protótipos da tela, que ficam no histórico do Git, no commit da versão 0.3.0).
+- `gerar_raas.py` (protótipo inicial) e `prototipo/` (protótipos da tela, que ficam no histórico do Git, no commit da versão 0.3.0).
 
 ## [0.3.0] - 2026-11-27
 

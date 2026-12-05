@@ -23,6 +23,7 @@ CPF = {"ras_cpfpct", "prd_cpf_pcnte"}
 DATAS = {"ras_datanascim", "ras_dtiinval", "ras_dtfimval", "ras_dtobitoalta", "ras_dtexec", "prd_dtnasc", "prd_dtaten"}
 CIDS = {"pap_cidp", "pap_cids1", "pap_cids2", "pap_cids3", "ras_cidca", "prd_cid"}
 CODIGOS_DE_DOCUMENTO = {"SEM_DOCUMENTO", "CNS_INVALIDO", "CPF_INVALIDO", "PACIENTE_DUPLICADO"}
+DOCUMENTOS_BPA_I = ("prd_cnspac", "prd_cpf_pcnte")
 
 
 def texto(valor):
@@ -64,7 +65,7 @@ class Correcoes:
     """Aplica as correções durante a montagem e guarda o que veio do PEC, para a tela."""
 
     def __init__(self, linhas=None):
-        self.linhas = linhas or {}
+        self.linhas = {chave: dict(campos) for chave, campos in (linhas or {}).items()}
         self.originais = {}  # chave da linha -> {"valores": como veio do PEC, ...}
         self.vistas = set()
 
@@ -96,6 +97,26 @@ class Correcoes:
         confere_valores(novos, set(correcao), sigtap, registro, rel)
         rel.aviso(registro, "glosa", "CORRECAO_APLICADA")
         return novos
+
+    def estende_documento(self, chaves, registro, rel):
+        """O documento corrigido em um atendimento do BPA-I vale em todos os atendimentos do paciente no mês (D64).
+
+        `chaves` são as linhas BPA-I do mesmo paciente. Documentos diferentes para o mesmo paciente bloqueiam.
+        """
+        trocas = {}
+        for chave in chaves:
+            for campo, troca in self.linhas.get(chave, {}).items():
+                if campo not in DOCUMENTOS_BPA_I:
+                    continue
+                if campo in trocas and trocas[campo]["novo"] != troca["novo"]:
+                    rel.erro(registro, campo, "CORRECAO_DIVERGENTE")
+                trocas.setdefault(campo, troca)
+        if not trocas:
+            return
+        for chave in chaves:
+            linha = self.linhas.setdefault(chave, {})
+            for campo, troca in trocas.items():
+                linha.setdefault(campo, troca)
 
     def confere_todas(self, rel, prefixo):
         """Correção de registro que não apareceu na produção bloqueia: nada de reenviar o erro."""

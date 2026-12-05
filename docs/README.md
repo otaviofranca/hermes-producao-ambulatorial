@@ -48,7 +48,6 @@ Documentos de referência que não mudam mais:
 
 | Documento | Conteúdo |
 |---|---|
-| [historico/prompt_original.md](historico/prompt_original.md) | Texto com que o projeto começou, em 09/11/2026 |
 | [historico/analise_referencia_real.md](historico/analise_referencia_real.md) | Análise estrutural dos arquivos reais de 2020/2021 e divergências com os layouts |
 | [historico/inventario_esus_mapeamento.md](historico/inventario_esus_mapeamento.md) | Inventário do mapa `esus-mapeamento-sql` usado nas consultas |
 

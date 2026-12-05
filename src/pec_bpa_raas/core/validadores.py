@@ -33,7 +33,7 @@ def cpf_valido(cpf):
 
 def cnes_valido(cnes):
     """Só confere o formato: os layouts citam um DV, mas não publicam o cálculo."""
-    return bool(re.fullmatch(r"\d{7}", str(cnes or "")))
+    return bool(re.fullmatch(r"[0-9]{7}", str(cnes or "")))
 
 
 def cbo_valido(cbo):
@@ -46,7 +46,7 @@ def sigtap_valido(codigo):
 
     Só confere o formato: os layouts citam um DV, mas não publicam o cálculo.
     """
-    return bool(re.fullmatch(r"\d{10}", str(codigo or "")))
+    return bool(re.fullmatch(r"[0-9]{10}", str(codigo or "")))
 
 
 def dv_ibge(cod6):
@@ -63,9 +63,9 @@ def dv_ibge(cod6):
 def ibge_valido(codigo):
     """Aceita 6 dígitos ou 7 com DV correto."""
     codigo = str(codigo or "")
-    if re.fullmatch(r"\d{6}", codigo):
+    if re.fullmatch(r"[0-9]{6}", codigo):
         return True
-    return bool(re.fullmatch(r"\d{7}", codigo)) and codigo[6] == dv_ibge(codigo[:6])
+    return bool(re.fullmatch(r"[0-9]{7}", codigo)) and codigo[6] == dv_ibge(codigo[:6])
 
 
 def normaliza_cid(cid):
@@ -74,17 +74,17 @@ def normaliza_cid(cid):
 
 
 def cid_valido(cid):
-    return bool(re.fullmatch(r"[A-Z]\d{2,3}", normaliza_cid(cid)))
+    return bool(re.fullmatch(r"[A-Z][0-9]{2,3}", normaliza_cid(cid)))
 
 
 def competencia_valida(competencia):
     texto = str(competencia or "")
-    return bool(re.fullmatch(r"\d{6}", texto)) and 1 <= int(texto[4:]) <= 12
+    return bool(re.fullmatch(r"[0-9]{6}", texto)) and 1 <= int(texto[4:]) <= 12
 
 
 def data_valida(aaaammdd):
     texto = str(aaaammdd or "")
-    if not re.fullmatch(r"\d{8}", texto):
+    if not re.fullmatch(r"[0-9]{8}", texto):
         return False
     try:
         date(int(texto[:4]), int(texto[4:6]), int(texto[6:]))

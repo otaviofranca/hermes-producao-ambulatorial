@@ -256,6 +256,12 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - **Data:** 27/11/2026. **Situação:** pendente.
 - Nome do profissional e descrição do CID: o sistema não extrai nem guarda esses nomes.
 
+### D64. Documento corrigido no BPA-I vale para todos os atendimentos do paciente
+- **Data:** 04/12/2026. **Situação:** em vigor.
+- No BPA-I, cada atendimento é um registro da glosa, mas o CPF e o cartão SUS são do paciente. A correção de documento guardada em um atendimento é aplicada em todos os atendimentos BPA-I do mesmo paciente no mês, como já acontece na RAAS, em que a correção é feita por paciente. Correções com documentos diferentes para o mesmo paciente bloqueiam a geração (`CORRECAO_DIVERGENTE`) até ficar um só. Os outros campos continuam valendo só no atendimento corrigido. Na tela, a ficha dos outros atendimentos continua mostrando o documento do PEC.
+- **Motivo:** antes, conforme a ordem das linhas na folha, os outros atendimentos podiam ir para o arquivo com o documento antigo sem erro no relatório.
+- **Onde:** `core/glosas.py` (`Correcoes.estende_documento`), `bpa/gerador.py`.
+
 ## Fontes externas: SIGTAP, BDSIA e CNES
 
 ### D70. SIGTAP automático
