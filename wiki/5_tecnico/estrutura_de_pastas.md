@@ -23,7 +23,7 @@ O repositório inteiro, pasta por pasta. As pastas marcadas com **fora do Git** 
 ├── pyproject.toml           Metadados, dependências e configuração de pytest, ruff e cobertura
 ├── requirements.txt         Dependências de execução, com versões fixas
 ├── requirements-dev.txt     Dependências de desenvolvimento, com versões fixas
-├── README.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, CLAUDE.md
+├── README.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md
 └── .editorconfig, .gitattributes, .gitignore, .env.example
 ```
 

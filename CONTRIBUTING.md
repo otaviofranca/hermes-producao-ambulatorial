@@ -1,6 +1,6 @@
 # Como contribuir
 
-Guia para quem desenvolve o sistema, inclusive com o Claude Code (que também segue o [CLAUDE.md](CLAUDE.md)). Antes de mudar qualquer regra, leia [docs/decisoes.md](docs/decisoes.md); antes de lidar com dados, [SECURITY.md](SECURITY.md).
+Guia para quem desenvolve o sistema. Antes de mudar qualquer regra, leia [docs/decisoes.md](docs/decisoes.md); antes de lidar com dados, [SECURITY.md](SECURITY.md).
 
 ## Princípios
 
@@ -75,7 +75,7 @@ Use o Python do `.venv` (ou ative o ambiente). Não rode `pytest -l`, que mostra
 
 **O DATASUS publicou layout novo.** Guarde o PDF e o texto extraído em `docs/oficiais/`, atualize a tabela em `docs/especificacao/layout_*.md`, rode `python tools/gera_specs.py` e os testes. Nunca edite os YAML de `layouts/` à mão.
 
-**Nova regra de preenchimento.** Registre a decisão (com data) em `docs/decisoes.md`, implemente em `raas/regras.py` ou `bpa/regras.py` com teste, e atualize o mapeamento e o dicionário de dados no Claude Docs.
+**Nova regra de preenchimento.** Registre a decisão (com data) em `docs/decisoes.md`, implemente em `raas/regras.py` ou `bpa/regras.py` com teste, e atualize o mapeamento e o dicionário de dados (D72).
 
 **SIGTAP novo.** Com `sigtap_automatico`, a tabela da competência é baixada sozinha. Para atualizar a lista de procedimentos: `python tools/gera_doc_procedimentos.py`.
 

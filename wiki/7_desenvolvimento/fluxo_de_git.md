@@ -95,7 +95,6 @@ Este repositório começou em 03/12/2026 com um commit só. Os commits, pull req
 |---|---|---|
 | `5e8e38b` | 09/11/2026 | Sistemas PEC para BPA e RAAS-PSI |
 | `cf19650` | 11/11/2026 | CID do histórico, CPF primeiro, digitação de CNS/CPF e cenário de importação |
-| `f48b665` | 11/11/2026 | Registra o repositório do GitHub no CLAUDE.md |
 | `1662c51` | 01/12/2026 | funcionalidade: adiciona tela no navegador, glosas, RELEXP e protocolo |
 | `9c32847` | 01/12/2026 | refatoracao: reorganiza o projeto (pacote, segurança, CI e documentação) |
 | `7064366` | 01/12/2026 | Merge do pull request #1 |
