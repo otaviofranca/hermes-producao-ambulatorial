@@ -10,8 +10,8 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 | Documentação | `docs/` como fonte da verdade; wiki em `wiki/`, com 72 páginas, publicada pela CI na aba Wiki do GitHub (D73); nome Hermes (D74) | Manter a wiki em dia a cada mudança (`tools/gera_navegacao_wiki.py` quando o índice mudar); nunca editar direto na aba Wiki |
 | PEC real | Sem acesso: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir [verificar_banco_real.md](operacao/verificar_banco_real.md); o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a no BPA-Mag, rodar a consistência e trazer o relatório |
-| RAAS3 | Formato aceito em 16/11; o arquivo atual (admissões corrigidas em 27/11) ainda não foi importado | Importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os 7 pacientes fictícios** |
-| GitHub | Repositório **público** `hermes-producao-ambulatorial`, criado em 03/12/2026 num commit só, sob a GPL-3.0 ou posterior (D75); o histórico anterior fica em `pec-bpa-raas`, ainda público | Decidir se o `pec-bpa-raas` vira privado; considerar proteger a `main` e ativar o relato privado de vulnerabilidades |
+| RAAS3 | Formato aceito em 16/11; o arquivo atual (admissões corrigidas em 27/11) ainda não foi importado | Atualizar o RAAS3 desta máquina, que está na 03.00, para a 03.01 e importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os pacientes fictícios (nomes começando com TESTE)** |
+| GitHub | Repositório **público** `hermes-producao-ambulatorial`, criado em 03/12/2026 num commit só, sob a GPL-3.0 ou posterior (D75); o histórico anterior fica em `pec-bpa-raas`, ainda público; `main` protegida desde 06/12/2026 (mudança só por pull request, com a CI verde) | Decidir se o `pec-bpa-raas` vira privado |
 
 ### Ambiente desta máquina
 
@@ -22,6 +22,15 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - O banco simulado roda num PostgreSQL de pasta temporária (pacote `pgserver`, porta 55432), que some entre sessões. Como recriar: [banco_simulado.md](operacao/banco_simulado.md#sem-docker-postgresql-embutido-pgserver).
 
 ## Diário
+
+### 06/12/2026: revisão da documentação e do GitHub
+
+- Revisei o projeto e o GitHub atrás de inconsistências. Corrigi o número de códigos do relatório na wiki (54 desde a D64), as notas de versão, que estavam atrás do CHANGELOG, as marcas de versão (a `v0.4.0` ficou no repositório anterior; o Hermes ainda não tem marca), o resultado da CI e a situação do GitHub na wiki.
+- O RAAS3 desta máquina é o 03.00, em que o formato foi aceito em 16/11; o critério CA01 pede o 03.01. A base dele ainda tem os nomes dos 10 pacientes fictícios, e não só dos 7 da exportação de 27/11. O banco em uso é o certo: o antigo, de 10/11, não está mais na pasta.
+- Sem a chave `raas.destino_pelas_condutas`, o destino passa a seguir a D38 (permanência para todos). O CAPS AD já tinha a chave; a unidade fictícia passou a declará-la para continuar testando as condutas.
+- A D72 foi para a seção de arquitetura e processo, e a página de regras da wiki ganhou as decisões D72 a D75.
+- `main` protegida no GitHub: mudança só por pull request, com a CI verde. O repositório ganhou tópicos.
+- 375 testes: 343 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
 
 ### 06/12/2026: revisão das decisões
 

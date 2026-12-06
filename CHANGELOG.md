@@ -14,6 +14,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 
 ### Mudou
 
+- Sem a chave `raas.destino_pelas_condutas` na configuração, todos saem como permanência (D38); antes, as condutas do PEC eram lidas. O CAPS AD já tinha a chave e não muda.
 - A D21 passa a descrever a fórmula do campo de controle da RAAS, e a lista de pendências deixa de existir.
 - README reescrito: o que o sistema confere antes de gerar, diagrama do fluxo, comandos do terminal numa tabela e documentação organizada por público.
 - Repositório público: problema de segurança passa a ser relatado só direto ao mantenedor, nunca em issue (`SECURITY.md`); a wiki deixa de dizer que o repositório é privado.

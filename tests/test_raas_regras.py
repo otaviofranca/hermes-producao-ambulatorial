@@ -167,12 +167,12 @@ def _com_alta():
 
 
 def test_destino_pelas_condutas_quando_configurado():
-    pac, _ = _monta_com({}, _com_alta())
+    pac, _ = _monta_com({"destino_pelas_condutas": True}, _com_alta())
     assert (pac["ras_dest_paciente"], pac["ras_motsaida"], pac["ras_dtobitoalta"]) == ("03", "18", "20261020")
 
 
 def test_destino_padrao_permanencia_ignora_condutas():
-    pac, rel = _monta_com({"destino_pelas_condutas": False}, _com_alta())
+    pac, rel = _monta_com({}, _com_alta())  # sem a chave, vale a D38
     assert (pac["ras_dest_paciente"], pac["ras_motsaida"], pac["ras_dtobitoalta"].strip()) == ("00", "21", "")
     assert not rel.tem_erros
 

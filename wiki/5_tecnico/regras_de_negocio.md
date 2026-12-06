@@ -66,7 +66,15 @@ As regras que o sistema aplica, em linguagem direta. Cada uma vem de uma decisã
 |---|---|---|
 | [D70](../../docs/decisoes.md#d70-sigtap-automático) | SIGTAP baixado a cada execução e salvo em `dados/sigtap/` (público, versionado); sem internet, usa o salvo e avisa | Em vigor |
 | [D71](../../docs/decisoes.md#d71-conferência-com-o-cnes) | Profissional, CBO e serviço cruzados com a base do CNES, só com avisos; base mensal fora do Git; nada de endpoints internos do site do CNES | Em vigor |
+
+## Projeto e processo
+
+| Decisão | Regra | Situação |
+|---|---|---|
 | [D72](../../docs/decisoes.md#d72-dicionário-de-dados-para-a-chefia) | Dicionário de dados para a chefia, mantido fora do repositório e atualizado quando uma regra muda | Em vigor |
+| [D73](../../docs/decisoes.md#d73-wiki-publicada-na-aba-wiki-do-github) | A wiki é escrita na pasta `wiki/` e publicada pela CI na aba Wiki do GitHub; nunca se edita direto na aba | Em vigor |
+| [D74](../../docs/decisoes.md#d74-nome-hermes) | O sistema se chama Hermes - Produção Ambulatorial; o pacote e os comandos continuam `pec_bpa_raas` | Em vigor |
+| [D75](../../docs/decisoes.md#d75-licença-gpl-30-ou-posterior) | Software livre, sob a GPL-3.0 ou posterior | Em vigor |
 
 ## Ideias ainda não decididas
 

@@ -135,7 +135,7 @@ def valores_paciente(co_cidadao, grupo, dados, cfg, competencia, sigtap, rel):
     cids = _cids(linhas_cid, reg, rel, aceitos)
     cadastro, condicoes = dados["cadastros"].get(co_cidadao), dados["condicoes"].get(co_cidadao)
     drogas = regras.tipos_de_droga([normaliza_cid(c["cid"]) for c in linhas_cid], cadastro, condicoes)
-    destino, conclusao = _desfecho(grupo, dados, inicio, fim, cfg_raas.get("destino_pelas_condutas", True))
+    destino, conclusao = _desfecho(grupo, dados, inicio, fim, cfg_raas.get("destino_pelas_condutas", False))
     cobertura, cnes_esf = regras.cobertura_esf(dados["vinculos"].get(co_cidadao), cfg_raas["siglas_equipe_esf"])
     raca = paciente["raca_ms"]
     sem_numero = paciente["sem_numero"] == 1

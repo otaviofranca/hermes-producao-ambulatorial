@@ -41,7 +41,7 @@ flowchart LR
 
 1. **Lê** do PEC, só para leitura, a produção da competência, filtrada pelo CNES da unidade: ações individuais, procedimentos, atividades coletivas, pacientes, CIDs, desfechos e cadastros.
 2. **Separa** cada procedimento pelo instrumento que o SIGTAP da competência define: RAAS-PSI, BPA-C ou BPA-I.
-3. **Confere** documentos, cadastro, compatibilidades do SIGTAP, CNES, BDSIA, layout e correções de glosa. Cada problema vira uma linha do relatório, com um dos [53 códigos](../4_uso/relatorio_de_validacao.md).
+3. **Confere** documentos, cadastro, compatibilidades do SIGTAP, CNES, BDSIA, layout e correções de glosa. Cada problema vira uma linha do relatório, com um dos [54 códigos](../4_uso/relatorio_de_validacao.md).
 4. **Grava** os arquivos só se não houver erro bloqueante. Se houver, o arquivo de uma geração anterior sai da pasta do mês, para não ser enviado por engano.
 
 O mesmo processo roda pela **tela** (dois cliques em `Abrir sistema.bat`) ou pelo **terminal** (`python -m pec_bpa_raas raas|bpa ...`). A tela não tem regra própria: chama as mesmas funções.
