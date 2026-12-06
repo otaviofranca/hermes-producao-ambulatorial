@@ -52,7 +52,6 @@ A tela e a linha de comando chamam a mesma função `executa()` de cada sistema.
 ├── .github/                 CI (testes, lint, segurança) e Dependabot
 ├── .githooks/pre-commit     Bloqueia commit com dado pessoal ou segredo
 ├── saida/                   Arquivos gerados (fora do Git)
-└── referencia_real/         Arquivos reais antigos, só nesta máquina (fora do Git)
 ```
 
 O código fica em `src/` (layout recomendado pela PyPA) para que os testes rodem contra o pacote instalado, e não contra arquivos soltos na raiz. O pacote é instalado em modo editável (`pip install -e .`), e o sistema sempre roda a partir do repositório: configuração, dados e saída ficam na raiz, e `caminhos.py` aponta para eles.
@@ -123,7 +122,6 @@ Comandos da rotina que não geram arquivo: `cnes` (base mensal do CNES, em proce
 | `dados/cnes/` | Base do CNES da unidade | **Não** | CNS de profissionais |
 | `dados/complementos/` | Correções de glosa e documentos digitados | **Não** | Sim |
 | `saida/` | Arquivos gerados e relatórios | **Não** | Sim (arquivos de produção) |
-| `referencia_real/` | Arquivos de produção reais de 2020/2021 | **Não** | Sim |
 | `.env` | Acesso ao banco | **Não** | Segredo |
 
 ## Layouts de largura fixa
@@ -147,7 +145,6 @@ As tabelas posição a posição de [especificacao/layout_bpa.md](especificacao/
 | Unidade (regras, layout, validadores, glosas, tela) | maioria de `tests/` | Nada |
 | Execução completa sem banco | `test_execucao.py` | Nada (extração trocada por dados fictícios) |
 | Ponta a ponta no banco simulado | `test_*_simulado.py`, parte de `test_painel.py` | Banco simulado (marca `banco`; pulados sem ele) |
-| Ida e volta com arquivos reais | `test_referencia_real.py` | `referencia_real/` (pulados sem ela; só contagens) |
 | Segurança do repositório | `test_verifica_seguranca.py` | Git |
 | Documentação e wiki | `test_documentacao.py` (links, âncoras, índice e navegação da wiki) e `test_publica_wiki.py` (conversão para a aba Wiki) | Nada |
 

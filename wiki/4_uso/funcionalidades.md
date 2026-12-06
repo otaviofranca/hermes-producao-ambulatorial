@@ -122,7 +122,6 @@ Tudo o que é da unidade num arquivo YAML conferido ao carregar, inclusive os aj
 | Ferramenta | Para quê |
 |---|---|
 | `tools/inspeciona_banco.py` | Lê só o catálogo do banco real e grava a estrutura em `inspecao_banco.txt` (fora do Git) |
-| `tools/analisa_referencia.py` | Análise estrutural dos arquivos reais de `referencia_real/`, só com contagens |
 | `tools/gera_specs.py` | Gera os YAML de `layouts/` a partir das tabelas de `docs/especificacao/layout_*.md` |
 | `tools/gera_schema_simulado.py` | Gera o esquema do banco simulado a partir do mapa `esus-mapeamento-sql` |
 | `tools/gera_doc_procedimentos.py` | Gera `docs/especificacao/procedimentos_caps.md` a partir do SIGTAP salvo |

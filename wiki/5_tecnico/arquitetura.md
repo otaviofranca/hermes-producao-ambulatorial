@@ -110,7 +110,7 @@ As decisões estruturais estão em [Decisões de arquitetura (ADRs)](adrs.md).
 |---|---|
 | Segurança e privacidade | Somente leitura, IDs técnicos, verificação de LGPD no commit e na CI, tela só local |
 | Correção | Validação completa antes de gravar; layout gerado dos PDFs; teste de importação nos programas oficiais |
-| Testabilidade | `servico.py` sem HTTP; extração trocável por dados fictícios; banco simulado; 393 testes |
+| Testabilidade | `servico.py` sem HTTP; extração trocável por dados fictícios; banco simulado; 375 testes |
 | Manutenibilidade | Funções pequenas, regras com decisão registrada, documentação e wiki |
 | Portabilidade | Uso em Windows; testes em Linux e Windows na CI |
 | Extensibilidade | Unidade por configuração; instrumento novo segue o mesmo desenho de `raas/` e `bpa/` |

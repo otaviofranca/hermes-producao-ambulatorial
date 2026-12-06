@@ -17,7 +17,6 @@ O repositório inteiro, pasta por pasta. As pastas marcadas com **fora do Git** 
 ├── .github/                 CI (testes, lint, segurança) e Dependabot
 ├── .githooks/pre-commit     Gancho que bloqueia commit com dado pessoal ou segredo
 ├── saida/                   Arquivos gerados e relatórios (fora do Git)
-├── referencia_real/         Arquivos reais antigos, só estrutura (fora do Git)
 ├── .env                     Acesso ao banco (fora do Git; modelo em .env.example)
 ├── Instalar sistema.bat     Instalação no Windows
 ├── Abrir sistema.bat        Abre a tela
@@ -83,7 +82,7 @@ saida/<unidade>/<competência>/
 
 ## `tests/`
 
-23 arquivos de teste, 393 testes. Os principais:
+22 arquivos de teste, 375 testes. Os principais:
 
 | Arquivo | O que testa |
 |---|---|
@@ -94,7 +93,6 @@ saida/<unidade>/<competência>/
 | `test_execucao.py` | Execução completa sem banco |
 | `test_*_simulado.py`, `test_cenario_importacao.py` | Ponta a ponta no banco simulado (marca `banco`) |
 | `test_formato_oficial.py`, `test_protocolo_raas.py`, `test_relexp.py` | Formato dos programas oficiais |
-| `test_referencia_real.py` | Ida e volta com os arquivos reais (só contagens; pulado sem a pasta) |
 | `test_comandos.py` | Ponto de entrada e consultas |
 | `test_cnes.py` | Conferência com o CNES |
 | `test_verifica_seguranca.py` | Verificador de LGPD e `.gitignore` |
@@ -110,7 +108,6 @@ Detalhes em [Testes automatizados](../7_desenvolvimento/testes_automatizados.md)
 | `verifica_seguranca.py` | Verificação de LGPD e segredos (gancho e CI) |
 | `popula_banco_ficticio.py` | Popula o banco simulado; único script que grava, e só nele |
 | `inspeciona_banco.py` | Estrutura do banco real, só o catálogo |
-| `analisa_referencia.py` | Estrutura dos arquivos reais, só contagens |
 | `gera_specs.py` | YAML dos layouts a partir das tabelas |
 | `gera_schema_simulado.py` | Esquema do banco simulado a partir do mapa |
 | `gera_doc_procedimentos.py` | Lista de procedimentos a partir do SIGTAP |

@@ -21,12 +21,11 @@ flowchart LR
 - Python 3.11 ou superior, Git e o ambiente de desenvolvimento (`requirements-dev.txt`).
 - Banco simulado na porta 55432, com papéis `simulado` (dono) e `pec_leitura` (leitura) ([Configuração via Docker](../3_instalacao/docker.md)).
 - Unidade fictícia `caps_teste`, com erros de propósito, e o cenário de importação no CNES real com pessoas inventadas.
-- `referencia_real/`, se existir, só no computador do mantenedor: os testes que a leem mostram só contagens.
 
 ## Integração (CI)
 
 - Linux com Python 3.11 e 3.12, e PostgreSQL 16 de serviço; Windows com Python 3.12, sem banco.
-- Só dados fictícios: `referencia_real/`, `saida/` e `.env` nunca estão no repositório.
+- Só dados fictícios: `saida/` e `.env` nunca estão no repositório.
 - Detalhes em [Pipeline de CI/CD](ci_cd.md).
 
 ## Teste de importação

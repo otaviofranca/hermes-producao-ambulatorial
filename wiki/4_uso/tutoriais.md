@@ -160,7 +160,7 @@ rem corrija no PEC o que o relatório apontar e repita; depois, sem --validar-ap
 
 5. Crie um ramo para a sua mudança ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)).
 
-**Deu certo se:** todos os testes passam, sem nenhum pulado (exceto os de `referencia_real/`, se a pasta não existir), o lint não aponta nada e o verificador não encontra nada.
+**Deu certo se:** todos os testes passam, sem nenhum pulado, o lint não aponta nada e o verificador não encontra nada.
 
 ## Leia também
 

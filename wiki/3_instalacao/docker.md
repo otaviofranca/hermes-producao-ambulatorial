@@ -39,7 +39,7 @@ $env:PGUSER = "pec_leitura"; $env:PGPASSWORD = "leitura_simulado"
 .venv\Scripts\python -m pec_bpa_raas raas --unidade caps_teste --competencia 202610 --validar-apenas
 ```
 
-Com o banco no ar, nenhum teste é pulado, exceto os que leem os arquivos reais de `referencia_real/`, quando a pasta não existe.
+Com o banco no ar, nenhum teste é pulado.
 
 ## Parar e recriar
 

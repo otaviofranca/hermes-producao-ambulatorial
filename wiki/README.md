@@ -50,7 +50,7 @@ Sou estudante de Ciência da Computação e criei o Hermes para o CAPS AD II Dr.
 | Procedimentos da unidade | 18 (10 da RAAS, 7 do BPA-C e 1 do BPA-I) |
 | Consultas ao PEC | 15 arquivos SQL, 26 tabelas, somente leitura |
 | Conferências antes de gerar | 53 códigos de erro e aviso no relatório |
-| Testes automatizados | 393, com cobertura de 85% |
+| Testes automatizados | 375, com cobertura de 85% |
 | Situação | Formato aceito pelo RAAS3 e pelo BPA-Mag com dados fictícios; **ainda sem rodar no PEC real** ([status](1_projeto/status.md)) |
 
 ## Como esta wiki é mantida

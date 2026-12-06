@@ -51,7 +51,7 @@ flowchart LR
 
 ## Proteção de dados (LGPD)
 
-- Dados reais de pacientes **nunca** vão para o Git, logs, mensagens de erro ou conversas com IA: nem o banco, nem os arquivos de produção, nem o conteúdo de `saida/`, `referencia_real/`, `dados/cnes/` e `dados/complementos/`.
+- Dados reais de pacientes **nunca** vão para o Git, logs, mensagens de erro ou conversas com IA: nem o banco, nem os arquivos de produção, nem o conteúdo de `saida/`, `dados/cnes/` e `dados/complementos/`.
 - O banco é acessado **somente para leitura**, e o sistema confere isso a cada conexão.
 - Relatórios mostram só contagens e IDs técnicos, nunca nome, CNS, CPF ou endereço. O nome do paciente aparece só na tela, buscado no PEC na hora.
 - Um gancho de commit e a CI bloqueiam arquivos de produção, pastas proibidas e números com cara de CPF ou CNS válidos.
@@ -134,7 +134,7 @@ Todos os documentos: [docs/README.md](docs/README.md).
 | `tests/`, `tools/`, `db_simulado/` | Testes, ferramentas de desenvolvimento e o banco fictício de teste |
 | `docs/` | Documentação: a fonte da verdade |
 | `wiki/` | Wiki do projeto: explica, conta a história e ensina |
-| `saida/`, `referencia_real/` | Arquivos gerados e arquivos reais: só neste computador, fora do Git |
+| `saida/` | Arquivos gerados: só neste computador, fora do Git |
 
 Como as partes se encaixam: [arquitetura.md](docs/arquitetura.md).
 

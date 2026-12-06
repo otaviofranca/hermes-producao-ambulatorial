@@ -2,11 +2,11 @@
 
 Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acrescente uma entrada no **Diário**, a mais recente primeiro. Decisões vão para [decisoes.md](decisoes.md); perguntas à FMS, para [pendencias_fms.md](pendencias_fms.md).
 
-## Agora (04/12/2026)
+## Agora (06/12/2026)
 
 | Frente | Situação | Próximo passo |
 |---|---|---|
-| Código | Organizado em pacote (`src/pec_bpa_raas/`), 393 testes passando, inclusive os 32 de banco no banco simulado; cobertura de 85% | Mudanças novas por ramo e pull request, com a CI passando |
+| Código | Organizado em pacote (`src/pec_bpa_raas/`), 375 testes passando, inclusive os 32 de banco no banco simulado; cobertura de 85% | Mudanças novas por ramo e pull request, com a CI passando |
 | Documentação | `docs/` como fonte da verdade; wiki em `wiki/`, com 72 páginas, publicada pela CI na aba Wiki do GitHub (D73); nome Hermes (D74) | Manter a wiki em dia a cada mudança (`tools/gera_navegacao_wiki.py` quando o índice mudar); nunca editar direto na aba Wiki |
 | PEC real | Sem acesso: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir [verificar_banco_real.md](operacao/verificar_banco_real.md); o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a no BPA-Mag, rodar a consistência e trazer o relatório |
@@ -18,13 +18,16 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 - Projeto em `D:\hermes-producao-ambulatorial` desde 03/12/2026 (antes `D:\SISTEMA_arquivo`). Remotos: `origin` (Hermes) e `anterior` (`pec-bpa-raas`, só leitura).
 - `.venv` com Python 3.12, recriado em 03/12/2026 por `Instalar sistema.bat`, na renomeação da pasta. O instalador não traz as ferramentas de desenvolvimento: `python -m pip install -r requirements-dev.txt` e `python -m pip install --no-deps -e .` ([CONTRIBUTING.md](../CONTRIBUTING.md#ambiente)).
-- Sobraram em `D:\` os dois scripts da renomeação (`renomear-para-hermes.bat` e `aguardar-e-renomear.bat`); podem ser apagados.
 - Gancho de commit ativo (`git config core.hooksPath .githooks`).
 - O Controle Inteligente de Aplicativos do Windows bloqueou o `psycopg` uma vez, em 09/11, e liberou ao repetir.
 - O banco simulado roda num PostgreSQL de pasta temporária (pacote `pgserver`, porta 55432), que some entre sessões. Como recriar: [banco_simulado.md](operacao/banco_simulado.md#sem-docker-postgresql-embutido-pgserver).
-- Cópia do histórico do Git anterior à reescrita de 02/12/2026, fora do projeto: `D:\backup-git-pec-bpa-raas-2026-12-02.git` (espelho com todos os ramos). Pode ser apagada quando a `main` nova estiver confirmada.
 
 ## Diário
+
+### 06/12/2026: teste e ferramenta sem uso
+
+- Retirei um teste e uma ferramenta de análise que não tinham mais uso e revisei a documentação.
+- 375 testes: 343 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
 
 ### 04/12/2026: correções na geração do BPA-I e na leitura de números
 

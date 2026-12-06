@@ -148,7 +148,6 @@ flowchart LR
         SAI["saida/<br>arquivos de produção"]
         CNES["dados/cnes/<br>CNS de profissionais"]
         COMP["dados/complementos/<br>glosas e documentos digitados"]
-        REF["referencia_real/<br>arquivos reais antigos"]
     end
     HOOK{{"Gancho de commit e CI<br>tools/verifica_seguranca.py"}} -.->|bloqueia| ForaGit
 ```
