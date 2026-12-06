@@ -70,7 +70,7 @@ Os seis primeiros são as **regras inegociáveis** do projeto.
 
 | ID | Critério | Situação em 01/12/2026 |
 |---|---|---|
-| CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito em 16/11/2026 com dados fictícios; falta o teste com o PEC real ([teste_importacao.md](operacao/teste_importacao.md)) |
+| CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito em 16/11/2026 com dados fictícios, no RAAS3 03.00; falta o teste no 03.01 e com o PEC real ([teste_importacao.md](operacao/teste_importacao.md)) |
 | CA02 | Campo de controle calculado pela fórmula do layout | Fórmula do layout (D21), conferida em `tests/test_nucleo.py` |
 | CA03 | Todos os testes passando na CI | 375 testes, inclusive os de banco no banco simulado |
 | CA04 | Consultas confirmadas no banco real do CAPS | Pendente: sem acesso ao PEC real ([verificar_banco_real.md](operacao/verificar_banco_real.md)) |

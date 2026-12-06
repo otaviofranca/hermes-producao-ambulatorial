@@ -43,7 +43,7 @@ Números (CNES, CNPJ, códigos IBGE e SIGTAP) vão **sempre entre aspas**, para 
 | `org_linha_15`, `org_linha_16` | Campos de origem do registro |
 | `origem_padrao`, `nacionalidade_padrao`, `carater_padrao` | Valores para o que o PEC não registra |
 | `motivo_saida_por_destino` | Motivo de saída para cada destino do paciente |
-| `destino_pelas_condutas` | `false`: todos como permanência, só o óbito muda; `true` (padrão, se a chave faltar): usa as condutas de alta e encaminhamento a CAPS do PEC |
+| `destino_pelas_condutas` | `false` (padrão, se a chave faltar; D38): todos como permanência, só o óbito muda; `true`: usa as condutas de alta e encaminhamento a CAPS do PEC |
 | `classificacao_preferida` | Classificação do serviço 115 |
 | `local_padrao` | `C` (CAPS) ou `T` (território) para todas as ações; ou use `local_por_descricao` |
 | `local_por_descricao` | Local por descrição do local de atendimento do PEC, por exemplo `{"UBS": "C", "RUA": "T"}` |

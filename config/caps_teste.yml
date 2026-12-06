@@ -33,6 +33,7 @@ raas:
   # 21 permanência por características da doença; 31 transferência; 18 alta por outros motivos; 41 óbito.
   motivo_saida_por_destino: {"00": "21", "01": "31", "03": "18", "04": "41"}
   classificacao_preferida: "002"  # Atendimento psicossocial (SIGTAP, serviço 115).
+  destino_pelas_condutas: true  # Unidade fictícia: exercita o destino pelas condutas do PEC.
   local_por_descricao: {"UBS": "C", "RUA": "T"}  # Ajustar à lista real de tb_dim_local_atendimento.
   local_atividade_coletiva: "C"
   siglas_equipe_esf: ["ESF"]  # Confirmar em tb_tipo_equipe no banco real.

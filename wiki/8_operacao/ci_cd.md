@@ -36,14 +36,15 @@ Instala as dependências e roda `python -m pytest`; os testes de banco são pula
 
 Roda só na `main`, depois que os jobs Linux e Windows passam. Converte a pasta `wiki/` com `tools/publica_wiki.py` (nomes das páginas, links e imagens) e envia o resultado à aba Wiki do GitHub, substituindo o que estiver lá ([D73](../../docs/decisoes.md#d73-wiki-publicada-na-aba-wiki-do-github)). Nada é publicado a partir de pull request.
 
-### Resultado da primeira execução (pull request #1, 01/12/2026)
+### Resultado mais recente (06/12/2026)
 
 | Job | Resultado |
 |---|---|
-| Linux, Python 3.11 | 358 aprovados, 17 pulados (arquivos reais) |
-| Linux, Python 3.12 | 358 aprovados, 17 pulados; cobertura de 85% |
-| Windows, Python 3.12 | 326 aprovados, 49 pulados (arquivos reais e banco) |
-| Verificação de segurança | 139 arquivos conferidos, nada encontrado |
+| Linux, Python 3.11 | 375 aprovados, nenhum pulado |
+| Linux, Python 3.12 | 375 aprovados, nenhum pulado; cobertura de 85% |
+| Windows, Python 3.12 | 343 aprovados, 32 pulados (os de banco) |
+| Verificação de segurança | 219 arquivos conferidos, nada encontrado |
+| Publicação da wiki | Feita depois do merge na `main` |
 
 ## Dependabot
 
@@ -68,7 +69,7 @@ A "entrega" é a `main` com a CI verde. A implantação na unidade é manual e e
 
 ## Proteção da `main`
 
-Hoje, a regra é de processo: mudança só entra por pull request, com a CI verde, e o merge é do mantenedor ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)). Como o repositório é público, o GitHub permite uma regra de proteção da `main` exigindo a CI verde, que transformaria o processo em bloqueio automático; ela ainda não foi ligada.
+Desde 06/12/2026, a `main` tem regra de proteção no GitHub: mudança só entra por pull request, e o merge só é liberado com os três jobs de teste verdes (Linux 3.11, Linux 3.12 e Windows). Envio forçado e exclusão da `main` estão bloqueados. O merge é do mantenedor ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)).
 
 ## Leia também
 

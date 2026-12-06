@@ -14,7 +14,7 @@ ERRO;paciente:9001;ras_cnspct;CNS_INVALIDO;CNS do paciente inválido
 | `nivel` | `ERRO` impede a geração; `AVISO` não impede, mas pede atenção |
 | `registro` | ID técnico, nunca nome ou documento (tabela abaixo) |
 | `campo` | Nome técnico do campo do layout, ou o assunto (`documento`, `arquivo`, `glosa`) |
-| `codigo` | Um dos 53 códigos desta página |
+| `codigo` | Um dos 54 códigos desta página |
 | `mensagem` | Texto curto do código |
 
 ### Registros
@@ -43,7 +43,7 @@ O relatório recusa qualquer identificador com 11 dígitos ou mais, que poderia 
 
 ## Os códigos
 
-**53 códigos:** 32 erros, 19 avisos e 2 que dependem do caso. As mensagens estão em [`core/relatorio.py`](../../src/pec_bpa_raas/core/relatorio.py).
+**54 códigos:** 33 erros, 19 avisos e 2 que dependem do caso. As mensagens estão em [`core/relatorio.py`](../../src/pec_bpa_raas/core/relatorio.py).
 
 ### Documento e cadastro do paciente
 

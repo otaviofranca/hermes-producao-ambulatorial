@@ -6,7 +6,7 @@ Para saber a versão instalada: `.venv\Scripts\python -m pec_bpa_raas --version`
 
 | Versão | Data | Em uma frase |
 |---|---|---|
-| Não lançado | — | README novo e esta wiki |
+| Não lançado | — | Nome Hermes, licença GPL, duas correções, README novo e esta wiki |
 | [0.4.0](#040-01122026) | 01/12/2026 | Projeto reorganizado, com comando único, CI e verificação de LGPD |
 | [0.3.0](#030-27112026) | 27/11/2026 | Tela no navegador, glosas, RELEXP e protocolo da RAAS |
 | [0.2.0](#020-11112026) | 11/11/2026 | CID do histórico, CPF primeiro e digitação de documento |
@@ -14,8 +14,13 @@ Para saber a versão instalada: `.venv\Scripts\python -m pec_bpa_raas --version`
 
 ## Não lançado
 
+- **Nome novo:** o sistema passa a se chamar **Hermes - Produção Ambulatorial**. O pacote e os comandos não mudam.
+- **Licença:** software livre, sob a GPL-3.0 ou posterior.
+- **Correção no BPA-I:** o CPF ou o cartão SUS corrigido numa glosa passa a valer em todos os atendimentos do paciente no mês. Antes, conforme a ordem na folha, os outros atendimentos podiam sair com o documento antigo. Documentos diferentes para o mesmo paciente bloqueiam a geração ([D64](../../docs/decisoes.md#d64-documento-corrigido-no-bpa-i-vale-para-todos-os-atendimentos-do-paciente)).
+- **Correção nos números:** só os dígitos de 0 a 9 são aceitos. Dígitos de outros alfabetos viram erro no relatório ou na ficha, em vez de interromper a gravação do arquivo.
+- **Destino da RAAS:** sem a chave `raas.destino_pelas_condutas` na configuração, todos saem como permanência, como manda a [D38](../../docs/decisoes.md#d38-destino-permanência-para-todos). O CAPS AD já tinha a chave e não muda.
 - **README reescrito:** o que o sistema confere antes de gerar, diagrama do fluxo, comandos do terminal numa tabela e documentação por público.
-- **Wiki do projeto** na pasta `wiki/`, com a história, o contexto do SUS, instalação, uso, técnica, API local, desenvolvimento, operação e comunidade; navegação gerada e teste dos links.
+- **Wiki do projeto** na pasta `wiki/`, publicada pela CI na aba Wiki do GitHub, com a história, o contexto do SUS, instalação, uso, técnica, API local, desenvolvimento, operação e comunidade; navegação gerada e teste dos links.
 
 ## 0.4.0 (01/12/2026)
 

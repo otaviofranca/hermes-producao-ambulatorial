@@ -126,7 +126,7 @@ Quis que o projeto ficasse "o mais organizado possível", com métodos de engenh
 
 ## 03/12/2026: repositório novo
 
-Dei ao sistema o nome **Hermes - Produção Ambulatorial** e passei o projeto para o repositório público [hermes-producao-ambulatorial](https://github.com/otaviofranca/hermes-producao-ambulatorial), num commit só. A wiki passou a ser publicada também na aba Wiki do GitHub, a partir da pasta `wiki/`. Os commits e pull requests citados nesta história são do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas).
+Dei ao sistema o nome **Hermes - Produção Ambulatorial** e passei o projeto para o repositório público [hermes-producao-ambulatorial](https://github.com/otaviofranca/hermes-producao-ambulatorial), num commit só. A wiki passou a ser publicada também na aba Wiki do GitHub, a partir da pasta `wiki/`. Os commits e pull requests citados nesta história são do repositório anterior, `pec-bpa-raas`, hoje privado.
 
 ## O que esta história ensina
 

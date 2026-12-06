@@ -72,11 +72,24 @@ Regras:
 - Versionamento semântico, em `0.x` enquanto o sistema não estiver em uso real.
 - A versão fica só em `src/pec_bpa_raas/__init__.py`; o `pyproject.toml` lê de lá.
 - **Para lançar:** mova o "Não lançado" do CHANGELOG para a nova versão, com a data, atualize `__version__` e crie a marca `vX.Y.Z` no Git.
-- A primeira marca é a `v0.4.0`, criada em 02/12/2026 no merge do pull request #1 ([Notas de versão](../9_comunidade/notas_de_versao.md)).
+- A marca `v0.4.0` ficou no repositório anterior ([Notas de versão](../9_comunidade/notas_de_versao.md)); a primeira marca deste repositório será a da próxima versão.
 
 ## Histórico até aqui
 
-Este repositório começou em 03/12/2026 com um commit só. Os commits, pull requests e marcas abaixo são do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas).
+### Pull requests deste repositório
+
+| Número | Data | Título |
+|---|---|---|
+| #1 | 03/12/2026 | Publica a wiki na aba Wiki do GitHub pela CI |
+| #2 | 03/12/2026 | Nome Hermes, revisão da documentação e licença GPL-3.0 |
+| #3 | 03/12/2026 | docs: atualiza a situação no README e liga a aba Wiki |
+| #4 | 05/12/2026 | correcao: documento corrigido vale em todos os atendimentos BPA-I do paciente |
+| #5 | 06/12/2026 | manutencao: retira teste e ferramenta sem uso e revisa a documentação |
+| #6 | 06/12/2026 | docs: decisões em vigor e fim da lista de pendências |
+
+### Repositório anterior
+
+Este repositório começou em 03/12/2026 com um commit só. Os commits, pull requests e marcas abaixo são do repositório anterior, `pec-bpa-raas`, hoje privado.
 
 | Commit | Data | Mensagem |
 |---|---|---|

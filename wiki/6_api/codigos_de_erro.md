@@ -47,7 +47,7 @@ Na busca e na geração, a falha de um instrumento não vira erro HTTP: aparece 
 
 ## Códigos do relatório de validação
 
-São 53 códigos, 32 de erro e 19 de aviso, mais 2 que dependem do caso, gravados em `relatorio_raas.txt` e `relatorio_bpa.txt` e mostrados na tela. A tabela completa, com o que fazer em cada um, está em [Relatório de validação](../4_uso/relatorio_de_validacao.md).
+São 54 códigos, 33 de erro e 19 de aviso, mais 2 que dependem do caso, gravados em `relatorio_raas.txt` e `relatorio_bpa.txt` e mostrados na tela. A tabela completa, com o que fazer em cada um, está em [Relatório de validação](../4_uso/relatorio_de_validacao.md).
 
 Os mais comuns:
 

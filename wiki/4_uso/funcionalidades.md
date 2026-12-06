@@ -68,7 +68,7 @@ Código: `bpa/regras.py`, `bpa/gerador.py`, `bpa/relexp.py`.
 | Campo de controle | Fórmula oficial (`core/controle.py`) | Calculado |
 | Correções de glosa | O valor do PEC na época da correção | Erro se mudou |
 
-São 53 códigos no total: [Relatório de validação](relatorio_de_validacao.md).
+São 54 códigos no total: [Relatório de validação](relatorio_de_validacao.md).
 
 ## 7. Relatório sem dados pessoais
 

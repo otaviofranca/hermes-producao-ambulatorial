@@ -10,8 +10,8 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 | Documentação | `docs/` como fonte da verdade; wiki em `wiki/`, com 72 páginas, publicada pela CI na aba Wiki do GitHub (D73); nome Hermes (D74) | Manter a wiki em dia a cada mudança (`tools/gera_navegacao_wiki.py` quando o índice mudar); nunca editar direto na aba Wiki |
 | PEC real | Sem acesso: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir [verificar_banco_real.md](operacao/verificar_banco_real.md); o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a no BPA-Mag, rodar a consistência e trazer o relatório |
-| RAAS3 | Formato aceito em 16/11; o arquivo atual (admissões corrigidas em 27/11) ainda não foi importado | Importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os 7 pacientes fictícios** |
-| GitHub | Repositório **público** `hermes-producao-ambulatorial`, criado em 03/12/2026 num commit só, sob a GPL-3.0 ou posterior (D75); o histórico anterior fica em `pec-bpa-raas`, ainda público | Decidir se o `pec-bpa-raas` vira privado; considerar proteger a `main` e ativar o relato privado de vulnerabilidades |
+| RAAS3 | Formato aceito em 16/11; o arquivo atual (admissões corrigidas em 27/11) ainda não foi importado | Atualizar o RAAS3 desta máquina, que está na 03.00, para a 03.01 e importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os pacientes fictícios (nomes começando com TESTE)** |
+| GitHub | Repositório **público** `hermes-producao-ambulatorial`, criado em 03/12/2026 num commit só, sob a GPL-3.0 ou posterior (D75); o histórico anterior fica em `pec-bpa-raas`, privado desde 06/12/2026; `main` protegida desde 06/12/2026 (mudança só por pull request, com a CI verde) | Mudanças novas por ramo e pull request |
 
 ### Ambiente desta máquina
 
@@ -22,6 +22,15 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - O banco simulado roda num PostgreSQL de pasta temporária (pacote `pgserver`, porta 55432), que some entre sessões. Como recriar: [banco_simulado.md](operacao/banco_simulado.md#sem-docker-postgresql-embutido-pgserver).
 
 ## Diário
+
+### 06/12/2026: revisão da documentação e do GitHub
+
+- Revisei o projeto e o GitHub atrás de inconsistências. Corrigi o número de códigos do relatório na wiki (54 desde a D64), as notas de versão, que estavam atrás do CHANGELOG, as marcas de versão (a `v0.4.0` ficou no repositório anterior; o Hermes ainda não tem marca), o resultado da CI e a situação do GitHub na wiki.
+- O RAAS3 desta máquina é o 03.00, em que o formato foi aceito em 16/11; o critério CA01 pede o 03.01. A base dele ainda tem os nomes dos 10 pacientes fictícios, e não só dos 7 da exportação de 27/11. O banco em uso é o certo: o antigo, de 10/11, não está mais na pasta.
+- Sem a chave `raas.destino_pelas_condutas`, o destino passa a seguir a D38 (permanência para todos). O CAPS AD já tinha a chave; a unidade fictícia passou a declará-la para continuar testando as condutas.
+- A D72 foi para a seção de arquitetura e processo, e a página de regras da wiki ganhou as decisões D72 a D75.
+- `main` protegida no GitHub: mudança só por pull request, com a CI verde. O repositório ganhou tópicos. O repositório anterior, `pec-bpa-raas`, passou a ser privado, e as referências a ele deixaram de ter link.
+- 375 testes: 343 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
 
 ### 06/12/2026: revisão das decisões
 
@@ -55,7 +64,7 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 - A pasta local passou a apontar para o Hermes (`origin`). O repositório anterior ficou como o remoto `anterior`, com o envio desativado, e o histórico antigo no ramo local `anterior-main`.
 - Wiki: a CI passa a publicar a pasta `wiki/` na aba Wiki do GitHub (D73), com `tools/publica_wiki.py`. Criei a primeira página na aba, substituída na primeira publicação.
 - Publiquei o projeto em https://github.com/otaviofranca/hermes-producao-ambulatorial (público), num commit só, sem linha de coautoria (D06), com o estado do repositório anterior mais a documentação de 02/12.
-- O histórico anterior (commits, pull requests #1 a #4 e a marca `v0.4.0`) fica no repositório de origem, https://github.com/otaviofranca/pec-bpa-raas. Códigos de commit e números de pull request citados abaixo e na wiki são de lá.
+- O histórico anterior (commits, pull requests #1 a #4 e a marca `v0.4.0`) fica no repositório de origem, `pec-bpa-raas`, hoje privado. Códigos de commit e números de pull request citados abaixo e na wiki são de lá.
 
 ### 02/12/2026: repositório público e histórico sem coautoria
 
@@ -111,7 +120,7 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 ### 11/11/2026
 
-- Primeiro envio ao GitHub, em repositório privado: https://github.com/otaviofranca/pec-bpa-raas (branch `main`, commits `5e8e38b`, `cf19650` e `f48b665`).
+- Primeiro envio ao GitHub, em repositório privado, `pec-bpa-raas` (branch `main`, commits `5e8e38b`, `cf19650` e `f48b665`).
 - CID do histórico, CPF primeiro, digitação de CNS/CPF e cenário de importação para testar o BPA-Mag e o RAAS3 sem o PEC.
 
 ### 09/11/2026

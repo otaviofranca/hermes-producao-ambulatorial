@@ -22,7 +22,7 @@ O CAPS AD II é um serviço especializado, de média complexidade, que registra 
 |---|---|
 | A produção de um serviço especializado pode sair do PEC? | Sim, para a RAAS-PSI e para o BPA (C e I), com as regras explícitas de [Regras de negócio](../5_tecnico/regras_de_negocio.md) |
 | Os programas oficiais aceitam o arquivo gerado fora deles? | Sim: o RAAS3 e o BPA-Mag aceitaram a importação dos arquivos de teste, com dados fictícios, em 16/11/2026 |
-| Dá para conferir antes de enviar, como os programas oficiais conferem? | Sim: SIGTAP, CNES, BDSIA, layout e campo de controle, com 53 códigos de erro e aviso |
+| Dá para conferir antes de enviar, como os programas oficiais conferem? | Sim: SIGTAP, CNES, BDSIA, layout e campo de controle, com 54 códigos de erro e aviso |
 | O mesmo código serve a outras unidades? | Sim, por configuração (`config/<unidade>.yml`) |
 | Dá para fazer isso protegendo os dados? | Sim: banco somente leitura, relatório sem dado pessoal, nada no Git, tela só no próprio computador |
 

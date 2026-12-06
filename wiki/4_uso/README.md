@@ -10,7 +10,7 @@ Como usar o sistema no dia a dia: pela tela, pelo terminal, lendo o relatório e
 | [Capturas de tela](capturas_de_tela.md) | As telas, com dados fictícios |
 | [Exemplos de uso](exemplos_de_uso.md) | Saídas reais dos comandos e do relatório, com a unidade fictícia |
 | [Atalhos e comandos](comandos_e_atalhos.md) | Atalhos do Windows, comandos do sistema e de desenvolvimento |
-| [Relatório de validação](relatorio_de_validacao.md) | Os 53 códigos de erro e aviso, com o que fazer em cada um |
+| [Relatório de validação](relatorio_de_validacao.md) | Os 54 códigos de erro e aviso, com o que fazer em cada um |
 | [Glosas](glosas.md) | Como a correção de glosa funciona e por que ela bloqueia |
 | [Perguntas frequentes](faq.md) | Dúvidas comuns de quem usa, de quem decide e de quem mantém |
 

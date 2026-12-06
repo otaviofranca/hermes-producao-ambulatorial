@@ -12,12 +12,12 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 
 | Tema | Decisões |
 |---|---|
-| [Arquitetura, segurança e processo](#arquitetura-segurança-e-processo) | D01 a D09, D73 a D75 |
+| [Arquitetura, segurança e processo](#arquitetura-segurança-e-processo) | D01 a D09, D72 a D75 |
 | [Formato dos arquivos](#formato-dos-arquivos) | D10 a D21 |
 | [Preenchimento dos dados do paciente](#preenchimento-dos-dados-do-paciente) | D30 a D41 |
 | [Procedimentos e instrumentos](#procedimentos-e-instrumentos) | D50 a D54 |
 | [Glosas](#glosas) | D60 a D63 |
-| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 a D72 |
+| [Fontes externas: SIGTAP, BDSIA e CNES](#fontes-externas-sigtap-bdsia-e-cnes) | D70 e D71 |
 | [Ideias não decididas](#ideias-não-decididas) | — |
 
 ## Arquitetura, segurança e processo
@@ -65,6 +65,10 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - Com erro bloqueante, o arquivo novo não é gravado (regra inegociável 5) e o `PA`/`AA` da geração anterior, com `RELEXP.PRN` ou protocolo, vai para `anteriores/<data-hora>/` dentro da pasta do mês, com aviso `ARQUIVO_ANTERIOR_RETIRADO`. Assim um arquivo recusado não fica ao lado do relatório novo como se fosse a produção atual. Nada é apagado; só validar (`--validar-apenas`) não mexe em nada.
 - **Onde:** `core/arquivo.py` (`retira_anteriores`), `bpa/__main__.py`, `raas/__main__.py`.
 
+### D72. Dicionário de dados para a chefia
+- **Data:** até 27/11/2026. **Situação:** em vigor.
+- Documento "Dicionário de dados: BPA e RAAS a partir do PEC", mantido fora do repositório. Atualizar quando uma regra mudar.
+
 ### D73. Wiki publicada na aba Wiki do GitHub
 - **Data:** 03/12/2026. **Situação:** em vigor.
 - O original continua na pasta `wiki/`, mudado por pull request, com o teste de links e a verificação de LGPD. A CI converte e publica na aba Wiki a cada mudança na `main`, depois dos testes (`tools/publica_wiki.py`).
@@ -76,6 +80,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - O sistema se chama **Hermes - Produção Ambulatorial** em tudo o que se lê: README, wiki, ajuda dos comandos e título da tela. O pacote `pec_bpa_raas`, os comandos e os nomes de arquivo continuam os mesmos, para não quebrar instalações nem a documentação técnica.
 - Nos manuais, quem mantém o sistema é chamado de "o mantenedor".
 - **Onde:** `wiki/`, `README.md`, `docs/`, `src/pec_bpa_raas/__main__.py`, `src/pec_bpa_raas/interface/web/index.html`.
+
 ### D75. Licença GPL-3.0 ou posterior
 - **Data:** 03/12/2026. **Situação:** em vigor.
 - O Hermes é distribuído sob a GNU GPL, versão 3 ou posterior (`GPL-3.0-or-later`), com o aviso "Copyright (C) 2026 Otávio da Conceição França". Escolhi a GPL para que versões modificadas distribuídas a outras unidades continuem abertas.
@@ -273,11 +278,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - Com `conferir_cnes: true`, profissional, CBO e serviço são cruzados com a última base salva, só com avisos. A base vem do FTP oficial uma vez por mês (13 a 22 minutos) e fica em `dados/cnes/`, fora do Git, porque tem CNS de profissionais. Não usar os endpoints internos do site do CNES.
 - **Onde:** `core/cnes.py`, `ferramentas/atualiza_cnes.py`.
 
-### D72. Dicionário de dados para a chefia
-- **Data:** até 27/11/2026. **Situação:** em vigor.
-- Documento no Claude Docs, "Dicionário de dados: BPA e RAAS a partir do PEC": https://claude.ai/artifact/KdJRBkFCVdA8yhL2TqqaUJ. Atualizar quando uma regra mudar.
-
 ## Ideias não decididas
 
-- Aviso no relatório quando paciente do CAPS AD sair como não usuário de drogas (oferecida, sem resposta).
+- Aviso no relatório quando paciente do CAPS AD sair como não usuário de drogas.
 - Formatação automática do código (`ruff format`): mudaria cerca de 1.900 linhas só de estilo; fica para decisão minha, num commit separado.

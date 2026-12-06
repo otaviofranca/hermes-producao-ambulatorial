@@ -16,7 +16,7 @@ O que o sistema tem de mais próximo de eventos são os sinais que ele deixa a c
 
 | Sinal | Onde | Quem consome |
 |---|---|---|
-| Ocorrências do relatório (53 códigos) | `relatorio_raas.txt`, `relatorio_bpa.txt` e a lista da tela | O responsável pela produção |
+| Ocorrências do relatório (54 códigos) | `relatorio_raas.txt`, `relatorio_bpa.txt` e a lista da tela | O responsável pela produção |
 | Código de saída do comando (0, 1 ou 2) | Linha de comando | Scripts e rotinas automáticas |
 | Arquivos gerados | `saida/<unidade>/<competência>/` | Importação nos programas oficiais |
 | Arquivo retirado (`ARQUIVO_ANTERIOR_RETIRADO`) | Relatório e pasta `anteriores/` | O responsável pela produção |

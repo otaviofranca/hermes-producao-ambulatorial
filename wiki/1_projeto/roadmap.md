@@ -33,10 +33,10 @@ flowchart TB
 Candidatos, todos dependentes de uma decisão minha:
 
 - **Ficha de glosa mais completa:** nome do profissional e descrição do CID, hoje não preenchidos ([D63](../../docs/decisoes.md#d63-ainda-sem-preencher-na-ficha)).
-- **Aviso** quando um paciente do CAPS AD sair como não usuário de drogas (ideia oferecida, sem resposta).
+- **Aviso** quando um paciente do CAPS AD sair como não usuário de drogas.
 - **Tela mais rápida:** "Buscar dados do PEC" roda a extração duas vezes, uma para a RAAS e outra para o BPA ([limitações conhecidas](../../docs/arquitetura.md#limitações-conhecidas)).
 - **Qualidade do código:** formatação automática (`ruff format`) e anotações de tipo com checagem estática.
-- **Marcas de versão** no Git (`v0.4.0` e seguintes), como manda o processo de lançamento.
+- **Marcas de versão** no Git a partir da próxima versão, como manda o processo de lançamento.
 
 ## Fase 3: outras unidades
 
