@@ -1,6 +1,6 @@
-# Análise estrutural de `referencia_real/` e divergências dos layouts
+# Análise estrutural dos arquivos de produção de 2020/2021 e divergências dos layouts
 
-Somente estrutura: nenhum conteúdo de linha foi exibido ou gravado aqui. Reprodução: `python tools/analisa_referencia.py`.
+Somente estrutura: nenhum conteúdo de linha foi exibido ou gravado aqui. Os arquivos analisados não vão para o repositório.
 
 ## Arquivos
 

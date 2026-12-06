@@ -71,7 +71,7 @@ $env:PGUSER = "pec_leitura"; $env:PGPASSWORD = "leitura_simulado"
 python -m pytest
 ```
 
-Com o banco no ar, nenhum teste é pulado, exceto os de `referencia_real/` quando a pasta não existe. Sem o banco, os testes da marca `banco` são pulados.
+Com o banco no ar, nenhum teste é pulado. Sem o banco, os testes da marca `banco` são pulados.
 
 ## Cenário para testar a importação no BPA-Mag e no RAAS3
 

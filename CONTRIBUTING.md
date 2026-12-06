@@ -36,7 +36,7 @@ Para os testes de banco, suba o banco simulado ([banco_simulado.md](docs/operaca
 | Navegação da wiki | `python tools/gera_navegacao_wiki.py` |
 | Ver a wiki como vai para a aba Wiki (não envia) | `python tools/publica_wiki.py <pasta vazia>` |
 
-Use o Python do `.venv` (ou ative o ambiente). Nunca rode `pytest -l` com `referencia_real/` presente: mostraria valores dos arquivos reais.
+Use o Python do `.venv` (ou ative o ambiente). Não rode `pytest -l`, que mostra as variáveis locais dos testes.
 
 ## Fluxo de trabalho
 

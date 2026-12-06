@@ -56,7 +56,7 @@ Sempre na pasta do projeto, com o Python do ambiente: `.venv\Scripts\python -m p
 | Inspecionar a estrutura do banco real | `.venv\Scripts\python tools\inspeciona_banco.py` |
 | Atualizar a navegação da wiki | `.venv\Scripts\python tools\gera_navegacao_wiki.py` |
 
-> **Nunca** rode `pytest -l` com `referencia_real/` presente: mostraria valores dos arquivos reais. **Nunca** rode o populador no banco real.
+> **Nunca** rode `pytest -l`: mostraria as variáveis locais dos testes. **Nunca** rode o populador no banco real.
 
 ## Banco simulado
 

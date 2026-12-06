@@ -18,7 +18,6 @@ O sistema lê dados de saúde, que a LGPD (Lei 13.709/2018) classifica como **da
 | Arquivos de produção e relatórios | `saida/<unidade>/<competência>/` | Fora do Git; entregues só à FMS |
 | Correções de glosa e documentos digitados | `dados/complementos/` | Fora do Git |
 | CNS e CBO dos profissionais | `dados/cnes/` | Fora do Git |
-| Arquivos reais antigos | `referencia_real/` | Fora do Git; só estrutura |
 | SIGTAP, BDSIA, configuração, código | `dados/sigtap/`, `dados/bdsia.json`, `config/`, `src/` | Públicos ou sem dado pessoal; versionados |
 
 ## Camadas de proteção
@@ -95,7 +94,7 @@ Com erro bloqueante, nada é gravado, e o arquivo de uma geração anterior sai 
 ## Antes de enviar ao GitHub
 
 - [ ] `python tools/verifica_seguranca.py --todos` sem achados.
-- [ ] `git status` sem nada de `saida/`, `referencia_real/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
+- [ ] `git status` sem nada de `saida/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
 - [ ] Testes passando.
 
 ## Incidente

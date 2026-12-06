@@ -31,12 +31,12 @@ O que conferir antes de aprovar uma mudança. Os itens das regras inegociáveis 
 - [ ] `python -m pytest` passa, inclusive os testes de banco com o banco simulado.
 - [ ] Teste novo usa CPF com prefixo `000000` e CNS com prefixo `7000000000`, ou marca a linha com `lgpd: ficticio` se o número for sabidamente fictício.
 - [ ] Teste que precisa do banco simulado tem a marca `banco`.
-- [ ] Ninguém rodou `pytest -l` com `referencia_real/` presente.
+- [ ] Ninguém rodou `pytest -l`.
 
 ## Segurança
 
 - [ ] `python tools/verifica_seguranca.py --todos` sem achados.
-- [ ] `git status` sem nada de `saida/`, `referencia_real/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
+- [ ] `git status` sem nada de `saida/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
 - [ ] Nenhuma proteção da tela foi afrouxada (127.0.0.1, senha, `Host`, cabeçalhos, limite de 100 KB, sem log).
 
 ## Documentação

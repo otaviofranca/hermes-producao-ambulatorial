@@ -49,7 +49,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 
 ### D06. Commit e push só quando o mantenedor pedir
 - **Data:** 11/11/2026; sem coautoria desde 01/12/2026. **Situação:** em vigor.
-- Antes de cada envio, conferir que `.env`, `referencia_real/`, `saida/`, `dados/cnes/` e `dados/complementos/` continuam fora do Git. Desde 01/12/2026 isso é automático no gancho de commit e na CI (`tools/verifica_seguranca.py`).
+- Antes de cada envio, conferir que `.env`, `saida/`, `dados/cnes/` e `dados/complementos/` continuam fora do Git. Desde 01/12/2026 isso é automático no gancho de commit e na CI (`tools/verifica_seguranca.py`).
 - Commits sem linha `Co-Authored-By` e pull requests sem "Generated with" (01/12/2026).
 
 ### D07. Não contornar erro dos sistemas oficiais
@@ -143,7 +143,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 ### D21. Arquivos RAAS de janeiro/2021 com controle que não fecha
 - **Data:** até 11/11/2026. **Situação:** a confirmar com a FMS (item 3).
 - Dois arquivos reais antigos não batem com a fórmula pública; ficam fora da conferência automática até a FMS esclarecer.
-- **Onde:** `tests/test_referencia_real.py` (`CONTROLE_RAAS_SEM_FECHAR`).
+- **Onde:** [analise_referencia_real.md](historico/analise_referencia_real.md); não há conferência automática.
 
 ## Preenchimento dos dados do paciente
 
@@ -202,7 +202,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 
 ### D41. Códigos oficiais vêm de fonte oficial
 - **Data:** até 11/11/2026. **Situação:** em vigor.
-- Códigos de origem, motivo e procedimento vêm do SIGTAP e das portarias, nunca de contagem nos arquivos de `referencia_real/`.
+- Códigos de origem, motivo e procedimento vêm do SIGTAP e das portarias, nunca de contagem em arquivos de produção antigos.
 
 ## Procedimentos e instrumentos
 

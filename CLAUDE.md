@@ -13,7 +13,7 @@ Situação atual e próximos passos: [docs/situacao.md](docs/situacao.md). Decis
 1. **Os layouts oficiais são a fonte da verdade.** Estão em `docs/oficiais/` (PDF e texto extraído), transcritos em `docs/especificacao/layout_*.md`. Nunca invente posição, tamanho ou domínio de campo. Em caso de dúvida, pare e pergunte.
 2. **Nunca invente tabelas ou colunas do PEC.** Campo exigido pelo layout que não existe no PEC é resolvido com configuração ou regra explícita aprovada, jamais com valor chutado. As consultas são SIMULADO até a confirmação no banco real ([verificar_banco_real.md](docs/operacao/verificar_banco_real.md)).
 3. **Banco somente leitura.** Nada de INSERT/UPDATE/DELETE/DDL; credenciais só no `.env`, fora do Git. `tools/popula_banco_ficticio.py` é o único script que grava, e só no banco simulado: **nunca** rode no banco real.
-4. **LGPD.** Dados reais de pacientes (banco, arquivos de produção, `saida/`, `referencia_real/`, `dados/cnes/`, `dados/complementos/`) **nunca** vão para o Git, logs, mensagens de erro ou esta conversa. Não imprima conteúdo de linha de arquivo real: analise só a estrutura. Testes só com dados fictícios; não rode `pytest -l`. Arquivos reais fora do projeto (`Downloads\arquivos produção\`, exportações do RAAS3): só estrutura, nunca copiar para o projeto. Não cole dados reais no chat; descreva a estrutura. Regras completas: [SECURITY.md](SECURITY.md).
+4. **LGPD.** Dados reais de pacientes (banco, arquivos de produção, `saida/`, `dados/cnes/`, `dados/complementos/`) **nunca** vão para o Git, logs, mensagens de erro ou esta conversa. Não imprima conteúdo de linha de arquivo real: analise só a estrutura. Testes só com dados fictícios; não rode `pytest -l`. Arquivos reais fora do projeto (exportações do BPA-Mag e do RAAS3): só estrutura, nunca copiar para o projeto. Não cole dados reais no chat; descreva a estrutura. Regras completas: [SECURITY.md](SECURITY.md).
 5. **Não gerar arquivo quando houver erro bloqueante.** Validar tudo antes; relatório por registro com ID técnico, sem dado pessoal.
 6. Trabalhe em **etapas pequenas**, rode os testes a cada etapa e mostre o que fez antes de seguir para a próxima.
 
@@ -40,7 +40,7 @@ Situação atual e próximos passos: [docs/situacao.md](docs/situacao.md). Decis
 ## Mapa rápido
 
 - `src/pec_bpa_raas/`: `core/` (layout, validação, relatório, banco, SIGTAP, CNES, BDSIA, glosas), `raas/`, `bpa/`, `interface/` (tela), `ferramentas/`, `sql/` (uma consulta por arquivo), `layouts/` (YAML gerado). Detalhes: [docs/arquitetura.md](docs/arquitetura.md).
-- `config/` (unidades), `dados/` (SIGTAP e BDSIA versionados; `cnes/` e `complementos/` fora do Git), `saida/` e `referencia_real/` (fora do Git), `tests/`, `tools/`, `db_simulado/`, `docs/`.
+- `config/` (unidades), `dados/` (SIGTAP e BDSIA versionados; `cnes/` e `complementos/` fora do Git), `saida/` (fora do Git), `tests/`, `tools/`, `db_simulado/`, `docs/`.
 - `wiki/`: wiki do projeto (história, contexto do SUS, tutoriais, FAQ). Explica e resume; em divergência, vale `docs/`. A CI publica essa pasta na aba Wiki do GitHub (D73): não edite lá. Índice e ordem da navegação em `wiki/_Sidebar.md`.
 
 ## Ao fim de cada sessão

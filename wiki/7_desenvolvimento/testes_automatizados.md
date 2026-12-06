@@ -1,14 +1,14 @@
 # Testes automatizados
 
-## Em números (04/12/2026)
+## Em números (06/12/2026)
 
 | | |
 |---|---|
-| Testes | 393, em 23 arquivos |
+| Testes | 375, em 22 arquivos |
 | Cobertura | 85%, contando ramos |
-| Com o banco simulado | Todos passam, nenhum pulado (com `referencia_real/` presente) |
-| Na CI do pull request #1, Linux (Python 3.11 e 3.12) | 358 aprovados; 17 pulados, os que precisam dos arquivos reais, que nunca vão ao GitHub |
-| Na CI do pull request #1, Windows (Python 3.12, sem banco) | 326 aprovados; 49 pulados (os 17 dos arquivos reais e os 32 de banco) |
+| Com o banco simulado | Todos passam, nenhum pulado |
+| Na CI, Linux (Python 3.11 e 3.12, com banco simulado) | Todos aprovados, nenhum pulado |
+| Na CI, Windows (Python 3.12, sem banco) | Os 32 de banco são pulados |
 
 ## Como rodar
 
@@ -30,7 +30,6 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | Unidade: regras, layout, validadores, glosas, tela | A maioria de `tests/` | Nada |
 | Execução completa sem banco | `test_execucao.py` | Nada: a extração é trocada por dados fictícios |
 | Ponta a ponta no banco simulado | `test_*_simulado.py`, `test_cenario_importacao.py` e parte de `test_painel.py` | Banco simulado (marca `banco`) |
-| Ida e volta com arquivos reais | `test_referencia_real.py` | `referencia_real/` (só contagens; pulado sem a pasta) |
 | Segurança do repositório | `test_verifica_seguranca.py` | Git |
 | Documentação e wiki | `test_documentacao.py`, `test_publica_wiki.py` | Nada |
 
@@ -46,7 +45,6 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | `test_extracao_simulado.py` | 18 | Consultas no banco simulado |
 | `test_cnes.py` | 14 | Conferência com a base do CNES |
 | `test_validadores.py` | 14 | CNS, CPF, CNES, CBO, IBGE, CID, datas e dígitos só de 0 a 9 |
-| `test_referencia_real.py` | 10 | Estrutura e campo de controle dos arquivos reais (só contagens) |
 | `test_verifica_seguranca.py` | 10 | Verificador de LGPD e `.gitignore` |
 | `test_bpa_simulado.py`, `test_painel.py` | 8 cada | BPA de ponta a ponta; tela e serviço com banco |
 | `test_comandos.py` | 7 | Ponto de entrada, consultas existentes e usadas |
@@ -57,7 +55,7 @@ A configuração fica no `pyproject.toml`: `pythonpath` com `src` e `tools`, `--
 | `test_publica_wiki.py` | 5 | Conversão da wiki para a aba Wiki do GitHub: nomes, links, imagens e erros |
 | `test_protocolo_raas.py` | 3 | Protocolo da RAAS |
 
-Os números contam funções de teste; com os casos parametrizados, o total coletado é 393.
+Os números contam funções de teste; com os casos parametrizados, o total coletado é 375.
 
 ## Dados de teste
 
@@ -72,7 +70,7 @@ Os números contam funções de teste; com os casos parametrizados, o total cole
 - Teste que precisa do banco leva a marca `banco`.
 - `tests/test_comandos.py` exige que toda consulta citada no código exista em `sql/` e que todo arquivo de `sql/` seja usado.
 - `tests/test_documentacao.py` confere links e âncoras de toda a documentação e da wiki, o índice da wiki e a navegação.
-- **Nunca** rode `pytest -l` com `referencia_real/` presente: mostraria valores dos arquivos reais.
+- **Nunca** rode `pytest -l`: mostraria as variáveis locais dos testes.
 
 ## Na CI
 

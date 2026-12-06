@@ -20,6 +20,10 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 - A wiki apresenta quem criou o sistema.
 - README: aviso de situação com o que ainda falta testar no BPA-Mag e no RAAS3, link para a aba Wiki publicada, captura da tela de Produção e explicação do nome dos comandos (`pec_bpa_raas`).
 
+### Removido
+
+- Teste e ferramenta de análise que não tinham mais uso.
+
 ### Corrigido
 
 - BPA-I: a correção de glosa do CPF ou do cartão SUS feita em um atendimento passa a valer em todos os atendimentos do paciente no mês (D64). Antes, conforme a ordem na folha, os outros atendimentos podiam sair com o documento antigo sem erro no relatório. Documentos diferentes para o mesmo paciente bloqueiam a geração (`CORRECAO_DIVERGENTE`).

@@ -7,7 +7,7 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 1. **Acesso mínimo.** O banco do PEC é acessado só para leitura, com usuário próprio, de preferência numa cópia ou réplica, com autorização formal da FMS.
 2. **Dado pessoal só onde é indispensável:** nos arquivos de produção (`saida/`), nas correções de glosa (`dados/complementos/`), na base do CNES (`dados/cnes/`) e, na tela, em memória.
 3. **Nunca** em: Git, logs, mensagens de erro, relatórios do sistema, conversas com IA, e-mails de suporte.
-4. **Testes só com dados fictícios.** Os arquivos reais de `referencia_real/` são lidos só para conferir estrutura e contagens.
+4. **Testes só com dados fictícios.**
 5. **Sem contorno:** nenhuma proteção abaixo é desligada para "resolver rápido". Se uma atrapalhar, registre o problema e decida com o mantenedor.
 
 ## Onde estão os dados
@@ -18,7 +18,6 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 | Arquivos de produção e relatórios | `saida/<unidade>/<competência>/` | Fora do Git; entregues só à FMS |
 | Correções de glosa e CNS/CPF digitados | `dados/complementos/` | Fora do Git; não copiar nem enviar |
 | CNS e CBO dos profissionais | `dados/cnes/` | Fora do Git |
-| Arquivos reais antigos (2020/2021) | `referencia_real/` | Fora do Git; só estrutura |
 | SIGTAP, BDSIA, configuração, código | `dados/sigtap/`, `dados/bdsia.json`, `config/`, `src/` | Públicos ou sem dado pessoal; versionados |
 
 ## Proteções no sistema
@@ -72,13 +71,13 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 ### Assistentes de IA
 
 - Não cole dados reais no chat; descreva a estrutura.
-- Ferramentas que leem arquivos reais (`tools/analisa_referencia.py`, `tests/test_referencia_real.py`) mostram só estrutura e contagens. Não rode os testes com `pytest -l`, que mostraria variáveis locais.
+- Não rode os testes com `pytest -l`, que mostraria variáveis locais.
 - As mesmas regras, para assistentes de programação, estão no [CLAUDE.md](CLAUDE.md).
 
 ## Antes de enviar ao GitHub
 
 - [ ] `python tools/verifica_seguranca.py --todos` sem achados.
-- [ ] `git status` sem nada de `saida/`, `referencia_real/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
+- [ ] `git status` sem nada de `saida/`, `dados/cnes/`, `dados/complementos/` ou `.env`.
 - [ ] Testes passando.
 
 ## Se um dado pessoal for parar no Git

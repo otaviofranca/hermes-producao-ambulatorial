@@ -1,6 +1,6 @@
 # Integração contínua: em todo push na main e em pull request, confere segurança (LGPD), lint e testes.
 # Os testes de banco rodam contra um PostgreSQL de serviço com o esquema SIMULADO e dados 100% fictícios.
-# Nenhum dado real existe aqui: referencia_real/, saida/ e .env nunca entram no repositório.
+# Nenhum dado real existe aqui: saida/ e .env nunca entram no repositório.
 name: Testes
 
 on:
