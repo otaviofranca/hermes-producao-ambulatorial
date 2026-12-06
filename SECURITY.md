@@ -72,7 +72,6 @@ O sistema lê dados de saúde de pacientes, que a LGPD (Lei 13.709/2018) classif
 
 - Não cole dados reais no chat; descreva a estrutura.
 - Não rode os testes com `pytest -l`, que mostraria variáveis locais.
-- As mesmas regras, para assistentes de programação, estão no [CLAUDE.md](CLAUDE.md).
 
 ## Antes de enviar ao GitHub
 

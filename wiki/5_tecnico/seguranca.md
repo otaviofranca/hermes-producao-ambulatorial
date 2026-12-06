@@ -89,7 +89,6 @@ Com erro bloqueante, nada é gravado, e o arquivo de uma geração anterior sai 
 
 - Nada de dado real no chat: descreva a estrutura.
 - Ferramentas que leem arquivos reais mostram só estrutura e contagens. Não rode `pytest -l`.
-- As mesmas regras, para assistentes de programação, estão no [CLAUDE.md](../../CLAUDE.md).
 
 ## Antes de enviar ao GitHub
 

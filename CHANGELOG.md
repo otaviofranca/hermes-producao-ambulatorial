@@ -38,7 +38,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 - **Comandos:** ponto de entrada único `python -m pec_bpa_raas <comando>`, com os comandos `tela`, `raas`, `bpa`, `cnes`, `sigtap` e `diagnostico`. Deixam de existir `python -m raas`, `python -m bpa`, `python -m interface` e os scripts `tools/atualiza_cnes.py`, `tools/atualiza_sigtap.py` e `tools/diagnostico_procedimentos.py`. `Abrir sistema.bat` continua igual para quem usa a tela.
 - Código organizado como pacote em `src/pec_bpa_raas/`, com as consultas (`sql/`) e os layouts (`layouts/`) dentro do pacote e todos os caminhos em `caminhos.py`.
 - `pyproject.toml` passa a ser a fonte de metadados, dependências e configuração (pytest, ruff, cobertura) e substitui o `pytest.ini`. Dependências com versões fixas em `requirements.txt` e `requirements-dev.txt`.
-- Documentação reorganizada: `docs/` com índice, requisitos, arquitetura, registro de decisões, situação, operação, especificação, documentos oficiais e histórico; `CLAUDE.md` só com as regras de trabalho; `README.md`, `CONTRIBUTING.md` e `SECURITY.md` novos.
+- Documentação reorganizada: `docs/` com índice, requisitos, arquitetura, registro de decisões, situação, operação, especificação, documentos oficiais e histórico; `README.md`, `CONTRIBUTING.md` e `SECURITY.md` novos.
 - `docker-compose.yml` do banco simulado movido para `db_simulado/`.
 - Mensagens que citavam caminhos e comandos antigos.
 

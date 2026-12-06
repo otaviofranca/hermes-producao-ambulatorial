@@ -29,7 +29,6 @@ A [wiki do projeto](../wiki/README.md) conta a história, explica o contexto do 
 | Como o sistema é organizado | [arquitetura.md](arquitetura.md) |
 | Ambiente, testes, fluxo de trabalho e estilo | [../CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Regras de LGPD e proteções | [../SECURITY.md](../SECURITY.md) |
-| Regras para o Claude Code | [../CLAUDE.md](../CLAUDE.md) |
 | Banco fictício de teste | [operacao/banco_simulado.md](operacao/banco_simulado.md) |
 
 ## Especificação
@@ -57,4 +56,4 @@ Documentos de referência que não mudam mais:
 - **Documentos vivos**, atualizados a cada mudança: [situacao.md](situacao.md), [decisoes.md](decisoes.md) e o [CHANGELOG](../CHANGELOG.md).
 - **Documentos gerados**, que não se editam à mão: [especificacao/procedimentos_caps.md](especificacao/procedimentos_caps.md) (`tools/gera_doc_procedimentos.py`). Os YAML de `src/pec_bpa_raas/layouts/` são gerados das tabelas de `especificacao/layout_*.md` (`tools/gera_specs.py`).
 - Nenhum documento contém dado de paciente; análises de arquivos reais trazem só estrutura e contagens.
-- Dicionário de dados para a chefia, fora do repositório: documento no Claude Docs (D72).
+- Dicionário de dados para a chefia, mantido fora do repositório (D72).

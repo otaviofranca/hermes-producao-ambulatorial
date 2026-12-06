@@ -79,7 +79,6 @@ htmlcov/
 coverage.xml
 
 # ===== Editores e sistema =====
-.claude/settings.local.json
 Thumbs.db
 desktop.ini
 .DS_Store
