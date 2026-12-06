@@ -89,7 +89,7 @@ Regras:
 
 ### Repositório anterior
 
-Este repositório começou em 03/12/2026 com um commit só. Os commits, pull requests e marcas abaixo são do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas).
+Este repositório começou em 03/12/2026 com um commit só. Os commits, pull requests e marcas abaixo são do repositório anterior, `pec-bpa-raas`, hoje privado.
 
 | Commit | Data | Mensagem |
 |---|---|---|

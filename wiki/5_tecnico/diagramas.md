@@ -176,7 +176,7 @@ flowchart TB
 
 ## Fluxo de Git
 
-O desenho é o histórico do [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas); este começou em 03/12/2026 com um commit só.
+O desenho é o histórico do repositório anterior, `pec-bpa-raas`, hoje privado; este começou em 03/12/2026 com um commit só.
 
 Os nomes dos ramos estão abreviados; os reais seguem o padrão `tipo/descricao`, como `refatoracao/organizacao-do-projeto`.
 

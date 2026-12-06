@@ -49,7 +49,7 @@ Quem mantém o código, quando o mantenedor decidir:
 
 Versionamento semântico: a versão fica em `0.x` enquanto o sistema não estiver em uso real. A primeira competência real aceita abre caminho para a **1.0.0** ([Roadmap](../1_projeto/roadmap.md#fase-2-consolidação-e-versão-10)).
 
-> Este repositório ainda não tem marca de versão. A `v0.4.0` ficou no [repositório anterior](https://github.com/otaviofranca/pec-bpa-raas); a primeira marca daqui será a da próxima versão.
+> Este repositório ainda não tem marca de versão. A `v0.4.0` ficou no repositório anterior, `pec-bpa-raas`, hoje privado; a primeira marca daqui será a da próxima versão.
 
 ## Leia também
 
