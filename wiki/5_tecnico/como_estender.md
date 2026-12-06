@@ -41,7 +41,7 @@ flowchart TD
     B --> C["3. Especificação gerada<br>layouts/x.yml"]
     C --> D["4. Mapeamento campo a campo<br>docs/especificacao/mapeamento_x.md"]
     D --> E{"Todo campo tem<br>fonte?"}
-    E -- não --> F["Decisão do mantenedor<br>e pergunta à FMS"]
+    E -- não --> F["Decisão do mantenedor"]
     F --> D
     E -- sim --> G["5. Consultas<br>sql/"]
     G --> H["6. Regras e gerador<br>x/regras.py, x/gerador.py"]
@@ -106,7 +106,7 @@ Gere um arquivo com dados fictícios e importe no programa oficial, numa instala
 
 ### 10. Documentação
 
-Decisões em [docs/decisoes.md](../../docs/decisoes.md), mapeamento em `docs/especificacao/`, perguntas em [docs/pendencias_fms.md](../../docs/pendencias_fms.md), [CHANGELOG](../../CHANGELOG.md), [docs/situacao.md](../../docs/situacao.md) e as páginas desta wiki: [Instrumentos de registro](../2_contexto/instrumentos_de_registro.md), [Status](../1_projeto/status.md) e [Roadmap](../1_projeto/roadmap.md).
+Decisões em [docs/decisoes.md](../../docs/decisoes.md), mapeamento em `docs/especificacao/`, [CHANGELOG](../../CHANGELOG.md), [docs/situacao.md](../../docs/situacao.md) e as páginas desta wiki: [Instrumentos de registro](../2_contexto/instrumentos_de_registro.md), [Status](../1_projeto/status.md) e [Roadmap](../1_projeto/roadmap.md).
 
 ## Leia também
 

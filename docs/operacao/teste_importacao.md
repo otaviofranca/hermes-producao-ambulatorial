@@ -36,8 +36,8 @@ Para testar o BPA-Mag e o RAAS3 sem o PEC, use o cenário de BPA de 11/2026 e RA
 |--:|---|---|---|---|
 | 1 | BPA-C e BPA-I no mesmo arquivo | Nenhum arquivo antigo mistura os dois | Importação aceita em 16/11/2026; exportação do BPA-Mag saiu só com o cabeçalho em 27/11 (falta conferir a consistência e o kit 202611a) | Ajuste no código para separar |
 | 2 | Totais de linhas e folhas no cabeçalho | Regra deduzida de arquivos sem mistura | Corrigido em 16/11 (folhas por profissional); aceito em 16/11 | Ajuste no código |
-| 3 | Campo de origem `EXT` | Os antigos usam `BPA` | A confirmar com a FMS | `bpa.org` |
-| 4 | INE em branco | O layout marca como obrigatório | Aceito em 16/11; a confirmar com a FMS | `bpa.preenche_ine` |
+| 3 | Campo de origem `EXT` | Os antigos usam `BPA` | Decisão de projeto | `bpa.org` |
+| 4 | INE em branco | O layout marca como obrigatório | Aceito em 16/11 | `bpa.preenche_ine` |
 | 5 | Caráter do atendimento `01` | O PEC não registra | Igual ao BPA-Mag real | `bpa.carater_padrao` |
 | 6 | Nacionalidade `010` | O código veio de tabela secundária | Igual ao BPA-Mag real | `bpa.nacionalidade_padrao` |
 
@@ -47,11 +47,11 @@ Para testar o BPA-Mag e o RAAS3 sem o PEC, use o cenário de BPA de 11/2026 e RA
 |--:|---|---|---|---|
 | 7 | Cabeçalho | O PDF descreve 159 posições | **Resolvido em 16/11/2026:** 146, como o RAAS3 grava (D10) | `layout_overrides.raas."01".tamanho_total` |
 | 8 | Campo de controle | Nunca validado em arquivo real com várias ações por paciente | Aceito em 16/11 com dados fictícios (várias ações por paciente) | Ajuste em `core/controle.py` |
-| 9 | Autorização em branco | O layout marca como obrigatório | Aceito em 16/11; a confirmar com a FMS | `layout_overrides.raas."15"` |
-| 10 | Campo de origem `EXT` | Os reais usam `RAS` na linha 15 | A confirmar com a FMS | `raas.org_linha_15` e `raas.org_linha_16` |
-| 11 | Origem do paciente `01` | O PEC não registra | A confirmar com a FMS | `raas.origem_padrao` |
-| 12 | Motivo de saída | Deduzido do destino do paciente | A confirmar com a FMS | `raas.motivo_saida_por_destino` |
-| 13 | Local `C` em ação fora do CAPS | Decisão local, inclusive para atendimento domiciliar | A confirmar com a FMS | `raas.local_padrao` |
+| 9 | Autorização em branco | O layout marca como obrigatório | Aceito em 16/11 | `layout_overrides.raas."15"` |
+| 10 | Campo de origem `EXT` | Os reais usam `RAS` na linha 15 | Decisão de projeto | `raas.org_linha_15` e `raas.org_linha_16` |
+| 11 | Origem do paciente `01` | O PEC não registra | Decisão de projeto | `raas.origem_padrao` |
+| 12 | Motivo de saída | Deduzido do destino do paciente | Decisão de projeto | `raas.motivo_saida_por_destino` |
+| 13 | Local `C` em ação fora do CAPS | Decisão local, inclusive para atendimento domiciliar | Decisão de projeto | `raas.local_padrao` |
 | 14 | Data de alta ou óbito com 8 posições | O PDF escreve "AAMMDD" | Não testado: os 3 pacientes fictícios com alta, encaminhamento e óbito ainda não foram importados | Ajuste no código |
 | 15 | "Sem CPF" no paciente só com CNS | O RAAS3 marcou `S`; o arquivo traz `N` | Observado em 27/11, numa importação antiga | Avaliar a regra de `ras_pct_sem_cpf_rgc` |
 
@@ -73,4 +73,4 @@ Caminhos de código relativos a `src/pec_bpa_raas/`.
 | 16/11/2026 | 11/2026 (fictícia) | BPA-Mag 05.00 | Sim | — | — |
 | 27/11/2026 | 11/2026 (fictícia) | BPA-Mag 05.00 | Importa; exportação só com o cabeçalho | Possível falta do kit 202611a no BPA-Mag; aguardando relatório de consistência | — |
 
-Depois de cada ajuste, gerar de novo e repetir a importação. Marcar em [pendencias_fms.md](../pendencias_fms.md) o que ficou confirmado.
+Depois de cada ajuste, gerar de novo e repetir a importação. Registrar em [decisoes.md](../decisoes.md) o que mudar.

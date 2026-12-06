@@ -105,7 +105,7 @@ rem corrija no PEC o que o relatório apontar e repita; depois, sem --validar-ap
 2. Importe **um arquivo de cada vez**.
 3. No BPA-Mag, rode a **consistência** antes de exportar: registro com crítica não é exportado.
 4. Guarde a mensagem do programa oficial, **sem dados de pacientes**.
-5. Registre o resultado na tabela de [teste_importacao.md](../../docs/operacao/teste_importacao.md#registro-do-resultado) e marque em [pendencias_fms.md](../../docs/pendencias_fms.md) o que ficou confirmado.
+5. Registre o resultado na tabela de [teste_importacao.md](../../docs/operacao/teste_importacao.md#registro-do-resultado) e registre em [decisoes.md](../../docs/decisoes.md) o que ficou confirmado.
 
 **Sem o PEC real:** use o cenário de importação do banco simulado (`python tools/popula_banco_ficticio.py --importacao caps_ad`), que gera um BPA de 11/2026 e uma RAAS de 10/2026 com o CNES real e pessoas inventadas. **Depois do teste, tire os pacientes fictícios da base do programa oficial antes de exportar qualquer produção real, e nunca envie esses arquivos à FMS.**
 

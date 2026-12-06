@@ -28,7 +28,7 @@ O que três semanas de testes de importação, decisões e incidentes ensinaram.
 
 **O que aconteceu:** origem do paciente, destino, caráter do atendimento, autorização e uso de drogas não têm coluna direta no PEC.
 
-**Hoje:** cada um tem uma regra explícita ou um valor de configuração, com decisão datada em [docs/decisoes.md](../../docs/decisoes.md) e, quando cabe, uma pergunta à FMS. Nunca um valor chutado.
+**Hoje:** cada um tem uma regra explícita ou um valor de configuração, com decisão datada em [docs/decisoes.md](../../docs/decisoes.md). Nunca um valor chutado.
 
 ### 5. Lista externa não substitui a tabela oficial
 

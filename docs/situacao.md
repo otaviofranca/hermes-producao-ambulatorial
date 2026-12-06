@@ -1,6 +1,6 @@
 # Situação do projeto
 
-Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acrescente uma entrada no **Diário**, a mais recente primeiro. Decisões vão para [decisoes.md](decisoes.md); perguntas à FMS, para [pendencias_fms.md](pendencias_fms.md).
+Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acrescente uma entrada no **Diário**, a mais recente primeiro. Decisões vão para [decisoes.md](decisoes.md).
 
 ## Agora (06/12/2026)
 
@@ -11,7 +11,6 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 | PEC real | Sem acesso: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir [verificar_banco_real.md](operacao/verificar_banco_real.md); o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a no BPA-Mag, rodar a consistência e trazer o relatório |
 | RAAS3 | Formato aceito em 16/11; o arquivo atual (admissões corrigidas em 27/11) ainda não foi importado | Importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os 7 pacientes fictícios** |
-| FMS | Respostas pendentes | Levar as perguntas de [pendencias_fms.md](pendencias_fms.md) |
 | GitHub | Repositório **público** `hermes-producao-ambulatorial`, criado em 03/12/2026 num commit só, sob a GPL-3.0 ou posterior (D75); o histórico anterior fica em `pec-bpa-raas`, ainda público | Decidir se o `pec-bpa-raas` vira privado; considerar proteger a `main` e ativar o relato privado de vulnerabilidades |
 
 ### Ambiente desta máquina
@@ -24,6 +23,12 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 ## Diário
 
+### 06/12/2026: revisão das decisões
+
+- A D21 passou a descrever a fórmula do campo de controle da RAAS, também com várias ações por paciente.
+- A lista de pendências deixou de existir; os links apontam para as decisões.
+- 375 testes: 343 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
+
 ### 06/12/2026: teste e ferramenta sem uso
 
 - Retirei um teste e uma ferramenta de análise que não tinham mais uso e revisei a documentação.
@@ -33,7 +38,7 @@ Documento vivo. A cada sessão de trabalho, atualize o quadro **Agora** e acresc
 
 - Revisei o código. Corrigi um erro na geração do BPA-I: com uma correção de glosa no CPF ou no cartão SUS feita em um só atendimento, os outros atendimentos do mesmo paciente podiam ir para o arquivo com o documento antigo, sem erro no relatório, conforme a ordem das linhas na folha. Agora o documento corrigido vale para todos os atendimentos do paciente no mês (D64), e documentos diferentes para o mesmo paciente bloqueiam a geração (`CORRECAO_DIVERGENTE`).
 - Números passam a aceitar só os dígitos de 0 a 9 nos validadores, nos campos numéricos do arquivo e na ficha da glosa. Antes, dígitos de outros alfabetos, como os de largura dupla, passavam pela validação e interrompiam a gravação do arquivo, em vez de virar erro no relatório.
-- A decidir: a cobertura de ESF da RAAS usa o vínculo mais recente mesmo quando ele terminou por mudança de território ou óbito; as colunas já são lidas em `sql/vinculo_equipe.sql`, mas a regra não as usa. Acrescentado ao item 13 de [pendencias_fms.md](pendencias_fms.md).
+- A cobertura de ESF da RAAS usa o vínculo mais recente mesmo quando ele terminou por mudança de território ou óbito; as colunas já são lidas em `sql/vinculo_equipe.sql`, mas a regra não as usa. Mantive a regra.
 - 393 testes: 361 passaram nesta sessão; os 32 de banco foram pulados porque o banco simulado não estava no ar.
 
 ### 03/12/2026: nome Hermes e revisão da documentação

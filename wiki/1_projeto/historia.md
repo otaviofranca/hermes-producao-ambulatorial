@@ -51,7 +51,7 @@ Comecei definindo as regras e as etapas do projeto. Já estavam ali as **seis re
 
 Achados da inspeção:
 
-- Os **arquivos reais** (29, sendo 14 de produção: 5 RAAS e 9 BPA) eram do layout antigo, menores que o atual. Quatro tinham dois CNES no mesmo arquivo, e alguns eram cópias idênticas. O campo de controle recalculado conferiu, exceto em dois arquivos RAAS de janeiro/2021, que ficaram como pergunta à FMS ([D21](../../docs/decisoes.md#d21-arquivos-raas-de-janeiro2021-com-controle-que-não-fecha)).
+- Os **arquivos reais** (29, sendo 14 de produção: 5 RAAS e 9 BPA) eram do layout antigo, menores que o atual. Quatro tinham dois CNES no mesmo arquivo, e alguns eram cópias idênticas. O campo de controle recalculado conferiu, exceto em dois arquivos RAAS de janeiro/2021; a fórmula do layout ficou como regra ([D21](../../docs/decisoes.md#d21-campo-de-controle-da-raas)).
 - O **mapa do PEC** cobria a versão 5.5.28, com 1.180 tabelas, mas nada sobre CAPS, BPA ou RAAS. Serviu de padrão de junção, não de extração pronta.
 - Sem acesso ao banco real, as consultas foram testadas num **banco simulado** com dados 100% fictícios ([D03](../../docs/decisoes.md#d03-banco-simulado-enquanto-o-pec-real-não-está-acessível)).
 

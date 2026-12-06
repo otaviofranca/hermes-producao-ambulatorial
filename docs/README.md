@@ -12,7 +12,6 @@ A [wiki do projeto](../wiki/README.md) conta a história, explica o contexto do 
 | Configurar uma unidade | [operacao/configuracao.md](operacao/configuracao.md) |
 | Trocar o banco simulado pelo PEC real | [operacao/verificar_banco_real.md](operacao/verificar_banco_real.md) |
 | Testar a importação no BPA-Mag e no RAAS3 | [operacao/teste_importacao.md](operacao/teste_importacao.md) |
-| Saber o que falta confirmar com a FMS | [pendencias_fms.md](pendencias_fms.md) |
 
 ## Para quem acompanha o projeto
 
@@ -55,7 +54,7 @@ Documentos de referência que não mudam mais:
 
 - Tudo em português; datas no formato DD/MM/AAAA.
 - Caminhos de código citados como `core/...`, `sql/...` ou `raas/...` são relativos a `src/pec_bpa_raas/`.
-- **Documentos vivos**, atualizados a cada mudança: [situacao.md](situacao.md), [decisoes.md](decisoes.md), [pendencias_fms.md](pendencias_fms.md) e o [CHANGELOG](../CHANGELOG.md).
+- **Documentos vivos**, atualizados a cada mudança: [situacao.md](situacao.md), [decisoes.md](decisoes.md) e o [CHANGELOG](../CHANGELOG.md).
 - **Documentos gerados**, que não se editam à mão: [especificacao/procedimentos_caps.md](especificacao/procedimentos_caps.md) (`tools/gera_doc_procedimentos.py`). Os YAML de `src/pec_bpa_raas/layouts/` são gerados das tabelas de `especificacao/layout_*.md` (`tools/gera_specs.py`).
 - Nenhum documento contém dado de paciente; análises de arquivos reais trazem só estrutura e contagens.
 - Dicionário de dados para a chefia, fora do repositório: documento no Claude Docs (D72).

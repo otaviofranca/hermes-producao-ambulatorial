@@ -43,7 +43,6 @@ O que conferir antes de aprovar uma mudança. Os itens das regras inegociáveis 
 
 - [ ] [CHANGELOG.md](../../CHANGELOG.md) em "Não lançado", se a mudança é visível.
 - [ ] [docs/situacao.md](../../docs/situacao.md), quadro "Agora" e diário.
-- [ ] [docs/pendencias_fms.md](../../docs/pendencias_fms.md), se surgiu pergunta à FMS.
 - [ ] Documento de operação ou de especificação afetado.
 - [ ] Páginas da wiki afetadas; `python tools/gera_navegacao_wiki.py` se a lista ou os títulos das páginas mudaram.
 - [ ] Dicionário de dados da chefia, se uma regra de preenchimento mudou (D72).

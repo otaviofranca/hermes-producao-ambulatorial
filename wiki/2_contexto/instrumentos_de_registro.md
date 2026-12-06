@@ -38,7 +38,7 @@ Quando o SIGTAP aceita os dois BPA, vale **um só instrumento por procedimento n
 
 - Uma linha por folha, procedimento, CBO e idade, com a **quantidade** de ações.
 - Não identifica o paciente.
-- **Contagem** ([D54](../../docs/decisoes.md#d54-contagem-no-bpa-c)): ação institucional conta 1 por atividade; matriciamento conta 1 por usuário. A regra vem de um guia de saúde mental de outra capital, e não de norma nacional, e está entre as confirmações pedidas à FMS.
+- **Contagem** ([D54](../../docs/decisoes.md#d54-contagem-no-bpa-c)): ação institucional conta 1 por atividade; matriciamento conta 1 por usuário. A regra vem de um guia de saúde mental de outra capital, e não de norma nacional.
 - No CAPS AD II: articulação de redes, fortalecimento do protagonismo de usuários e familiares, matriciamento da Atenção Básica e da urgência, redução de danos, acompanhamento de residência terapêutica e apoio a serviço residencial transitório.
 
 ### BPA-I: individualizado

@@ -129,7 +129,7 @@ As escolhas estruturais do sistema, no formato de registro de decisão de arquit
 
 **Decisão.** Não alterar o arquivo para contornar erro de programa oficial, não mexer na base deles e não reproduzir o código interno das posições reservadas: arquivo de sistema externo deixa em branco e se identifica como `EXT`.
 
-**Consequências.** Problemas de versão dos programas são resolvidos neles. A origem `EXT` está entre as confirmações pedidas à FMS.
+**Consequências.** Problemas de versão dos programas são resolvidos neles.
 
 ## Como registrar uma decisão nova
 

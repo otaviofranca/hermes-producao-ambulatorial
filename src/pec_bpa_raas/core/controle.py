@@ -14,7 +14,7 @@ def controle_raas(acoes, pacientes):
     """`acoes`: (procedimento, quantidade) das linhas 16. `pacientes`: (CNES, CNS) das linhas 15.
 
     Paciente identificado só por CPF tem o CNS zerado e soma 0 nessa parcela.
-    Confirmada em arquivo real apenas com uma ação por paciente: ver docs/pendencias_fms.md.
+    Fórmula do layout, também com várias ações por paciente (D21).
     """
     soma_acoes = sum(int(proc) + int(qtd) for proc, qtd in acoes)
     soma_pacientes = sum(int(cnes) + int(cns) for cnes, cns in pacientes)

@@ -118,7 +118,7 @@ Detalhes em [Testes automatizados](../7_desenvolvimento/testes_automatizados.md)
 
 | Pasta | Conteúdo |
 |---|---|
-| (raiz) | `README.md` (índice), `requisitos.md`, `arquitetura.md`, `decisoes.md`, `situacao.md`, `pendencias_fms.md` |
+| (raiz) | `README.md` (índice), `requisitos.md`, `arquitetura.md`, `decisoes.md`, `situacao.md` |
 | `operacao/` | `uso.md`, `configuracao.md`, `verificar_banco_real.md`, `teste_importacao.md`, `banco_simulado.md` |
 | `especificacao/` | `layout_bpa.md`, `layout_raas.md`, `mapeamento_bpa.md`, `mapeamento_raas.md`, `procedimentos_caps.md` |
 | `oficiais/` | PDFs oficiais do DATASUS e o texto extraído deles |

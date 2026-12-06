@@ -44,13 +44,13 @@ procedimentos_permitidos:
 bpa:
   versao_sistema: "05.00"
   versao_bdsia: "auto"  # Só aparece no RELEXP.PRN: última revisão publicada para a competência.
-  org: "EXT"  # Pendente de confirmação da FMS.
+  org: "EXT"  # Sistema externo (D12).
   instrumento_quando_ambos: "I"
   # Aceitam BPA-C e BPA-I no SIGTAP; a lista do serviço usa BPA-C.
   instrumento_por_procedimento: {"0301080313": "C", "0301080321": "C"}
-  # Matriciamento conta 1 por usuário (guia da SMS de Porto Alegre, 2024; confirmar com a FMS).
+  # Matriciamento conta 1 por usuário (guia da SMS de Porto Alegre, 2024).
   contagem_por_usuario: ["0301080305", "0301080399"]
-  carater_padrao: "01"  # Eletivo. O PEC não registra; confirmar com a FMS.
+  carater_padrao: "01"  # Eletivo. O PEC não registra.
   servico_classificacao_preferida: [["115", "002"]]
   nacionalidade_padrao: "010"  # Brasileira para todos: decisão do responsável.
   preenche_ine: false  # CAPS não pertence à Atenção Primária: campo em branco.
@@ -58,10 +58,10 @@ bpa:
 raas:
   versao_sistema: "03.01"
   versao_bdsia: "auto"  # Última revisão publicada pelo DATASUS para a competência.
-  org_linha_15: "EXT"  # Pendente de confirmação da FMS.
-  org_linha_16: "EXT"  # Decisão do responsável; pendente de confirmação da FMS.
+  org_linha_15: "EXT"  # Sistema externo (D12).
+  org_linha_16: "EXT"  # Sistema externo (D12).
   origem_padrao: "01"  # Demanda espontânea: decisão do responsável; o PEC não tem 02 a 06.
-  # Códigos das Portarias SAS 719/2007 e 384/2010, em 2 posições. Confirmar com a FMS.
+  # Códigos das Portarias SAS 719/2007 e 384/2010, em 2 posições.
   motivo_saida_por_destino: {"00": "21", "01": "31", "03": "18", "04": "41"}
   classificacao_preferida: "002"  # Atendimento psicossocial (SIGTAP, serviço 115).
   local_padrao: "C"  # Sempre CAPS: decisão do responsável.

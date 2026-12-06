@@ -10,7 +10,7 @@ O sistema toca pessoas diferentes, com objetivos diferentes. As personas abaixo 
 | Profissional de saúde do CAPS | Não diretamente | Saber registrar no PEC de forma que a produção saia certa | [Do atendimento ao faturamento](../2_contexto/do_atendimento_ao_faturamento.md) |
 | Faturamento da FMS | Recebe os arquivos | Arquivos aceitos pelos sistemas oficiais; poder informar glosas | [Instrumentos de registro](../2_contexto/instrumentos_de_registro.md) |
 | TI da FMS | Libera o acesso | Acesso seguro, somente leitura, ao banco do PEC | [Configuração de banco de dados](../3_instalacao/banco_de_dados.md) |
-| Gestão do CAPS e da FMS | Acompanha | Entender as regras e decidir as pendências | [Regras de negócio](../5_tecnico/regras_de_negocio.md) |
+| Gestão do CAPS e da FMS | Acompanha | Entender as regras e as decisões | [Regras de negócio](../5_tecnico/regras_de_negocio.md) |
 | Quem mantém o código | Desenvolve | Regras claras, testes e documentação | [Guia de contribuição](../7_desenvolvimento/guia_de_contribuicao.md) |
 | Outra unidade interessada | Futuro usuário | Saber se o sistema serve e como configurar | [Configuração da unidade](../3_instalacao/configuracao_da_unidade.md) |
 | Paciente | Titular dos dados | Proteção dos dados e cuidado registrado corretamente | [Segurança e autenticação](../5_tecnico/seguranca.md) |
@@ -54,7 +54,7 @@ Os códigos que apontam cada problema estão em [Relatório de validação](../4
 **Objetivos:** receber arquivos que os sistemas oficiais aceitam e informar com clareza as glosas.
 
 **Relação com o projeto**
-- Algumas regras dependem da confirmação da FMS: origem `EXT`, autorização em branco, INE em branco, origem do paciente, destino, motivo de saída, local da ação, CID principal e outras ([pendências](../../docs/pendencias_fms.md)).
+- As regras de preenchimento estão decididas: origem `EXT`, autorização em branco, INE em branco, origem do paciente, destino, motivo de saída, local da ação, CID principal e outras ([decisões](../../docs/decisoes.md)).
 - Um erro reprova o arquivo inteiro: depois da correção, a unidade reenvia toda a produção do mês ([D60](../../docs/decisoes.md#d60-como-a-glosa-funciona)).
 
 ## TI da FMS

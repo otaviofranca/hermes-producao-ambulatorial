@@ -48,7 +48,6 @@ Import-Csv saida\caps_ad\202610\relatorio_raas.txt -Delimiter ';' -Encoding UTF8
 | CI | Aba Actions do GitHub e o selo no README | A cada pull request |
 | Atualizações de dependências | Pedidos do Dependabot | Mensal |
 | Alertas de vulnerabilidade | Settings > Code security > Dependabot alerts, se ativados | Quando houver |
-| Pendências com a FMS | [docs/pendencias_fms.md](../../docs/pendencias_fms.md) | A cada resposta |
 | Situação do projeto | [docs/situacao.md](../../docs/situacao.md) | A cada sessão de trabalho |
 
 ## Desempenho

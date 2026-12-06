@@ -2,7 +2,7 @@
 
 As decisões que tomei e as escolhas de projeto, com data, situação e onde estão no código ou na configuração. Antes de mudar uma regra, leia a decisão correspondente. Para mudar uma decisão, registre a nova com data e marque a antiga como substituída: nada é apagado.
 
-**Situação:** *em vigor*; *em vigor, a confirmar com a FMS* (ver [pendencias_fms.md](pendencias_fms.md)); *substituída* (aponta a nova).
+**Situação:** *em vigor*; *pendente* (ainda não feita); *substituída* (aponta a nova).
 
 **Datas:** "até 11/11/2026" indica decisão já registrada no primeiro envio ao GitHub (commit `f48b665`), sem data exata.
 
@@ -96,17 +96,17 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - **Onde:** `config/caps_ad.yml`.
 
 ### D12. Origem `EXT` e versão própria no cabeçalho
-- **Data:** até 11/11/2026 (linha 16 da RAAS); estendida em 16/11/2026. **Situação:** em vigor, a confirmar com a FMS (itens 4 e 5).
+- **Data:** até 11/11/2026 (linha 16 da RAAS); estendida em 16/11/2026. **Situação:** em vigor.
 - O campo de origem do registro é `EXT` (sistema externo) no BPA e nas linhas 15 e 16 da RAAS. O código interno que BPA-Mag e RAAS3 gravam nas posições reservadas não é reproduzido: arquivo de sistema externo deixa em branco, como manda o layout.
 - **Onde:** `config/caps_ad.yml` (`bpa.org`, `raas.org_linha_15`, `raas.org_linha_16`).
 
 ### D13. Autorização da RAAS em branco no CAPS
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 1).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - CAPS não emite autorização: `ras_autorizacao` deixa de ser obrigatório na unidade. Ação com atributo 036 no SIGTAP (residência terapêutica, comunidade terapêutica, unidade de acolhimento) é erro bloqueante `AUTORIZACAO_OBRIGATORIA`, porque o PEC não guarda o número.
 - **Onde:** `config/caps_ad.yml` (`layout_overrides.raas."15"`), `raas/gerador.py`.
 
 ### D14. INE no BPA-I só na Atenção Primária
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 2).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - `bpa.preenche_ine: true` na Atenção Primária (obrigatório, de `tb_dim_equipe.nu_ine`); `false` fora dela, como no CAPS (em branco e não exigido).
 - **Onde:** `config/<unidade>.yml`, `bpa/__main__.py` (`ajustes_da_unidade`).
 
@@ -140,20 +140,20 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - O sistema grava o arquivo mesmo sem atendimentos (só cabeçalho), mas a tela avisa antes de gerar que o arquivo sairia só com o cabeçalho.
 - **Onde:** `interface/web/app.js`.
 
-### D21. Arquivos RAAS de janeiro/2021 com controle que não fecha
-- **Data:** até 11/11/2026. **Situação:** a confirmar com a FMS (item 3).
-- Dois arquivos reais antigos não batem com a fórmula pública; ficam fora da conferência automática até a FMS esclarecer.
-- **Onde:** [analise_referencia_real.md](historico/analise_referencia_real.md); não há conferência automática.
+### D21. Campo de controle da RAAS
+- **Data:** até 11/11/2026. **Situação:** em vigor.
+- Fórmula do layout: soma de código do procedimento e quantidade das linhas 16, mais CNES e CNS das linhas 15, módulo 1111, mais 1111. Vale também com várias ações por paciente; paciente identificado só por CPF soma 0 na parcela do CNS (D19).
+- **Onde:** `core/controle.py` (`controle_raas`).
 
 ## Preenchimento dos dados do paciente
 
 ### D30. A unidade não digita dados por paciente
 - **Data:** até 11/11/2026; complemento confirmado em 27/11/2026. **Situação:** em vigor.
-- Sem CSV complementar: tudo que é por paciente vem do PEC, direto ou por regra explícita (status REGRA em [mapeamento_raas.md](especificacao/mapeamento_raas.md)), sujeita à aprovação da FMS. **Única exceção:** CNS ou CPF de paciente sem nenhum dos dois no PEC, digitado na ficha da tela e guardado em `dados/complementos/<cnes>.json` (fora do Git). Vale em todos os meses, e o PEC sempre tem prioridade.
+- Sem CSV complementar: tudo que é por paciente vem do PEC, direto ou por regra explícita (status REGRA em [mapeamento_raas.md](especificacao/mapeamento_raas.md)). **Única exceção:** CNS ou CPF de paciente sem nenhum dos dois no PEC, digitado na ficha da tela e guardado em `dados/complementos/<cnes>.json` (fora do Git). Vale em todos os meses, e o PEC sempre tem prioridade.
 - **Onde:** `core/complementos.py`.
 
 ### D31. Identificação do paciente: CPF primeiro
-- **Data:** até 11/11/2026. **Situação:** em vigor (minha decisão), a confirmar com a FMS (item 18).
+- **Data:** até 11/11/2026. **Situação:** em vigor (minha decisão).
 - CPF válido primeiro; sem ele, CNS válido; nunca os dois no mesmo registro (RAAS e BPA-I). CPF inválido com CNS válido vira aviso e o CNS é usado.
 - **Onde:** `core/producao.py` (`identifica`).
 
@@ -162,12 +162,12 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - Sem CNS e sem CPF, a RAAS e o BPA-I não são gerados (`SEM_DOCUMENTO`), até o PEC ser corrigido ou o número ser digitado na ficha (D30).
 
 ### D33. CID principal da RAAS
-- **Data:** até 11/11/2026; mantido na revisão de 16/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 15).
+- **Data:** até 11/11/2026; mantido na revisão de 16/11/2026. **Situação:** em vigor.
 - O mais recente do mês entre os aceitos pelo SIGTAP para os procedimentos do paciente. Sem CID no mês (quem foi só a grupos, por exemplo), o mais recente do paciente na unidade, com aviso `CID_DO_HISTORICO`; sem CID também no histórico, bloqueia.
 - **Onde:** `raas/gerador.py`.
 
 ### D34. Origem do paciente: demanda espontânea
-- **Data:** até 11/11/2026; confirmado em 27/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 7a).
+- **Data:** até 11/11/2026; confirmado em 27/11/2026. **Situação:** em vigor.
 - `01` para todos, inclusive nas fichas de glosa, onde o campo fica travado. O PEC não permite informar 02 a 06.
 - **Onde:** `config/caps_ad.yml` (`raas.origem_padrao`), `interface/ficha.py`.
 
@@ -186,17 +186,17 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - **Onde:** `raas/regras.py` (`tipos_de_droga`).
 
 ### D38. Destino: permanência para todos
-- **Data:** 16/11/2026; confirmado em 27/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 7c).
+- **Data:** 16/11/2026; confirmado em 27/11/2026. **Situação:** em vigor.
 - Todos saem como permanência (`00`), mesmo com alta ou encaminhamento: as condutas do PEC não são lidas (`raas.destino_pelas_condutas: false`). Só o óbito do cadastro muda o destino (`04`), automaticamente. A ficha de glosa continua permitindo mudar o destino.
 - **Onde:** `raas/regras.py` (`destino`), `config/caps_ad.yml`.
 
 ### D39. Motivo de saída pelo destino
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 7b).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - Permanência 21, outro CAPS 31, alta 18, óbito 41 (Portarias 719/2007 e 384/2010). `motivo_saida_por_destino` não tem o destino `02` (Atenção Básica): ao escolher esse destino na ficha de glosa, o motivo precisa ser informado.
 - **Onde:** `config/caps_ad.yml` (`raas.motivo_saida_por_destino`), `interface/glosas_tela.py`.
 
 ### D40. Local da ação sempre no CAPS
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 14).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - Sempre `C`, inclusive em atendimento domiciliar e promoção de contratualidade no território.
 - **Onde:** `config/caps_ad.yml` (`raas.local_padrao`).
 
@@ -207,7 +207,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 ## Procedimentos e instrumentos
 
 ### D50. Foco inicial no CAPS AD II
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 8a).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - CAPS AD II Dr. Clidenor, Teresina (CNES 3788032), só com os 18 procedimentos de `procedimentos_permitidos`. O que estiver fora da lista não entra no arquivo e vira aviso. Terceiro turno e acolhimento noturno ficam de fora (são de CAPS III).
 - **Onde:** `config/caps_ad.yml`, `core/producao.py` (`restringe_procedimentos`).
 
@@ -227,12 +227,12 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - Procedimentos complementares (consultas 03.01.01, medicação, aferição, testes) só entram se eu confirmar que o CAPS os realiza.
 
 ### D53. Um instrumento por procedimento na competência
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (itens 8 e 10b).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - Quando o SIGTAP aceita BPA-C e BPA-I, vale um só por procedimento na competência: padrão BPA-I (`bpa.instrumento_quando_ambos: I`), com exceções por código em `bpa.instrumento_por_procedimento`. BPA-C e BPA-I saem no mesmo arquivo PA. Atividade sem participantes identificados não entra no BPA-I e gera aviso.
 - **Onde:** `bpa/regras.py`, `config/caps_ad.yml`.
 
 ### D54. Contagem no BPA-C
-- **Data:** até 11/11/2026. **Situação:** em vigor, a confirmar com a FMS (item 10a).
+- **Data:** até 11/11/2026. **Situação:** em vigor.
 - Ação institucional conta 1 por atividade; matriciamento (`bpa.contagem_por_usuario`), 1 por usuário. Regra do guia de saúde mental da SMS de Porto Alegre (2024), não de norma nacional.
 - **Onde:** `bpa/regras.py` (`conta_por_atividade`).
 
@@ -248,7 +248,7 @@ As decisões que tomei e as escolhas de projeto, com data, situação e onde est
 - A geração é bloqueada se o PEC passar a ter outro valor no campo corrigido (`CORRECAO_DESATUALIZADA`) ou se o registro sumir da produção (`CORRECAO_NAO_APLICADA`), até a glosa ser conferida ou removida. O valor corrigido passa pelas mesmas validações. Correção de documento que existe no PEC vale só para o mês da glosa.
 
 ### D62. Fichas no formato dos formulários oficiais
-- **Data:** 27/11/2026. **Situação:** em vigor; uma divergência a confirmar com o faturamento.
+- **Data:** 27/11/2026. **Situação:** em vigor.
 - Fichas da RAAS (2 páginas), do BPA-I e do BPA-C como os formulários oficiais, com todos os campos do layout. O que o formulário não tem (CPF, e-mail, bairro na RAAS etc.) fica num quadro à parte. Divergência: o formulário da RAAS diz "Hospital Geral" na origem 05, e o layout de 08/2026 diz "Hospital Dia"; a ficha usa o layout.
 - **Onde:** `interface/web/glosas.js`, `interface/ficha.py`.
 

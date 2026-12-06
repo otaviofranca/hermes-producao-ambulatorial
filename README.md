@@ -116,7 +116,7 @@ Rotina mensal passo a passo e o que fazer com cada código do relatório: [manua
 | Para quem | Comece por |
 |---|---|
 | Gera a produção | [Manual de uso](docs/operacao/uso.md) · [Configurar uma unidade](docs/operacao/configuracao.md) · [Testar a importação](docs/operacao/teste_importacao.md) |
-| Acompanha o projeto | [Situação e próximos passos](docs/situacao.md) · [Decisões](docs/decisoes.md) · [Pendências com a FMS](docs/pendencias_fms.md) · [Mudanças por versão](CHANGELOG.md) |
+| Acompanha o projeto | [Situação e próximos passos](docs/situacao.md) · [Decisões](docs/decisoes.md) · [Mudanças por versão](CHANGELOG.md) |
 | Cuida do acesso ao banco | [Verificar o banco real](docs/operacao/verificar_banco_real.md) · [Segurança e LGPD](SECURITY.md) |
 | Desenvolve | [Como contribuir](CONTRIBUTING.md) · [Arquitetura](docs/arquitetura.md) · [Requisitos](docs/requisitos.md) · Layouts da [RAAS](docs/especificacao/layout_raas.md) e do [BPA](docs/especificacao/layout_bpa.md) |
 

@@ -1,7 +1,6 @@
 """Regras explícitas para campos da RAAS sem coluna direta no PEC.
 
-Documentadas em docs/especificacao/mapeamento_raas.md (status REGRA) e em docs/decisoes.md,
-sujeitas à aprovação da FMS.
+Documentadas em docs/especificacao/mapeamento_raas.md (status REGRA) e em docs/decisoes.md.
 """
 PERMANENCIA, OUTRO_CAPS, ALTA, OBITO = "00", "01", "03", "04"
 OUTRAS_DROGAS_CID = {"F11", "F12", "F13", "F15", "F16", "F18", "F19"}

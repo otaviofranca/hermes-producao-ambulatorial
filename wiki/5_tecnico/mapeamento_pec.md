@@ -15,9 +15,8 @@ Todo campo do layout tem um status, que diz de onde ele vem:
 | `CALC` | Calculado pelo sistema | Campo de controle, folhas, sequências, quantidades do BPA-C |
 | `CONFIG` | Configuração da unidade | CNES, CNPJ, órgão, destino, versão do sistema, caráter, nacionalidade |
 | `SIGTAP` | Tabela oficial da competência | Instrumento, serviço e classificação, compatibilidades |
-| `REGRA` | **Sem coluna direta no PEC**: deduzido de outros dados por regra explícita, com aprovação pedida à FMS | Origem, destino, motivo de saída, drogas, cobertura de ESF, início da validade |
+| `REGRA` | **Sem coluna direta no PEC**: deduzido de outros dados por regra explícita | Origem, destino, motivo de saída, drogas, cobertura de ESF, início da validade |
 | `VAZIO` | Em branco: o layout permite e não há fonte | Prontuário, autorização no CAPS |
-| `PENDENTE` | Depende de resposta da FMS | Itens de [pendencias_fms.md](../../docs/pendencias_fms.md) |
 
 Não há digitação por paciente, exceto o CNS ou o CPF de quem não tem nenhum dos dois no PEC ([D30](../../docs/decisoes.md#d30-a-unidade-não-digita-dados-por-paciente)).
 
