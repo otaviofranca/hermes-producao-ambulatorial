@@ -44,7 +44,6 @@ Para os testes de banco, suba o banco simulado ([Configuração via Docker](../3
 |---|---|
 | É visível para quem usa | [CHANGELOG.md](../../CHANGELOG.md), em "Não lançado" |
 | Muda ou cria uma regra | [docs/decisoes.md](../../docs/decisoes.md), com data; o mapeamento em `docs/especificacao/`; o dicionário de dados da chefia (D72); as [Regras de negócio](../5_tecnico/regras_de_negocio.md) |
-| Gera uma pergunta para a FMS | [docs/pendencias_fms.md](../../docs/pendencias_fms.md) |
 | Encerra uma sessão de trabalho | [docs/situacao.md](../../docs/situacao.md): quadro "Agora" e uma entrada no diário |
 | Afeta o uso, a operação ou a especificação | O documento de `docs/operacao/` ou `docs/especificacao/` correspondente |
 | Afeta o que a wiki descreve | A página da wiki correspondente (abaixo) |

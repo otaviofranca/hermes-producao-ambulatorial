@@ -61,8 +61,8 @@ A validação da RAAS é fraca: no arquivo de fevereiro cada `15` tem exatamente
 | D8 | Filler do cabeçalho RAAS | Preencher com zero | Reais com brancos | Seguir o PDF atual |
 | D9 | `ras_org` na linha 16 | Obrigatório, RAS ou EXT | Reais em branco; na `15`, RAS | **Decisão sua:** RAS ou EXT |
 | D10 | Filler das linhas 15/16 | "Deve conter brancos" | Reais com 4 bytes não ASCII | Seguir o PDF atual |
-| D11 | `ras_autorizacao` | Obrigatório | Em branco nas 128 linhas | **Perguntar à FMS** |
-| D12 | `prd_ine` | Marcado "X" | Em branco nas 1.137 linhas | **Perguntar à FMS** (CAPS tem INE?) |
+| D11 | `ras_autorizacao` | Obrigatório | Em branco nas 128 linhas | Em branco no CAPS (D13) |
+| D12 | `prd_ine` | Marcado "X" | Em branco nas 1.137 linhas | Em branco fora da Atenção Primária (D14) |
 | D13 | CNS ou CPF ausente | RAAS: zeros. BPA: default brancos | Reais sempre com CNS | Regras separadas |
 | D14 | IBGE | RAAS 7 posições, BPA 6 | Real RAAS: 6 dígitos + branco, aceito pelo PDF | Truncar ou completar conforme o layout |
 | D15 | Protótipo | Rejeita quantidade 0 | Reais têm 18 | Manter erro bloqueante, salvo decisão sua |

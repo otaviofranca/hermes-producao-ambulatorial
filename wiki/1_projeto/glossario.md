@@ -80,7 +80,7 @@ Termos do SUS, do PEC e do próprio projeto, em ordem alfabética. Onde o termo 
 
 **esus-mapeamento-sql.** Repositório externo, com Git próprio, que mapeia o esquema do banco do PEC. Ponto de partida das consultas, não verdade absoluta.
 
-**EXT.** Valor do campo de origem do registro para arquivo gerado por sistema externo, adotado no BPA e na RAAS, a confirmar com a FMS ([D12](../../docs/decisoes.md#d12-origem-ext-e-versão-própria-no-cabeçalho)).
+**EXT.** Valor do campo de origem do registro para arquivo gerado por sistema externo, adotado no BPA e na RAAS ([D12](../../docs/decisoes.md#d12-origem-ext-e-versão-própria-no-cabeçalho)).
 
 ## F
 

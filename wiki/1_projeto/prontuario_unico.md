@@ -49,7 +49,7 @@ A experiência com a RAAS e o BPA mostrou que cada instrumento novo traz as mesm
 2. **Dados no PEC.** Cada campo do layout tem coluna no PEC? O que não tiver precisa de regra explícita aprovada, nunca de valor inventado.
 3. **Autorização.** APAC e AIH dependem de números de autorização emitidos pelo gestor. Até onde este projeto verificou, o PEC não guarda número de autorização ([D13](../5_tecnico/regras_de_negocio.md#formato-dos-arquivos)). De onde viria esse número?
 4. **Registro clínico.** O PEC registra o que o instrumento exige, como dados de internação, laudos, procedimentos especiais e órteses, próteses e materiais? Essa é uma pergunta a investigar no PEC instalado, não uma certeza.
-5. **Regras do gestor.** Que decisões a FMS precisa tomar ou confirmar, como foi feito em [pendências com a FMS](../../docs/pendencias_fms.md)?
+5. **Regras do gestor.** Que regras de preenchimento a nova unidade segue, como foi feito nas [decisões](../../docs/decisoes.md)?
 6. **Teste de importação.** O programa oficial aceita o arquivo? Só o teste responde.
 
 ## Contexto nacional

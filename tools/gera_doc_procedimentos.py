@@ -46,7 +46,7 @@ Procedimento sem código SIGTAP vai ao relatório como aviso e não entra em nen
 
 Em BPA-I, atividade coletiva sem participantes identificados não entra no arquivo e gera o aviso `ATIVIDADE_SEM_PARTICIPANTE`. Para não perder a produção, registre os participantes no PEC.
 
-A regra por ação e a exceção do matriciamento vêm do guia de saúde mental da SMS de Porto Alegre (2024), não de norma nacional. Confirmar com a FMS.
+A regra por ação e a exceção do matriciamento vêm do guia de saúde mental da SMS de Porto Alegre (2024), não de norma nacional.
 
 ### Para outra unidade
 

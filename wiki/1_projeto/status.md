@@ -16,7 +16,6 @@ Fotografia de **01/12/2026**, versão 0.4.0. A situação viva, atualizada a cad
 | PEC real | **Sem acesso**: as consultas só rodaram no banco simulado | Pedir à TI da FMS um usuário somente leitura e seguir a verificação; o primeiro item é `co_dim_procedimento_avaliado` |
 | BPA-Mag | O BPA de teste de 11/2026 entra na base, mas a exportação sai só com o cabeçalho | Importar o kit do SIA 202611a, rodar a consistência e trazer o relatório |
 | RAAS3 | Formato aceito em 16/11; o arquivo atual, com as admissões corrigidas em 27/11, ainda não foi importado | Importar o AA de 10/2026. **Antes de exportar para a FMS, tirar da base do RAAS3 os 7 pacientes fictícios** |
-| FMS | Respostas pendentes | Levar as perguntas de [pendências](../../docs/pendencias_fms.md) |
 | GitHub | `main` em dia; organização e README juntados pelos pull requests #1 e #2 | Esta wiki, por pull request |
 
 ## O que já funciona
@@ -39,7 +38,7 @@ Fotografia de **01/12/2026**, versão 0.4.0. A situação viva, atualizada a cad
 | ID | Critério | Situação |
 |---|---|---|
 | CA01 | Arquivos importados sem erro no BPA-Mag 05.00 e no RAAS3 03.01, com a TI da FMS | Formato aceito com dados fictícios; falta o teste com o PEC real |
-| CA02 | Campo de controle recalculado igual ao dos arquivos reais de referência | Confere em todos, exceto os 2 de janeiro/2021 (D21) |
+| CA02 | Campo de controle calculado pela fórmula do layout | Fórmula do layout (D21), conferida nos testes |
 | CA03 | Todos os testes passando na CI | 375 testes, inclusive os de banco no banco simulado |
 | CA04 | Consultas confirmadas no banco real do CAPS | Pendente: sem acesso ao PEC real |
 
@@ -49,22 +48,10 @@ Fotografia de **01/12/2026**, versão 0.4.0. A situação viva, atualizada a cad
 |---|---|---|
 | A coluna `co_dim_procedimento_avaliado` guardar exames, e não procedimentos realizados | Produção com procedimentos que não foram feitos, ou sem os que foram | Primeiro item da verificação do banco real; comando `diagnostico` pronto |
 | O banco real ser diferente do mapa usado nas consultas | Consultas falhando ou trazendo dados errados | Verificação estrutural com `tools/inspeciona_banco.py` antes do uso |
-| A FMS não aceitar uma regra adotada | Glosa ou retrabalho | Regras em configuração, mudam sem alterar código; pendências documentadas |
+| Uma regra adotada gerar glosa | Retrabalho | Regras em configuração, mudam sem alterar código; decisões documentadas |
 | Pacientes fictícios na base do RAAS3 | Envio de dados de teste à FMS | Alerta registrado; remover antes de exportar produção real |
 | Sem internet no fechamento do mês | SIGTAP ou BDSIA desatualizados | O sistema usa o que está salvo e avisa no relatório |
 | BDSIA da competência ainda não publicado | Geração da RAAS bloqueada | Esperar o DATASUS; não contornar (D17) |
-
-## Pendências com a FMS
-
-São perguntas numeradas de 1 a 18, com subitens e algumas já resolvidas, entre respostas necessárias, confirmações de decisões já tomadas e definições. As principais:
-
-- se o RAAS3 aceita a autorização em branco (item 1) e o BPA-Mag aceita o INE em branco (item 2);
-- se os arquivos RAAS de janeiro/2021 foram aceitos pelo SIA (item 3);
-- se a FMS aceita a origem `EXT` (itens 4 e 5), a origem do paciente `01` (7a), o destino permanência para todos (7c) e os motivos de saída (7b);
-- a lista de procedimentos do CAPS AD II (8a), a contagem no BPA-C (10a) e o BPA-C e o BPA-I no mesmo arquivo (10b);
-- o CPF como identificador do paciente (18).
-
-Lista completa em [docs/pendencias_fms.md](../../docs/pendencias_fms.md).
 
 ## Leia também
 

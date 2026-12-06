@@ -14,6 +14,7 @@ Mudanças visíveis do sistema, da mais recente para a mais antiga. Formato base
 
 ### Mudou
 
+- A D21 passa a descrever a fórmula do campo de controle da RAAS, e a lista de pendências deixa de existir.
 - README reescrito: o que o sistema confere antes de gerar, diagrama do fluxo, comandos do terminal numa tabela e documentação organizada por público.
 - Repositório público: problema de segurança passa a ser relatado só direto ao mantenedor, nunca em issue (`SECURITY.md`); a wiki deixa de dizer que o repositório é privado.
 - O sistema passa a se chamar **Hermes - Produção Ambulatorial** no README, na wiki, na ajuda dos comandos (`--help`) e no título da aba da tela; o pacote e os comandos não mudam.

@@ -55,7 +55,7 @@ Só esses procedimentos entram nos arquivos; os demais viram aviso `PROCEDIMENTO
 bpa:
   versao_sistema: "05.00"            # versão do BPA-Mag, no cabeçalho
   versao_bdsia: "auto"               # só aparece no RELEXP.PRN
-  org: "EXT"                         # origem: sistema externo (a confirmar com a FMS)
+  org: "EXT"                         # origem: sistema externo
   instrumento_quando_ambos: "I"      # BPA-I quando o SIGTAP aceita C e I (D53)
   instrumento_por_procedimento: {"0301080313": "C", "0301080321": "C"}
   contagem_por_usuario: ["0301080305", "0301080399"]   # matriciamento: 1 por usuário (D54)

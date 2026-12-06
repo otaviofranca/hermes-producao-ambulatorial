@@ -10,7 +10,7 @@ Onde levar cada assunto. Em todos os canais vale a mesma regra: **nenhum dado de
 | Defeito no sistema ou sugestão de melhoria | Issue no repositório do GitHub, que é público: nunca com dado de paciente, print de tela real ou trecho de arquivo de produção |
 | Mudança no código ou na documentação | Ramo e pull request ([Fluxo de Git](../7_desenvolvimento/fluxo_de_git.md)) |
 | Problema de segurança ou suspeita de dado pessoal exposto | Só direto com o mantenedor, nunca em issue ([SECURITY.md](../../SECURITY.md#como-relatar-um-problema-de-segurança)) |
-| Regra de preenchimento, glosa, aceitação de um campo pela FMS | Faturamento da FMS, com a lista de [pendências](../../docs/pendencias_fms.md) |
+| Glosa informada pela FMS | Faturamento da FMS, com as [decisões](../../docs/decisoes.md) |
 | Acesso ao banco do PEC, versão do PEC, carga noturna | TI da FMS ([Configuração de banco de dados](../3_instalacao/banco_de_dados.md)) |
 | Decisão nova ou mudança de regra | Mantenedor, com registro em [docs/decisoes.md](../../docs/decisoes.md) |
 
@@ -30,7 +30,6 @@ As conversas viram documentos, para que nada dependa da memória de ninguém:
 | O quê | Onde |
 |---|---|
 | Decisões | [docs/decisoes.md](../../docs/decisoes.md) |
-| Perguntas à FMS e respostas | [docs/pendencias_fms.md](../../docs/pendencias_fms.md) |
 | O que aconteceu em cada sessão de trabalho | [docs/situacao.md](../../docs/situacao.md) |
 | Resultados dos testes de importação | [docs/operacao/teste_importacao.md](../../docs/operacao/teste_importacao.md) |
 | Mudanças por versão | [CHANGELOG.md](../../CHANGELOG.md) |

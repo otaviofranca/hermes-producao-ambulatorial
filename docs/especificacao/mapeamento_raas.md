@@ -4,7 +4,7 @@
 
 Caminhos de código (`core/`, `sql/`) são relativos a `src/pec_bpa_raas/`.
 
-Layout: [layout_raas.md](layout_raas.md). Consultas em `sql/`. Pendências: [pendencias_fms.md](../pendencias_fms.md).
+Layout: [layout_raas.md](layout_raas.md). Consultas em `sql/`.
 
 | Status | Significado |
 |---|---|
@@ -13,9 +13,8 @@ Layout: [layout_raas.md](layout_raas.md). Consultas em `sql/`. Pendências: [pen
 | CALC | Calculado pelo sistema |
 | CONFIG | `config/<unidade>.yml` |
 | SIGTAP | Tabela oficial do DATASUS, em `dados/sigtap/AAAAMM.json` (automático, ou `python -m pec_bpa_raas sigtap`) |
-| REGRA | **Sem coluna direta no PEC.** Deduzido de outros dados do PEC por regra explícita. Não há digitação por paciente (decisão de projeto). A regra precisa de aprovação da FMS |
+| REGRA | **Sem coluna direta no PEC.** Deduzido de outros dados do PEC por regra explícita. Não há digitação por paciente (decisão de projeto) |
 | VAZIO | Em branco: o layout permite e não há fonte |
-| PENDENTE | Depende de resposta da FMS |
 
 Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante); CPF válido tem prioridade e zera o CNS (decisão de projeto); sem CPF válido, grava o CNS e zera o CPF. Sem os dois no PEC, vale o número digitado na ficha da aba Glosas (`dados/complementos/`), em todos os meses até o PEC ser preenchido; sem isso, erro bloqueante.
 
@@ -32,7 +31,7 @@ Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` di
 | 7 | cbc-sgl | `sigla` | | CONFIG |
 | 8 | cbc-cgccpf | `cnpj` | Zeros à esquerda | CONFIG |
 | 9 | cbc-dst | `destino_nome` | | CONFIG |
-| 10 | cbc-dst-in | `destino_indicador` | | CONFIG, PENDENTE |
+| 10 | cbc-dst-in | `destino_indicador` | | CONFIG |
 | 11 | cbc-dtger | Data da geração | AAAAMMDD | CALC |
 | 12 | cbc_versao | `raas.versao_sistema` | XX.XX | CONFIG |
 | 13 | Filler | Zeros | | LAYOUT |
@@ -66,18 +65,18 @@ Regras transversais: um paciente por pessoa (mesmo CNS ou CPF em `co_cidadao` di
 | 21 | ras_etnia | N | `tb_etnia.co_etnia_cadsus` | Só com raça 05; indígena sem etnia é erro | MAPA, incerto |
 | 22 | ras_telefone | S | `tb_cidadao.nu_telefone_contato`, depois `_residencial`, depois `_celular` | Dígitos, até 11 | MAPA |
 | 23 | ras_celular | N | `tb_cidadao.nu_telefone_celular` | Dígitos, até 11 | MAPA |
-| 24 | ras_motsaida | S | Sem coluna direta; `raas.motivo_saida_por_destino` | Códigos das Portarias 719/2007 e 384/2010 em 2 posições. Destino 00: 21; 01: 31; 03: 18; 04: 41 | REGRA, PENDENTE |
-| 25 | ras_dtobitoalta | N | `tb_cidadao.dt_obito`; na alta, data do atendimento com `st_conduta_alta_episodio` | AAAAMMDD | MAPA + REGRA, PENDENTE |
+| 24 | ras_motsaida | S | Sem coluna direta; `raas.motivo_saida_por_destino` | Códigos das Portarias 719/2007 e 384/2010 em 2 posições. Destino 00: 21; 01: 31; 03: 18; 04: 41 | REGRA |
+| 25 | ras_dtobitoalta | N | `tb_cidadao.dt_obito`; na alta, data do atendimento com `st_conduta_alta_episodio` | AAAAMMDD | MAPA + REGRA |
 | 26 | pap_cidp | S | `sql/cids_competencia.sql` | CID mais recente entre os aceitos pelo SIGTAP para as ações do paciente. Sem CID no mês, o mais recente do paciente na unidade (`sql/cids_historico.sql`), com aviso; sem nenhum, erro. A regra precisa de validação clínica | MAPA + SIGTAP, incerto |
 | 27–29 | pap_cids1 a 3 | N | `sql/cids_competencia.sql` | Demais CIDs distintos | MAPA, incerto |
 | 30 | ras_cidca | N | Não existe no PEC | | VAZIO |
 | 31 | ras_carate | N | Não existe no PEC; `raas.carater_padrao` = 01 | Eletivo, como gravam os programas oficiais | CONFIG |
-| 32 | ras_origempcn | S | `raas.origem_padrao` = 01 (decisão de projeto) | Demanda espontânea para todos. **O PEC não tem fonte para 02 a 06** | CONFIG, PENDENTE |
+| 32 | ras_origempcn | S | `raas.origem_padrao` = 01 (decisão de projeto) | Demanda espontânea para todos. **O PEC não tem fonte para 02 a 06** | CONFIG |
 | 33 | ras_cobertura_esf | S | `tb_cidadao_vinculacao_equipe.nu_ine` → `tb_equipe.tp_equipe` → `tb_tipo_equipe.sg_tipo_equipe` | S se a equipe vinculada for ESF; senão N | REGRA, incerto |
 | 34 | ras_cnes_esd | N | `tb_cidadao_vinculacao_equipe.nu_cnes` | Só se cobertura = S | MAPA, incerto |
 | 35 | ras_total_acoes | S | Linhas 16 da folha | | CALC |
 | 36 | ras_dest_paciente | S | `tb_cidadao.st_faleceu`, `dt_obito`; `tb_fat_atendimento_individual.st_conduta_alta_episodio`, `st_encaminhamento_caps` | No CAPS AD (`raas.destino_pelas_condutas: false`, decisão de projeto): óbito na competência 04; demais 00 (permanência); alta e encaminhamento também saem como permanência (decisão de projeto, 27/11/2026). Com `true`: óbito 04; alta 03; encaminhado a CAPS 01; demais 00. Para 02 não há fonte | REGRA |
-| 37 | ras_org | S | `raas.org_linha_15` = EXT | | CONFIG, PENDENTE |
+| 37 | ras_org | S | `raas.org_linha_15` = EXT | | CONFIG |
 | 38 | ras_situacao_rua | S | `tb_situacao_rua.st_em_situacao_rua`, `tb_fat_cad_individual.st_morador_rua` | S se algum indicar; sem registro, N | MAPA + REGRA |
 | 39 | ras_usu_droga | S | `tb_fat_cad_individual.st_alcool`, `st_outra_droga`, `tb_condicoes_saude_auto`, CIDs F10–F16 e F18–F19 | S se algum indicar; sem registro, N | MAPA + REGRA |
 | 40 | ras_usu_tipo_droga | N | CIDs do paciente; `st_alcool` | F10 ou `st_alcool`: A. F14: C. F11–F13, F15, F16, F18, F19 ou `st_outra_droga`: O. **F14 é cocaína em geral, não só crack.** Requer validação clínica | REGRA, incerto |
@@ -105,7 +104,7 @@ Uma linha por ação de `sql/acoes_fai.sql`, `sql/acoes_ficha_procedimentos.sql`
 | 11 | ras_srv | N | SIGTAP | Fixo em 115, conforme o manual do RAAS | SIGTAP |
 | 12 | ras_class | N | SIGTAP; `raas.classificacao_preferida` = 002 | Precisa estar cadastrada no CNES da unidade | SIGTAP, a confirmar no CNES |
 | 13 | ras_qtd | S | Sem coluna de quantidade nos fatos | Cada linha vale 1 | CALC, incerto |
-| 14 | ras_org | S | `raas.org_linha_16` = EXT | | CONFIG, PENDENTE |
+| 14 | ras_org | S | `raas.org_linha_16` = EXT | | CONFIG |
 | 15 | ras_local_realizacao | S | `tb_dim_local_atendimento.ds_local_atendimento` | `raas.local_padrao` (CAPS AD: sempre C) ou mapa para C ou T na configuração; coletiva não tem local | CONFIG |
 | 16 | ras_cpfpct | N | Igual à linha 15 | | MAPA |
 | 17 | ras_filler | N | Brancos | | LAYOUT |

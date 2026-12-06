@@ -4,7 +4,7 @@
 
 Caminhos de código (`core/`, `sql/`) são relativos a `src/pec_bpa_raas/`.
 
-Layout: [layout_bpa.md](layout_bpa.md). Consultas em `sql/`. Status explicados em [mapeamento_raas.md](mapeamento_raas.md). Pendências: [pendencias_fms.md](../pendencias_fms.md).
+Layout: [layout_bpa.md](layout_bpa.md). Consultas em `sql/`. Status explicados em [mapeamento_raas.md](mapeamento_raas.md).
 
 Regra de paciente: **CPF ou CNS, nunca os dois.** CPF válido tem prioridade (decisão de projeto). Mesmo CNS ou CPF em `co_cidadao` diferentes é erro bloqueante. No BPA-I, paciente sem os dois também é erro bloqueante, mesmo sem exigência do SIGTAP; o número pode ser digitado na ficha da aba Glosas (`dados/complementos/`) e vale em todos os meses até o PEC ser preenchido.
 
@@ -22,7 +22,7 @@ Regra de paciente: **CPF ou CNS, nunca os dois.** CPF válido tem prioridade (de
 | 8 | cbc-sgl | `sigla` | | CONFIG |
 | 9 | cbc-cgccpf | `cnpj` | | CONFIG |
 | 10 | cbc-dst | `destino_nome` | | CONFIG |
-| 11 | cbc-dst-in | `destino_indicador` | | CONFIG, PENDENTE |
+| 11 | cbc-dst-in | `destino_indicador` | | CONFIG |
 | 12 | cbc_versao | `bpa.versao_sistema` | | CONFIG |
 | 13 | cbc-fim | CR+LF | Versão em 121–126 e cabeçalho de 128 posições no `caps_ad.yml`, como grava o BPA-Mag | CONFIG |
 
@@ -40,8 +40,8 @@ Agrega ações por CBO, procedimento e idade. O destino e a contagem seguem o SI
 | 6 | prd-seq | | Sequencial na folha | 01 a 20 | CALC |
 | 7 | prd-pa | | `tb_dim_procedimento.co_proced` | 10 dígitos | MAPA |
 | 8 | prd-idade | | `tb_cidadao.dt_nascimento` | Só com atributo 012 do SIGTAP; senão 000 | CALC + SIGTAP |
-| 9 | prd-qt | | Ações agrupadas | Ação só de BPA-C em atividade coletiva: 1 por atividade. Matriciamento: 1 por usuário | CALC, a confirmar |
-| 10 | prd-org | | `bpa.org` = EXT | | CONFIG, PENDENTE |
+| 9 | prd-qt | | Ações agrupadas | Ação só de BPA-C em atividade coletiva: 1 por atividade. Matriciamento: 1 por usuário | CALC |
+| 10 | prd-org | | `bpa.org` = EXT | | CONFIG |
 | 11 | prd-fim | | CR+LF | | LAYOUT |
 
 ## Linha 03: BPA-I individualizado
@@ -65,9 +65,9 @@ Uma linha por ação de `sql/acoes_*.sql`.
 | 13 | prd-cid | | `sql/cids_competencia.sql` | CID aceito pelo SIGTAP: primeiro o do atendimento, depois o mais recente do paciente | MAPA + SIGTAP, incerto |
 | 14 | prd-idade | | `tb_cidadao.dt_nascimento` | Idade na data do atendimento | CALC |
 | 15 | prd-qt | | Sem coluna de quantidade nos fatos | Cada linha vale 1 | CALC, incerto |
-| 16 | prd-caten | | Não existe no PEC; `bpa.carater_padrao` = 01 | Manual do BPA: obrigatório | CONFIG, PENDENTE |
+| 16 | prd-caten | | Não existe no PEC; `bpa.carater_padrao` = 01 | Manual do BPA: obrigatório | CONFIG |
 | 17 | prd-naut | | Não existe no PEC | Em branco, como nos reais | VAZIO |
-| 18 | prd-org | | `bpa.org` = EXT | | CONFIG, PENDENTE |
+| 18 | prd-org | | `bpa.org` = EXT | | CONFIG |
 | 19 | prd-nmpac | | `tb_cidadao.no_cidadao` | Normaliza e corta em 30 | MAPA |
 | 20 | prd-dtnasc | | `tb_cidadao.dt_nascimento` | AAAAMMDD | MAPA |
 | 21 | prd-raca | X | `tb_raca_cor.nu_ms` | 01 a 05 e 99 | MAPA, incerto |

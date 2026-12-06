@@ -46,6 +46,6 @@ Situação atual e próximos passos: [docs/situacao.md](docs/situacao.md). Decis
 ## Ao fim de cada sessão
 
 - Atualize [docs/situacao.md](docs/situacao.md): quadro "Agora" e uma entrada no diário.
-- Decisão nova ou alterada: [docs/decisoes.md](docs/decisoes.md). Pergunta à FMS: [docs/pendencias_fms.md](docs/pendencias_fms.md). Mudança visível: [CHANGELOG.md](CHANGELOG.md), em "Não lançado".
+- Decisão nova ou alterada: [docs/decisoes.md](docs/decisoes.md). Mudança visível: [CHANGELOG.md](CHANGELOG.md), em "Não lançado".
 - Se uma regra de preenchimento mudar, avise que o dicionário de dados no Claude Docs também precisa ser atualizado (D72).
 - Se a mudança afetar o que a wiki descreve, atualize a página em `wiki/`; se criou, renomeou ou mudou o título de uma página, rode `python tools/gera_navegacao_wiki.py`. Capturas de tela só com o banco simulado.

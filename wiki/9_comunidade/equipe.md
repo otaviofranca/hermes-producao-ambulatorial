@@ -17,7 +17,7 @@ Como mantenedor:
 |---|---|---|
 | Mantenedor | Eu, estudante de Ciência da Computação | Decido, aprovo, testo e mantenho |
 | Coordenação do CAPS AD II | A coordenação da unidade | Para quem desenvolvi o sistema |
-| Faturamento da FMS | Equipe da Fundação Municipal de Saúde de Teresina | Recebe a produção, informa glosas e responde às [pendências](../../docs/pendencias_fms.md) |
+| Faturamento da FMS | Equipe da Fundação Municipal de Saúde de Teresina | Recebe a produção e informa glosas ([decisões](../../docs/decisoes.md)) |
 | TI da FMS | Equipe que administra o PEC | Autoriza e fornece o acesso somente leitura |
 | Equipe do CAPS | Profissionais que registram no PEC | A qualidade do registro é a qualidade da produção |
 

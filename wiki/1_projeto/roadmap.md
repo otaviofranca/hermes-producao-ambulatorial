@@ -22,7 +22,6 @@ flowchart TB
 | Ajustar consultas e mapeamentos | Só nos arquivos de `sql/` e em `docs/especificacao/`, sem mudar o código | [Mapeamento do PEC](../5_tecnico/mapeamento_pec.md) |
 | Resolver o BPA-Mag | Importar o kit do SIA da competência, rodar a consistência e entender a exportação só com cabeçalho | [Status](status.md) |
 | Importar a RAAS atual no RAAS3 | Antes, tirar da base os 7 pacientes fictícios de testes antigos | [teste_importacao.md](../../docs/operacao/teste_importacao.md) |
-| Obter as respostas da FMS | Levar a lista de pendências | [pendencias_fms.md](../../docs/pendencias_fms.md) |
 | Teste de importação com produção real | Com a TI da FMS e com backup | [Tutoriais](../4_uso/tutoriais.md) |
 
 **Pronta quando:** os critérios CA01 (importação sem erro) e CA04 (consultas confirmadas no banco real) estiverem cumpridos e a primeira competência real tiver sido aceita.
